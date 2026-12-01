@@ -1,0 +1,139 @@
+{
+  "query": "Підбери магістратуру з медицини у Чехії (CZ) з вартістю навчання до 7000 EUR. Для знайденого вишу покажи дедлайн і proof of funds, перевір мої шанси з GPA 3.2, IELTS 6.5 і бюджетом 16000 EUR, а також порахуй вартість за 1 рік у USD зі стипендією 20%.",
+  "stop_reason": "completed",
+  "total_steps": 3,
+  "total_log_entries": 6,
+  "total_time_ms": 4672,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Підбери магістратуру з медицини у Чехії (CZ) з вартістю навчання до 7000 EUR. Для знайденого вишу покажи дедлайн і proof of funds, перевір мої шанси з GPA 3.2, IELTS 6.5 і бюджетом 16000 EUR, а також порахуй вартість за 1 рік у USD зі стипендією 20%.",
+      "output": "tool_calls: ['search_universities']",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "specialty": "medicine",
+            "country": "CZ",
+            "degree": "master",
+            "max_tuition_eur": 7000
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:36.373802+00:00",
+      "elapsed_ms": 640,
+      "duration_ms": 630
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"search_universities\", \"args\": {\"specialty\": \"medicine\", \"country\": \"CZ\", \"degree\": \"master\", \"max_tuition_eur\": 7000}}]",
+      "output": "search_universities: {\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"CUNI\", \"name\": \"Charles University\", \"country\": \"CZ\", \"city\": \"Prague\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"Medicine\", \"Computer Science\", \"Economics\", \"International Relations\", \"Law\"], \"tuition_per_year\": 6000, \"currency\": \"EUR\", \"tuition_eur\": 6000.0}]}",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "specialty": "medicine",
+            "country": "CZ",
+            "degree": "master",
+            "max_tuition_eur": 7000
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:36.376093+00:00",
+      "elapsed_ms": 642,
+      "duration_ms": 1
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"CUNI\", \"name\": \"Charles University\", \"country\": \"CZ\", \"city\": \"Prague\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"Medicine\", \"Computer Science\", \"Economics\", \"International Relations\", \"Law\"], \"tuition_per_year\": 6000, \"currency\": \"EUR\", \"tuition_eur\": 6000.0}]}",
+      "output": "tool_calls: ['get_admission_requirements', 'check_eligibility', 'estimate_total_cost']",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "CUNI"
+          }
+        },
+        {
+          "name": "check_eligibility",
+          "args": {
+            "annual_budget_eur": 16000,
+            "ielts": 6.5,
+            "gpa": 3.2,
+            "university": "CUNI"
+          }
+        },
+        {
+          "name": "estimate_total_cost",
+          "args": {
+            "university": "CUNI",
+            "target_currency": "USD",
+            "scholarship_percent": 20,
+            "years": 1
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:37.671987+00:00",
+      "elapsed_ms": 1938,
+      "duration_ms": 1295
+    },
+    {
+      "step": 2,
+      "node": "tools",
+      "input": "[{\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"CUNI\"}}, {\"name\": \"check_eligibility\", \"args\": {\"annual_budget_eur\": 16000, \"ielts\": 6.5, \"gpa\": 3.2, \"university\": \"CUNI\"}}, {\"name\": \"estimate_total_cost\", \"args\": {\"university\": \"CUNI\", \"target_currency\": \"USD\", \"scholarship_percent\": 20, \"years\": 1}}]",
+      "output": "get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"CUNI\", \"name\": \"Charles University\", \"country\": \"CZ\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.0, \"min_ielts\": 6.5, \"deadline\": \"2027-04-30\", \"proof_of_funds_eur\": 7500} | check_eligibility: {\"data_type\": \"demonstration_mock_data\", \"university_id\": \"CUNI\", \"university_name\": \"Charles University\", \"eligible\": true, \"details\": {\"gpa\": {\"actual\": 3.2, \"required_min\": 3.0, \"passed\": true}, \"ielts\": {\"actual\": 6.5, \"required_min\"",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "CUNI"
+          }
+        },
+        {
+          "name": "check_eligibility",
+          "args": {
+            "annual_budget_eur": 16000,
+            "ielts": 6.5,
+            "gpa": 3.2,
+            "university": "CUNI"
+          }
+        },
+        {
+          "name": "estimate_total_cost",
+          "args": {
+            "university": "CUNI",
+            "target_currency": "USD",
+            "scholarship_percent": 20,
+            "years": 1
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:37.674879+00:00",
+      "elapsed_ms": 1941,
+      "duration_ms": 2
+    },
+    {
+      "step": 3,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"university_id\": \"CUNI\", \"university_name\": \"Charles University\", \"rates_as_of\": \"2026-11-01\", \"target_currency\": \"USD\", \"years\": 1, \"scholarship_percent\": 20.0, \"tuition_per_year_after_scholarship\": 5184.0, \"living_per_year\": 10368.0, \"annual_total\": 15552.0, \"total_for_all_years\": 15552.0}",
+      "output": "За вашими критеріями у демонстраційній базі знайдено такий університет:\n\n* **Charles University** (Прага, Чехія)\n  * Ступінь: Магістратура (Master)\n  * Спеціальність: Медицина (Medicine)\n  * Вартість навчання: 6 000 EUR на рік\n\n---\n\n### Вимоги до вступу (Charles University)\n* **Дедлайн подачі:** 2027-04-30\n* **Proof of funds (підтвердження фінансів):** 7 500 EUR\n\n---\n\n### Перевірка ваших шансів (GPA 3.2, IELTS 6.5, Бюджет 16 000 EUR)\n* **Вердикт:** Ви **проходите** за всіма критеріями (`eligible",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:39.128306+00:00",
+      "elapsed_ms": 3395,
+      "duration_ms": 1452
+    },
+    {
+      "step": 3,
+      "node": "formatter",
+      "input": "stop_reason=completed",
+      "output": "За вашими критеріями у демонстраційній базі знайдено такий університет:\n\n* **Charles University** (Прага, Чехія)\n  * Ступінь: Магістратура (Master)\n  * Спеціальність: Медицина (Medicine)\n  * Вартість навчання: 6 000 EUR на рік\n\n---\n\n### Вимоги до вступу (Charles University)\n* **Дедлайн подачі:** 2027-04-30\n* **Proof of funds (підтвердження фінансів):** 7 500 EUR\n\n---\n\n### Перевірка ваших шансів (GPA 3.2, IELTS 6.5, Бюджет 16 000 EUR)\n* **Вердикт:** Ви **проходите** за всіма критеріями.\n  * **GPA",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:40.405461+00:00",
+      "elapsed_ms": 4672,
+      "duration_ms": 1276
+    }
+  ]
+}

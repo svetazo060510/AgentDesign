@@ -1,0 +1,105 @@
+{
+  "query": "Знайди магістерську програму з права у Польщі та дізнайся її дедлайн.",
+  "stop_reason": "max_steps",
+  "total_steps": 2,
+  "total_log_entries": 6,
+  "total_time_ms": 13,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Знайди магістерську програму з права у Польщі та дізнайся її дедлайн.",
+      "output": "tool_calls: ['search_universities']",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "country": "PL",
+            "degree": "master",
+            "specialty": "Law"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.155764+00:00",
+      "elapsed_ms": 9,
+      "duration_ms": 0
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"search_universities\", \"args\": {\"country\": \"PL\", \"degree\": \"master\", \"specialty\": \"Law\"}}]",
+      "output": "search_universities: {\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UW\", \"name\": \"University of Warsaw\", \"country\": \"PL\", \"city\": \"Warsaw\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"Computer Science\", \"Economics\", \"International Relations\", \"Psychology\", \"Law\"], \"tuition_per_year\": 3800, \"currency\": \"EUR\", \"tuition_eur\": 3800.0}]}",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "country": "PL",
+            "degree": "master",
+            "specialty": "Law"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.157386+00:00",
+      "elapsed_ms": 10,
+      "duration_ms": 1
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UW\", \"name\": \"University of Warsaw\", \"country\": \"PL\", \"city\": \"Warsaw\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"Computer Science\", \"Economics\", \"International Relations\", \"Psychology\", \"Law\"], \"tuition_per_year\": 3800, \"currency\": \"EUR\", \"tuition_eur\": 3800.0}]}",
+      "output": "tool_calls: ['get_admission_requirements']",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "UW"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.157833+00:00",
+      "elapsed_ms": 11,
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "node": "tools",
+      "input": "[{\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"UW\"}}]",
+      "output": "get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"UW\", \"name\": \"University of Warsaw\", \"country\": \"PL\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 2.7, \"min_ielts\": 6.0, \"deadline\": \"2027-07-15\", \"proof_of_funds_eur\": 7200}",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "UW"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.159055+00:00",
+      "elapsed_ms": 12,
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "node": "guard",
+      "input": "step=2 >= 2",
+      "output": "Досягнуто ліміт кроків (2). Повертаю частковий результат.",
+      "tool_calls": [
+        {
+          "stop_reason": "max_steps"
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.159423+00:00",
+      "elapsed_ms": 12,
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "node": "formatter",
+      "input": "stop_reason=max_steps",
+      "output": "Досягнуто ліміт кроків (2). Повертаю частковий результат.\n\nЗібрані до зупинки дані (демонстраційні):\n- search_universities: {\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UW\", \"name\": \"University of Warsaw\", \"country\": \"PL\", \"city\": \"Warsaw\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"Computer Science\", \"Economics\", \"International Relations\", \"Psychology\", \"Law\"], \"tuition_per_year\": 3800, \"currency\": \"EUR\", \"tuition_eur\": 3800.0}]}\n- get_admission_require",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:55:23.159901+00:00",
+      "elapsed_ms": 13,
+      "duration_ms": 0
+    }
+  ]
+}

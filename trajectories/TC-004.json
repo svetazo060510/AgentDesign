@@ -1,0 +1,69 @@
+{
+  "query": "Перевір, чи проходжу я в TUM з GPA 3.5, IELTS 10.5 і річним бюджетом 20000 EUR.",
+  "stop_reason": "completed",
+  "total_steps": 2,
+  "total_log_entries": 4,
+  "total_time_ms": 2848,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Перевір, чи проходжу я в TUM з GPA 3.5, IELTS 10.5 і річним бюджетом 20000 EUR.",
+      "output": "tool_calls: ['check_eligibility']",
+      "tool_calls": [
+        {
+          "name": "check_eligibility",
+          "args": {
+            "ielts": 10.5,
+            "gpa": 3.5,
+            "university": "TUM",
+            "annual_budget_eur": 20000
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:56.381162+00:00",
+      "elapsed_ms": 974,
+      "duration_ms": 964
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"check_eligibility\", \"args\": {\"ielts\": 10.5, \"gpa\": 3.5, \"university\": \"TUM\", \"annual_budget_eur\": 20000}}]",
+      "output": "check_eligibility: Error: ToolInvocationError(\"Error invoking tool 'check_eligibility' with kwargs {'ielts': 10.5, 'gpa': 3.5, 'university': 'TUM', 'annual_budget_eur': 20000} with error:\\n ielts: Value error, IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5.\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+      "tool_calls": [
+        {
+          "name": "check_eligibility",
+          "args": {
+            "ielts": 10.5,
+            "gpa": 3.5,
+            "university": "TUM",
+            "annual_budget_eur": 20000
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:56.382808+00:00",
+      "elapsed_ms": 976,
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "Error: ToolInvocationError(\"Error invoking tool 'check_eligibility' with kwargs {'ielts': 10.5, 'gpa': 3.5, 'university': 'TUM', 'annual_budget_eur': 20000} with error:\\n ielts: Value error, IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5.\\n Please fix the error and try again.\")\n Please fix your mistakes.",
+      "output": "Виникла помилка під час перевірки: бал IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5 (а ви вказали 10.5). \n\nБудь ласка, перевірте свій результат IELTS і вкажіть коректне значення, щоб я зміг повторити перевірку!",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:57.511297+00:00",
+      "elapsed_ms": 2104,
+      "duration_ms": 1127
+    },
+    {
+      "step": 2,
+      "node": "formatter",
+      "input": "stop_reason=completed",
+      "output": "Виникла помилка під час перевірки: бал IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5 (а ви вказали 10.5).\n\nБудь ласка, перевірте свій результат IELTS і вкажіть коректне значення, щоб я зміг повторити перевірку!",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:58.254634+00:00",
+      "elapsed_ms": 2847,
+      "duration_ms": 742
+    }
+  ]
+}

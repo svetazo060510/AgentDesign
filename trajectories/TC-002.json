@@ -1,0 +1,109 @@
+{
+  "query": "Знайди магістерську програму з AI у Нідерландах (NL) з вартістю навчання до 20000 EUR на рік і перевір, чи проходжу я туди з GPA 3.2, IELTS 7.0 та річним бюджетом 35000 EUR.",
+  "stop_reason": "completed",
+  "total_steps": 3,
+  "total_log_entries": 6,
+  "total_time_ms": 3656,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Знайди магістерську програму з AI у Нідерландах (NL) з вартістю навчання до 20000 EUR на рік і перевір, чи проходжу я туди з GPA 3.2, IELTS 7.0 та річним бюджетом 35000 EUR.",
+      "output": "tool_calls: ['search_universities']",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "max_tuition_eur": 20000,
+            "country": "NL",
+            "specialty": "AI",
+            "degree": "master"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:17.679586+00:00",
+      "elapsed_ms": 604,
+      "duration_ms": 593
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"search_universities\", \"args\": {\"max_tuition_eur\": 20000, \"country\": \"NL\", \"specialty\": \"AI\", \"degree\": \"master\"}}]",
+      "output": "search_universities: {\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UVA\", \"name\": \"University of Amsterdam\", \"country\": \"NL\", \"city\": \"Amsterdam\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"AI\", \"Psychology\", \"International Law\", \"Economics\", \"Business\"], \"tuition_per_year\": 18900, \"currency\": \"EUR\", \"tuition_eur\": 18900.0}]}",
+      "tool_calls": [
+        {
+          "name": "search_universities",
+          "args": {
+            "max_tuition_eur": 20000,
+            "country": "NL",
+            "specialty": "AI",
+            "degree": "master"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:17.681646+00:00",
+      "elapsed_ms": 606,
+      "duration_ms": 1
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UVA\", \"name\": \"University of Amsterdam\", \"country\": \"NL\", \"city\": \"Amsterdam\", \"degrees\": [\"bachelor\", \"master\"], \"specialties\": [\"AI\", \"Psychology\", \"International Law\", \"Economics\", \"Business\"], \"tuition_per_year\": 18900, \"currency\": \"EUR\", \"tuition_eur\": 18900.0}]}",
+      "output": "tool_calls: ['check_eligibility']",
+      "tool_calls": [
+        {
+          "name": "check_eligibility",
+          "args": {
+            "gpa": 3.2,
+            "ielts": 7,
+            "annual_budget_eur": 35000,
+            "university": "UVA"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:18.427528+00:00",
+      "elapsed_ms": 1351,
+      "duration_ms": 745
+    },
+    {
+      "step": 2,
+      "node": "tools",
+      "input": "[{\"name\": \"check_eligibility\", \"args\": {\"gpa\": 3.2, \"ielts\": 7, \"annual_budget_eur\": 35000, \"university\": \"UVA\"}}]",
+      "output": "check_eligibility: {\"data_type\": \"demonstration_mock_data\", \"university_id\": \"UVA\", \"university_name\": \"University of Amsterdam\", \"eligible\": true, \"details\": {\"gpa\": {\"actual\": 3.2, \"required_min\": 3.1, \"passed\": true}, \"ielts\": {\"actual\": 7.0, \"required_min\": 7.0, \"passed\": true}, \"annual_budget_eur\": {\"actual\": 35000.0, \"required_min\": 34500.0, \"passed\": true}}}",
+      "tool_calls": [
+        {
+          "name": "check_eligibility",
+          "args": {
+            "gpa": 3.2,
+            "ielts": 7,
+            "annual_budget_eur": 35000,
+            "university": "UVA"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:18.429480+00:00",
+      "elapsed_ms": 1353,
+      "duration_ms": 1
+    },
+    {
+      "step": 3,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"university_id\": \"UVA\", \"university_name\": \"University of Amsterdam\", \"eligible\": true, \"details\": {\"gpa\": {\"actual\": 3.2, \"required_min\": 3.1, \"passed\": true}, \"ielts\": {\"actual\": 7.0, \"required_min\": 7.0, \"passed\": true}, \"annual_budget_eur\": {\"actual\": 35000.0, \"required_min\": 34500.0, \"passed\": true}}}",
+      "output": "За вашими критеріями у демонстраційній базі знайдено наступний варіант:\n\n* **Університет:** University of Amsterdam (UVA)\n* **Країна:** Нідерланди (NL)\n* **Ступінь:** Магістратура (master)\n* **Спеціальність:** AI\n* **Вартість навчання:** 18 900 EUR на рік (що відповідає вашому ліміту до 20 000 EUR).\n\n### Перевірка шансів на вступ та бюджету:\nДля цього університету (з урахуванням ваших показників — **GPA 3.2**, **IELTS 7.0** та річного бюджету **35 000 EUR**):\n* **Статус:** **Ви проходите (Eligib",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:19.645591+00:00",
+      "elapsed_ms": 2570,
+      "duration_ms": 1215
+    },
+    {
+      "step": 3,
+      "node": "formatter",
+      "input": "stop_reason=completed",
+      "output": "За вашими критеріями у демонстраційній базі знайдено наступний варіант:\n\n* **Університет:** University of Amsterdam (UVA)\n* **Країна:** Нідерланди (NL)\n* **Ступінь:** Магістратура (master)\n* **Спеціальність:** AI\n* **Вартість навчання:** 18 900 EUR на рік (що відповідає вашому ліміту до 20 000 EUR).\n\n### Перевірка шансів на вступ та бюджету:\nДля цього університету (з урахуванням ваших показників — **GPA 3.2**, **IELTS 7.0** та річного бюджету **35 000 EUR**):\n* **Статус:** **Ви проходите (Eligib",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:20.732109+00:00",
+      "elapsed_ms": 3656,
+      "duration_ms": 1083
+    }
+  ]
+}

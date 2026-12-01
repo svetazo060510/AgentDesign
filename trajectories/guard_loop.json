@@ -1,0 +1,104 @@
+{
+  "query": "Які вимоги в TUM?",
+  "stop_reason": "loop_detected",
+  "total_steps": 2,
+  "total_log_entries": 6,
+  "total_time_ms": 17,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Які вимоги в TUM?",
+      "output": "tool_calls: ['get_admission_requirements']",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.141136+00:00",
+      "elapsed_ms": 13,
+      "duration_ms": 0
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"TUM\"}}]",
+      "output": "get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.142607+00:00",
+      "elapsed_ms": 14,
+      "duration_ms": 1
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}",
+      "output": "tool_calls: ['get_admission_requirements']",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.143076+00:00",
+      "elapsed_ms": 15,
+      "duration_ms": 0
+    },
+    {
+      "step": 2,
+      "node": "tools",
+      "input": "[{\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"TUM\"}}]",
+      "output": "get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.144242+00:00",
+      "elapsed_ms": 16,
+      "duration_ms": 0
+    },
+    {
+      "step": 3,
+      "node": "guard",
+      "input": "blocked={\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"TUM\"}}",
+      "output": "Виявлено зациклення: інструмент 'get_admission_requirements' викликався з однаковими аргументами 3 рази поспіль. Зупиняю виконання.",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.144680+00:00",
+      "elapsed_ms": 16,
+      "duration_ms": 0
+    },
+    {
+      "step": 3,
+      "node": "formatter",
+      "input": "stop_reason=loop_detected",
+      "output": "Виявлено зациклення: інструмент 'get_admission_requirements' викликався з однаковими аргументами 3 рази поспіль. Зупиняю виконання.\n\nЗібрані до зупинки дані (демонстраційні):\n- get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}\n- get_admission_requirements: {\"data_type\": \"demonstration_mock_data\"",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:55:23.145183+00:00",
+      "elapsed_ms": 17,
+      "duration_ms": 0
+    }
+  ]
+}

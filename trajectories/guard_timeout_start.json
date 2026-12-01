@@ -1,0 +1,33 @@
+{
+  "query": "Які вимоги в TUM?",
+  "stop_reason": "timeout",
+  "total_steps": 0,
+  "total_log_entries": 2,
+  "total_time_ms": 10,
+  "trajectory": [
+    {
+      "step": 0,
+      "node": "guard",
+      "input": "timeout check",
+      "output": "Перевищено загальний ліміт часу (timeout). Повертаю частковий результат.",
+      "tool_calls": [
+        {
+          "stop_reason": "timeout"
+        }
+      ],
+      "timestamp": "2026-12-01T19:55:23.170160+00:00",
+      "elapsed_ms": 9,
+      "duration_ms": 0
+    },
+    {
+      "step": 0,
+      "node": "formatter",
+      "input": "stop_reason=timeout",
+      "output": "Перевищено загальний ліміт часу (timeout). Повертаю частковий результат.\n\nДо зупинки жоден інструмент не встиг повернути даних.",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:55:23.170678+00:00",
+      "elapsed_ms": 9,
+      "duration_ms": 0
+    }
+  ]
+}

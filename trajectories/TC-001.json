@@ -1,0 +1,63 @@
+{
+  "query": "Які вимоги до вступу (GPA, IELTS, дедлайн, proof of funds) у TUM?",
+  "stop_reason": "completed",
+  "total_steps": 2,
+  "total_log_entries": 4,
+  "total_time_ms": 2505,
+  "trajectory": [
+    {
+      "step": 1,
+      "node": "agent",
+      "input": "Які вимоги до вступу (GPA, IELTS, дедлайн, proof of funds) у TUM?",
+      "output": "tool_calls: ['get_admission_requirements']",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:00.417590+00:00",
+      "elapsed_ms": 848,
+      "duration_ms": 833
+    },
+    {
+      "step": 1,
+      "node": "tools",
+      "input": "[{\"name\": \"get_admission_requirements\", \"args\": {\"university\": \"TUM\"}}]",
+      "output": "get_admission_requirements: {\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}",
+      "tool_calls": [
+        {
+          "name": "get_admission_requirements",
+          "args": {
+            "university": "TUM"
+          }
+        }
+      ],
+      "timestamp": "2026-12-01T19:57:00.419471+00:00",
+      "elapsed_ms": 850,
+      "duration_ms": 1
+    },
+    {
+      "step": 2,
+      "node": "agent",
+      "input": "{\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}",
+      "output": "Ось демонстраційні вимоги для вступу до **Technical University of Munich (TUM)**:\n\n* **Мінімальний GPA:** 3.2 (за шкалою від 0.0 до 4.0)\n* **Мінімальний бал IELTS:** 6.5\n* **Дедлайн подачі:** 2027-05-31\n* **Підтвердження фінансування (Proof of funds):** 11,904 EUR\n\n*(Зверніть увагу: це дані з демонстраційної бази, а не офіційний сайт університету).*",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:01.232014+00:00",
+      "elapsed_ms": 1662,
+      "duration_ms": 811
+    },
+    {
+      "step": 2,
+      "node": "formatter",
+      "input": "stop_reason=completed",
+      "output": "Ось демонстраційні вимоги для вступу до Technical University of Munich (TUM):\n\n* Мінімальний GPA: 3.2 (за шкалою від 0.0 до 4.0)\n* Мінімальний бал IELTS: 6.5\n* Дедлайн подачі: 2027-05-31\n* Підтвердження фінансування (Proof of funds): 11,904 EUR\n\n(Зверніть увагу: це дані з демонстраційної бази, а не офіційний сайт університету).",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T19:57:02.074424+00:00",
+      "elapsed_ms": 2505,
+      "duration_ms": 841
+    }
+  ]
+}
