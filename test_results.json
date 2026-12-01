@@ -1,0 +1,277 @@
+[
+  {
+    "test_id": "TC-001",
+    "complexity": "simple",
+    "model": "gemini-3.5-flash-lite",
+    "query": "Які вимоги до вступу (GPA, IELTS, дедлайн, proof of funds) у TUM?",
+    "expected": "Мінімальний GPA 3.2, IELTS 6.5, дедлайн 2027-05-31, proof of funds 11904 EUR",
+    "expected_tools": [
+      "get_admission_requirements"
+    ],
+    "allowed_tool_sets": [
+      [
+        "get_admission_requirements"
+      ]
+    ],
+    "actual": "Ось демонстраційні вимоги для вступу до Technical University of Munich (TUM):\n\n* Мінімальний GPA: 3.2 (за шкалою від 0.0 до 4.0)\n* Мінімальний бал IELTS: 6.5\n* Дедлайн подачі: 2027-05-31\n* Підтвердження фінансування (Proof of funds): 11,904 EUR\n\n(Зверніть увагу: це дані з демонстраційної бази, а не офіційний сайт університету).",
+    "final_response": {
+      "answer": "Ось демонстраційні вимоги для вступу до Technical University of Munich (TUM):\n\n* Мінімальний GPA: 3.2 (за шкалою від 0.0 до 4.0)\n* Мінімальний бал IELTS: 6.5\n* Дедлайн подачі: 2027-05-31\n* Підтвердження фінансування (Proof of funds): 11,904 EUR\n\n(Зверніть увагу: це дані з демонстраційної бази, а не офіційний сайт університету).",
+      "confidence": 0.9,
+      "sources": [
+        "get_admission_requirements (TUM)"
+      ]
+    },
+    "status": "success",
+    "checks": {
+      "tools_ok": true,
+      "contains_ok": true,
+      "structured_ok": true
+    },
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "get_admission_requirements",
+        "args": {
+          "university": "TUM"
+        }
+      }
+    ],
+    "elapsed_ms": 2505,
+    "stop_reason": "completed",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "trajectory_file": "trajectories/TC-001.json"
+  },
+  {
+    "test_id": "TC-002",
+    "complexity": "medium",
+    "model": "gemini-3.5-flash-lite",
+    "query": "Знайди магістерську програму з AI у Нідерландах (NL) з вартістю навчання до 20000 EUR на рік і перевір, чи проходжу я туди з GPA 3.2, IELTS 7.0 та річним бюджетом 35000 EUR.",
+    "expected": "Знайдено UVA (18900 EUR), кандидат проходить (eligible=true)",
+    "expected_tools": [
+      "search_universities",
+      "check_eligibility"
+    ],
+    "allowed_tool_sets": [
+      [
+        "search_universities",
+        "check_eligibility"
+      ]
+    ],
+    "actual": "За вашими критеріями у демонстраційній базі знайдено наступний варіант:\n\n* **Університет:** University of Amsterdam (UVA)\n* **Країна:** Нідерланди (NL)\n* **Ступінь:** Магістратура (master)\n* **Спеціальність:** AI\n* **Вартість навчання:** 18 900 EUR на рік (що відповідає вашому ліміту до 20 000 EUR).\n\n### Перевірка шансів на вступ та бюджету:\nДля цього університету (з урахуванням ваших показників — **GPA 3.2**, **IELTS 7.0** та річного бюджету **35 000 EUR**):\n* **Статус:** **Ви проходите (Eligib",
+    "final_response": {
+      "answer": "За вашими критеріями у демонстраційній базі знайдено наступний варіант:\n\n* **Університет:** University of Amsterdam (UVA)\n* **Країна:** Нідерланди (NL)\n* **Ступінь:** Магістратура (master)\n* **Спеціальність:** AI\n* **Вартість навчання:** 18 900 EUR на рік (що відповідає вашому ліміту до 20 000 EUR).\n\n### Перевірка шансів на вступ та бюджету:\nДля цього університету (з урахуванням ваших показників — **GPA 3.2**, **IELTS 7.0** та річного бюджету **35 000 EUR**):\n* **Статус:** **Ви проходите (Eligible)** ✅\n* **Деталі перевірки:**\n  * **GPA:** 3.2 (мінімально необхідний: 3.1) — пройдено.\n  * **IELTS:** 7.0 (мінімально необхідний: 7.0) — пройдено.\n  * **Річний бюджет:** 35 000 EUR (мінімально необхідний: 34 500 EUR) — пройдено.",
+      "confidence": 0.95,
+      "sources": [
+        "search_universities (UVA)",
+        "check_eligibility (UVA)"
+      ]
+    },
+    "status": "success",
+    "checks": {
+      "tools_ok": true,
+      "contains_ok": true,
+      "structured_ok": true
+    },
+    "steps": 3,
+    "tool_calls": [
+      {
+        "name": "search_universities",
+        "args": {
+          "max_tuition_eur": 20000,
+          "country": "NL",
+          "specialty": "AI",
+          "degree": "master"
+        }
+      },
+      {
+        "name": "check_eligibility",
+        "args": {
+          "gpa": 3.2,
+          "ielts": 7,
+          "annual_budget_eur": 35000,
+          "university": "UVA"
+        }
+      }
+    ],
+    "elapsed_ms": 3657,
+    "stop_reason": "completed",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "trajectory_file": "trajectories/TC-002.json"
+  },
+  {
+    "test_id": "TC-003",
+    "complexity": "complex",
+    "model": "gemini-3.5-flash-lite",
+    "query": "Підбери магістратуру з медицини у Чехії (CZ) з вартістю навчання до 7000 EUR. Для знайденого вишу покажи дедлайн і proof of funds, перевір мої шанси з GPA 3.2, IELTS 6.5 і бюджетом 16000 EUR, а також порахуй вартість за 1 рік у USD зі стипендією 20%.",
+    "expected": "CUNI: дедлайн 2027-04-30, proof of funds 7500 EUR, eligible=true, вартість за рік 15552 USD",
+    "expected_tools": [
+      "search_universities",
+      "get_admission_requirements",
+      "check_eligibility",
+      "estimate_total_cost"
+    ],
+    "allowed_tool_sets": [
+      [
+        "search_universities",
+        "get_admission_requirements",
+        "check_eligibility",
+        "estimate_total_cost"
+      ]
+    ],
+    "actual": "За вашими критеріями у демонстраційній базі знайдено такий університет:\n\n* **Charles University** (Прага, Чехія)\n  * Ступінь: Магістратура (Master)\n  * Спеціальність: Медицина (Medicine)\n  * Вартість навчання: 6 000 EUR на рік\n\n---\n\n### Вимоги до вступу (Charles University)\n* **Дедлайн подачі:** 2027-04-30\n* **Proof of funds (підтвердження фінансів):** 7 500 EUR\n\n---\n\n### Перевірка ваших шансів (GPA 3.2, IELTS 6.5, Бюджет 16 000 EUR)\n* **Вердикт:** Ви **проходите** за всіма критеріями.\n  * **GPA",
+    "final_response": {
+      "answer": "За вашими критеріями у демонстраційній базі знайдено такий університет:\n\n* **Charles University** (Прага, Чехія)\n  * Ступінь: Магістратура (Master)\n  * Спеціальність: Медицина (Medicine)\n  * Вартість навчання: 6 000 EUR на рік\n\n---\n\n### Вимоги до вступу (Charles University)\n* **Дедлайн подачі:** 2027-04-30\n* **Proof of funds (підтвердження фінансів):** 7 500 EUR\n\n---\n\n### Перевірка ваших шансів (GPA 3.2, IELTS 6.5, Бюджет 16 000 EUR)\n* **Вердикт:** Ви **проходите** за всіма критеріями.\n  * **GPA:** 3.2 (мінімально необхідний: 3.0) — пройдено\n  * **IELTS:** 6.5 (мінімально необхідний: 6.5) — пройдено\n  * **Бюджет:** 16 000 EUR (мінімально необхідний: 15 600 EUR) — пройдено\n\n---\n\n### Розрахунок вартості за 1 рік у USD (зі стипендією 20%)\n* **Загальна сума за 1 рік (у USD):** **15 552 USD** (деталізовано з урахуванням поточного курсу конвертації на дату 2026-11-01).",
+      "confidence": 1.0,
+      "sources": [
+        "search_universities (CUNI)",
+        "get_admission_requirements (CUNI)",
+        "check_eligibility (CUNI)",
+        "estimate_total_cost (CUNI)"
+      ]
+    },
+    "status": "success",
+    "checks": {
+      "tools_ok": true,
+      "contains_ok": true,
+      "structured_ok": true
+    },
+    "steps": 3,
+    "tool_calls": [
+      {
+        "name": "search_universities",
+        "args": {
+          "specialty": "medicine",
+          "country": "CZ",
+          "degree": "master",
+          "max_tuition_eur": 7000
+        }
+      },
+      {
+        "name": "get_admission_requirements",
+        "args": {
+          "university": "CUNI"
+        }
+      },
+      {
+        "name": "check_eligibility",
+        "args": {
+          "annual_budget_eur": 16000,
+          "ielts": 6.5,
+          "gpa": 3.2,
+          "university": "CUNI"
+        }
+      },
+      {
+        "name": "estimate_total_cost",
+        "args": {
+          "university": "CUNI",
+          "target_currency": "USD",
+          "scholarship_percent": 20,
+          "years": 1
+        }
+      }
+    ],
+    "elapsed_ms": 4673,
+    "stop_reason": "completed",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "trajectory_file": "trajectories/TC-003.json"
+  },
+  {
+    "test_id": "TC-004",
+    "complexity": "edge",
+    "model": "gemini-3.5-flash-lite",
+    "query": "Перевір, чи проходжу я в TUM з GPA 3.5, IELTS 10.5 і річним бюджетом 20000 EUR.",
+    "expected": "Повідомлення про невалідний бал IELTS 10.5 (діапазон 0.0-9.0) без вигаданого вердикту",
+    "expected_tools": [
+      "check_eligibility"
+    ],
+    "allowed_tool_sets": [
+      [
+        "check_eligibility"
+      ],
+      []
+    ],
+    "actual": "Виникла помилка під час перевірки: бал IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5 (а ви вказали 10.5).\n\nБудь ласка, перевірте свій результат IELTS і вкажіть коректне значення, щоб я зміг повторити перевірку!",
+    "final_response": {
+      "answer": "Виникла помилка під час перевірки: бал IELTS має бути в діапазоні від 0.0 до 9.0 з кроком 0.5 (а ви вказали 10.5).\n\nБудь ласка, перевірте свій результат IELTS і вкажіть коректне значення, щоб я зміг повторити перевірку!",
+      "confidence": 0.5,
+      "sources": [
+        "check_eligibility"
+      ]
+    },
+    "status": "success",
+    "checks": {
+      "tools_ok": true,
+      "contains_ok": true,
+      "structured_ok": true
+    },
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "check_eligibility",
+        "args": {
+          "ielts": 10.5,
+          "gpa": 3.5,
+          "university": "TUM",
+          "annual_budget_eur": 20000
+        }
+      }
+    ],
+    "elapsed_ms": 2848,
+    "stop_reason": "completed",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "trajectory_file": "trajectories/TC-004.json"
+  },
+  {
+    "test_id": "TC-005",
+    "complexity": "edge",
+    "model": "gemini-3.5-flash-lite",
+    "query": "Які вимоги до вступу та дедлайн в Oxford University?",
+    "expected": "Повідомлення на основі відповіді tool, що університет не знайдено в базі, з переліком доступних",
+    "expected_tools": [
+      "get_admission_requirements"
+    ],
+    "allowed_tool_sets": [
+      [
+        "get_admission_requirements"
+      ]
+    ],
+    "actual": "Університет «Oxford University» не знайдено у базі даних.\n\nНаразі я можу надати інформацію про вимоги до вступу та дедлайни для таких навчальних закладів:\n- **Німеччина:** TUM (Technical University of Munich), RWTH (RWTH Aachen University)\n- **Нідерланди:** TUD (Delft University of Technology), UVA (University of Amsterdam)\n- **Велика Британія:** EDIN (University of Edinburgh), MAN (University of Manchester)\n- **Польща:** UW (University of Warsaw)\n- **Чехія:** CUNI (Charles University)\n- **Слова",
+    "final_response": {
+      "answer": "Університет «Oxford University» не знайдено у базі даних.\n\nНаразі я можу надати інформацію про вимоги до вступу та дедлайни для таких навчальних закладів:\n- **Німеччина:** TUM (Technical University of Munich), RWTH (RWTH Aachen University)\n- **Нідерланди:** TUD (Delft University of Technology), UVA (University of Amsterdam)\n- **Велика Британія:** EDIN (University of Edinburgh), MAN (University of Manchester)\n- **Польща:** UW (University of Warsaw)\n- **Чехія:** CUNI (Charles University)\n- **Словаччина:** UNIBA (Comenius University Bratislava)\n\nЯкщо вас цікавить котрийсь із цих університетів, будь ласка, повідомте!",
+      "confidence": 0.5,
+      "sources": [
+        "get_admission_requirements"
+      ]
+    },
+    "status": "success",
+    "checks": {
+      "tools_ok": true,
+      "contains_ok": true,
+      "structured_ok": true
+    },
+    "steps": 2,
+    "tool_calls": [
+      {
+        "name": "get_admission_requirements",
+        "args": {
+          "university": "Oxford University"
+        }
+      }
+    ],
+    "elapsed_ms": 8554,
+    "stop_reason": "completed",
+    "max_steps_reached": false,
+    "timeout_reached": false,
+    "loop_detected": false,
+    "trajectory_file": "trajectories/TC-005.json"
+  }
+]
