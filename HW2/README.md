@@ -148,7 +148,7 @@ graph TD;
 - `run_demos.py` — CLI-запуск усіх демонстрацій (включно з двопроцесним перезапуском)
 - `generate_readme.py` — перевірка `agent_state.db` та динамічна генерація `README.md`
 - `tests/` — `fakes.py` (`ScriptedLLM`) і `test_components.py` (10 офлайн-тестів `pytest`)
-- `docs/` — `graph.mmd` (Mermaid із коду) та `architecture.html`
+- `docs/` — `graph.mmd` (Mermaid із коду)
 - `agent_state.db` — SQLite зі збереженими checkpoints та `submitted_applications`
 - `demo_results.json` — результати фінального прогону демонстрацій
 - `requirements.txt`, `.env.example`, `.gitignore`, `README.md`
