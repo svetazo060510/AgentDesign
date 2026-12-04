@@ -95,25 +95,27 @@ graph TD;
 ### Завдання 1 — Plan-and-Execute (`replan_mode="always"`)
 | Сценарій | Тип | Кроків | Перепланувань | Викликані tools | Час, мс | Статус |
 |---|---|---|---|---|---|---|
-| T1_simple | simple | 1 | 0 | get_admission_requirements | 23818 | `completed` |
-| T1_complex | complex | 4 | 0 | search_universities, get_admission_requirements, check_eligibility, estimate_total_cost | 31943 | `completed` |
-| T1_replan | replan | 2 | 1 | search_universities, search_universities | 21603 | `completed` |
+| T1_simple | simple | 1 | 0 | get_admission_requirements | 4637 | `completed` |
+| T1_complex | complex | 4 | 0 | search_universities, get_admission_requirements, check_eligibility, estimate_total_cost | 17567 | `completed` |
+| T1_replan | replan | 2 | 1 | search_universities, search_universities | 33309 | `completed` |
+
+**Перепланування (`T1_replan`):** фінальний план після `replan` — ['Шукати університети у Чехії або Польщі за спеціальністю AI та вартістю до 5000 EUR [tool: search_universities]']; фактичні виклики `search_universities` виконано для країн: `NL`, `DE`. Executor будує аргументи з початкового запиту та історії результатів, а не лише з тексту кроку, тому країна у виклику може відрізнятися від формулювання кроку плану.
 
 ### Завдання 2 — `SqliteSaver` Persistence та ізоляція `thread_id`
 - **Справжній перезапуск між процесами (`thread_id="session-resume-001"`):**
-  - Фаза 1: `PID = 36264`, зупинка через `interrupt_after=["executor"]` після кроку `1/3` (`results = 1`).
-  - Фаза 2 (новий процес): `PID = 36273`, відновлено стан із кроку `1` та завершено план за `3` кроки (`stop_reason = completed`, `4696` мс).
+  - Фаза 1: `PID = 37735`, зупинка через `interrupt_after=["executor"]` після кроку `1/3` (`results = 1`).
+  - Фаза 2 (новий процес): `PID = 37743`, відновлено стан із кроку `1` та завершено план за `3` кроки (`stop_reason = completed`, `8376` мс).
 - **Ізоляція сесій (`thread_id="session-isolated-002"`):** незалежний запит виконано за `1` крок (`isolated_ok = True`).
 - **Перевірка `agent_state.db`:** загалом `41` checkpoints для `5` сесій (`hitl-approve`, `hitl-edit`, `hitl-reject`, `session-isolated-002`, `session-resume-001`); WAL-буфер скинуто через `PRAGMA wal_checkpoint(TRUNCATE)`.
 
 ### Завдання 3 — Agentic RAG (самостійний вибір RAG vs Tools)
-| Сценарій | Очікувана стратегія | Фактичні tools | Час, мс | Коректний вибір RAG |
-|---|---|---|---|---|
-| T3_rag_only | лише RAG (`search_knowledge`) | search_knowledge, search_knowledge | 54285 | так |
-| T3_tool_only | без RAG (табличні tools) | search_universities, estimate_total_cost | 13836 | так |
-| T3_hybrid | RAG + табличні tools | search_universities, get_admission_requirements, search_knowledge | 22458 | так |
+| Сценарій | Очікувана стратегія | Фактичні tools | Додаткові (допустимі) tools | Час, мс | Коректний вибір RAG |
+|---|---|---|---|---|---|
+| T3_rag_only | лише RAG (`search_knowledge`) | search_knowledge, search_knowledge | — | 17601 | так |
+| T3_tool_only | без RAG (табличні tools) | search_universities, estimate_total_cost | search_universities | 4260 | так |
+| T3_hybrid | RAG + табличні tools | search_universities, get_admission_requirements, search_knowledge | get_admission_requirements | 12706 | так |
 
-Стратегія вибору RAG спрацювала коректно у **3/3** сценаріях: на довідковому запиті агент звернувся лише до `search_knowledge`, на розрахунковому взагалі не викликав RAG (додавши допоміжний `search_universities` перед `estimate_total_cost`), а на гібридному поєднав табличні інструменти з базою знань.
+**Критерій:** агент має викликати потрібні tools сценарію й не викликати заборонені (у довідковому запиті — жодних табличних tools, у розрахунковому — `search_knowledge`); допоміжні виклики поза цими списками допускаються й винесені в окрему колонку. Стратегія вибору RAG спрацювала у **3/3** сценаріїв.
 
 ### Завдання 4 — HITL (`approve` / `reject` / `edit`)
 | Сценарій | `thread_id` | Рішення | `stop_reason` | Записів у БД | Спеціальність у записі |
@@ -125,12 +127,13 @@ graph TD;
 ### Перевірка таблиці `submitted_applications` у `agent_state.db`
 | Application ID | Idempotency Key | Виш | Ступінь | Спеціальність | Збір |
 |---|---|---|---|---|---|
-| `APP-TUM-D8B6E8` | `hitl-approve:2` | TUM | master | AI | 75.0 EUR |
-| `APP-TUM-61348A` | `hitl-edit:2` | TUM | master | Data Science | 75.0 EUR |
+| `APP-TUM-D9DD32` | `hitl-approve:2` | TUM | master | AI | 75.0 EUR |
+| `APP-TUM-53EA4E` | `hitl-edit:2` | TUM | master | Data Science | 90.0 EUR |
 
 ## 7. Обмеження та напрямки покращення
 - Дані університетів, курси валют і дані заявника (`Test Student`) є демонстраційними (mock).
-- Поведінка LLM недетермінована: у `T3_tool_only` та `T3_hybrid` планувальник інколи додає зайвий перевірочний крок (`search_universities` або `get_admission_requirements`).
+- Поведінка LLM недетермінована. У Завданні 3 агент додавав допоміжні виклики: `T3_tool_only` — search_universities; `T3_hybrid` — get_admission_requirements.
+- Найдовший сценарій — `T1_replan` (33309 мс): час залежить від затримки API Gemini, повторних спроб при `429`/`503` і (для першого запиту до `search_knowledge`) завантаження embedding-моделі в пам'ять.
 - На безкоштовному тарифі Gemini API можливі тимчасові помилки `429`/`503` (пом'якшено паузою `DEMO_PAUSE = 8 с` та `call_with_retry`).
 - Для production-використання з високим навантаженням варто перейти на `AsyncSqliteSaver` / `AsyncPostgresSaver`, `ainvoke` та винести векторне сховище у зовнішній сервіс.
 

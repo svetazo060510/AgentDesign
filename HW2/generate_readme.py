@@ -84,6 +84,21 @@ def main() -> None:
         )
     t1_table = "\n".join(t1_rows)
 
+    # Пояснення сценарію з перепланувуванням (працює лише якщо в demo_results.json є tool_calls_log)
+    replan_demo = demos.get("T1_replan", {})
+    replan_searches = [
+        c.get("args", {}) for c in replan_demo.get("tool_calls_log", []) if c.get("name") == "search_universities"
+    ]
+    t1_note = ""
+    if replan_searches:
+        searched = ", ".join(f"`{a.get('country', '—')}`" for a in replan_searches)
+        t1_note = (
+            f"\n**Перепланування (`T1_replan`):** фінальний план після `replan` — {replan_demo.get('final_plan')}; "
+            f"фактичні виклики `search_universities` виконано для країн: {searched}. "
+            "Executor будує аргументи з початкового запиту та історії результатів, а не лише з тексту кроку, "
+            "тому країна у виклику може відрізнятися від формулювання кроку плану.\n"
+        )
+
     # Дані Завдання 2
     p1 = demos.get("T2_restart_phase1", {})
     p2 = demos.get("T2_restart_phase2", {})
@@ -93,6 +108,13 @@ def main() -> None:
     # Таблиця Завдання 3 (Agentic RAG)
     t3_rows = []
     rag_choice_ok_count = 0
+    t3_extra_by_key: dict[str, list[str]] = {}
+    # Потрібні tools за сценарієм (узгоджено з run_demos.py)
+    t3_required = {
+        "T3_rag_only": {"search_knowledge"},
+        "T3_tool_only": {"estimate_total_cost"},
+        "T3_hybrid": {"search_universities", "search_knowledge"},
+    }
     for key, expected_rag_behavior in (
         ("T3_rag_only", "лише RAG (`search_knowledge`)"),
         ("T3_tool_only", "без RAG (табличні tools)"),
@@ -111,10 +133,33 @@ def main() -> None:
         if rag_ok:
             rag_choice_ok_count += 1
         tools_str = ", ".join(d["tools_used"]) or "—"
+        extra = d.get("extra_tools")
+        if extra is None:
+            extra = sorted(used_set - t3_required[key])
+        t3_extra_by_key[key] = extra
+        extra_str = ", ".join(extra) or "—"
         t3_rows.append(
-            f"| {key} | {expected_rag_behavior} | {tools_str} | {d['elapsed_ms']} | {'так' if rag_ok else 'ні'} |"
+            f"| {key} | {expected_rag_behavior} | {tools_str} | {extra_str} | {d['elapsed_ms']} | {'так' if rag_ok else 'ні'} |"
         )
     t3_table = "\n".join(t3_rows)
+
+    extras_present = {k: v for k, v in t3_extra_by_key.items() if v}
+    if extras_present:
+        t3_extra_note = "У Завданні 3 агент додавав допоміжні виклики: " + "; ".join(
+            f"`{k}` — {', '.join(v)}" for k, v in extras_present.items()
+        ) + "."
+    else:
+        t3_extra_note = "У цьому прогоні допоміжних викликів поза потрібними tools у Завданні 3 не було."
+
+    timed = [(k, d["elapsed_ms"]) for k, d in demos.items() if isinstance(d, dict) and "elapsed_ms" in d]
+    if timed:
+        slowest_key, slowest_ms = max(timed, key=lambda x: x[1])
+        latency_note = (
+            f"Найдовший сценарій — `{slowest_key}` ({slowest_ms} мс): час залежить від затримки API Gemini, "
+            "повторних спроб при `429`/`503` і (для першого запиту до `search_knowledge`) завантаження embedding-моделі в пам'ять."
+        )
+    else:
+        latency_note = "Час виконання залежить від затримки API Gemini та повторних спроб при `429`/`503`."
 
     # Таблиця Завдання 4 (HITL)
     t4_rows = []
@@ -204,7 +249,7 @@ def main() -> None:
 | Сценарій | Тип | Кроків | Перепланувань | Викликані tools | Час, мс | Статус |
 |---|---|---|---|---|---|---|
 {t1_table}
-
+{t1_note}
 ### Завдання 2 — `SqliteSaver` Persistence та ізоляція `thread_id`
 - **Справжній перезапуск між процесами (`thread_id="session-resume-001"`):**
   - Фаза 1: `PID = {p1.get('pid')}`, зупинка через `interrupt_after=["executor"]` після кроку `{p1.get('current_step')}/{len(p1.get('plan', []))}` (`results = {p1.get('results_count')}`).
@@ -213,11 +258,11 @@ def main() -> None:
 - **Перевірка `agent_state.db`:** загалом `{total_checkpoints}` checkpoints для `{len(threads)}` сесій ({threads_formatted}); WAL-буфер скинуто через `PRAGMA wal_checkpoint(TRUNCATE)`.
 
 ### Завдання 3 — Agentic RAG (самостійний вибір RAG vs Tools)
-| Сценарій | Очікувана стратегія | Фактичні tools | Час, мс | Коректний вибір RAG |
-|---|---|---|---|---|
+| Сценарій | Очікувана стратегія | Фактичні tools | Додаткові (допустимі) tools | Час, мс | Коректний вибір RAG |
+|---|---|---|---|---|---|
 {t3_table}
 
-Стратегія вибору RAG спрацювала коректно у **{rag_choice_ok_count}/3** сценаріях: на довідковому запиті агент звернувся лише до `search_knowledge`, на розрахунковому взагалі не викликав RAG (додавши допоміжний `search_universities` перед `estimate_total_cost`), а на гібридному поєднав табличні інструменти з базою знань.
+**Критерій:** агент має викликати потрібні tools сценарію й не викликати заборонені (у довідковому запиті — жодних табличних tools, у розрахунковому — `search_knowledge`); допоміжні виклики поза цими списками допускаються й винесені в окрему колонку. Стратегія вибору RAG спрацювала у **{rag_choice_ok_count}/{len(t3_rows)}** сценаріїв.
 
 ### Завдання 4 — HITL (`approve` / `reject` / `edit`)
 | Сценарій | `thread_id` | Рішення | `stop_reason` | Записів у БД | Спеціальність у записі |
@@ -231,7 +276,8 @@ def main() -> None:
 
 ## 7. Обмеження та напрямки покращення
 - Дані університетів, курси валют і дані заявника (`Test Student`) є демонстраційними (mock).
-- Поведінка LLM недетермінована: у `T3_tool_only` та `T3_hybrid` планувальник інколи додає зайвий перевірочний крок (`search_universities` або `get_admission_requirements`).
+- Поведінка LLM недетермінована. {t3_extra_note}
+- {latency_note}
 - На безкоштовному тарифі Gemini API можливі тимчасові помилки `429`/`503` (пом'якшено паузою `DEMO_PAUSE = {DEMO_PAUSE:.0f} с` та `call_with_retry`).
 - Для production-використання з високим навантаженням варто перейти на `AsyncSqliteSaver` / `AsyncPostgresSaver`, `ainvoke` та винести векторне сховище у зовнішній сервіс.
 

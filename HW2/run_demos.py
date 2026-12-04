@@ -131,6 +131,7 @@ def run_task1(llm: Any, store: dict[str, Any], resume: bool) -> None:
                 "total_steps": res.get("total_steps", 0),
                 "replan_count": res.get("replan_count", 0),
                 "tools_used": used_tools,
+                "tool_calls_log": res.get("tool_calls_log", []),
                 "stop_reason": res.get("stop_reason", ""),
                 "elapsed_ms": elapsed_ms,
                 "final_answer": res.get("final_answer", ""),
@@ -282,25 +283,29 @@ def run_task3(llm: Any, store: dict[str, Any], resume: bool) -> None:
     app = build_plan_execute_graph(llm, tools=ALL_TOOLS, replan_mode="smart")
     cfg = {"recursion_limit": recursion_limit_for()}
 
+    # Критерій вибору: required — tools, які агент ОБОВ'ЯЗКОВО має викликати; forbidden — які не повинні
+    # з'явитися. Допоміжні виклики поза цими списками (наприклад, search_universities для розв'язання
+    # назви вишу) допускаються й фіксуються в extra_tools.
+    other_than_rag = [t.name for t in ALL_TOOLS if t.name != "search_knowledge"]
     cases = [
         (
             "T3_rag_only",
             "Як відкрити блокований рахунок Sperrkonto для німецької візи і чи потрібен апостиль для Чехії?",
-            [["search_knowledge"]],
+            {"required": ["search_knowledge"], "forbidden": other_than_rag},
         ),
         (
             "T3_tool_only",
             "Порахуй повну вартість 2 років навчання в TUM зі стипендією 50% у USD.",
-            [["estimate_total_cost"]],
+            {"required": ["estimate_total_cost"], "forbidden": ["search_knowledge"]},
         ),
         (
             "T3_hybrid",
             "Підбери магістратуру з медицини в Чехії (CZ) до 7000 EUR і поясни, чи потрібна нострифікація диплома.",
-            [["search_universities", "search_knowledge"]],
+            {"required": ["search_universities", "search_knowledge"], "forbidden": []},
         ),
     ]
 
-    for key, query, allowed_sets in cases:
+    for key, query, rule in cases:
         if resume and key in store["demos"]:
             print(f"  [skip] {key} вже виконано.")
             continue
@@ -310,7 +315,11 @@ def run_task3(llm: Any, store: dict[str, Any], resume: bool) -> None:
         elapsed_ms = int((time.monotonic() - t0) * 1000)
 
         used_tools = [t["name"] for t in res.get("tool_calls_log", [])]
-        tools_ok = any(set(used_tools) == set(allowed) for allowed in allowed_sets)
+        used_set = set(used_tools)
+        missing = [t for t in rule["required"] if t not in used_set]
+        violated = [t for t in rule["forbidden"] if t in used_set]
+        extra_tools = sorted(used_set - set(rule["required"]))
+        tools_ok = not missing and not violated
         print(f"     done: tools={used_tools}, tools_ok={tools_ok}, time={elapsed_ms}ms")
         _record_demo(
             store,
@@ -318,8 +327,10 @@ def run_task3(llm: Any, store: dict[str, Any], resume: bool) -> None:
             {
                 "task": "task3",
                 "query": query,
-                "allowed_tool_sets": allowed_sets,
+                "required_tools": rule["required"],
+                "forbidden_tools": rule["forbidden"],
                 "tools_used": used_tools,
+                "extra_tools": extra_tools,
                 "tools_ok": tools_ok,
                 "total_steps": res.get("total_steps", 0),
                 "elapsed_ms": elapsed_ms,
@@ -354,7 +365,7 @@ def run_task4(llm: Any, store: dict[str, Any], resume: bool, interactive: bool =
             (
                 "T4_hitl_edit",
                 "hitl-edit",
-                {"decision": "edit", "updated_args": {"specialty": "Data Science", "application_fee_eur": 75.0}},
+                {"decision": "edit", "updated_args": {"specialty": "Data Science", "application_fee_eur": 90.0}},
             ),
         ]
 

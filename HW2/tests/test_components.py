@@ -207,6 +207,66 @@ def test_hitl_edit_and_invalid_edit_retry(tmp_path):
     assert rows[0]["specialty"] == "Data Science" and rows[0]["application_fee_eur"] == 90.0
 
 
+def test_hitl_three_invalid_edits_fail_safe_to_reject(tmp_path):
+    """Три невалідні edit поспіль (початковий interrupt + 2 повтори) -> fail-safe reject без запису в БД.
+
+    Також перевіряє порядкове зіставлення resume-значень: кожна наступна відповідь потрапляє
+    у наступний interrupt() цього ж вузла (поле attempt у payload зростає 1, 2).
+    """
+    db_path = str(tmp_path / "hitl_three_invalid.db")
+    conn = sqlite3.connect(db_path, check_same_thread=False)
+    saver = SqliteSaver(conn)
+
+    fake_llm = ScriptedLLM(
+        plan_responses=[Plan(goal="Подати заявку в TUM", steps=["Подати заявку [tool: submit_application]"])],
+        executor_responses=[AIMessage(content="", tool_calls=[_tc("c1", "submit_application", _sample_submit_args())])],
+        replan_responses=[ReplanDecision(action="finish", reasoning="Ок", final_answer="Не повинно викликатись.")],
+    )
+    app = build_plan_execute_graph(fake_llm, checkpointer=saver, db_path=db_path)
+    cfg = {"configurable": {"thread_id": "t-three-invalid"}, "recursion_limit": recursion_limit_for()}
+    bad_edit = {"decision": "edit", "updated_args": {"applicant_email": "bad-email"}}
+
+    paused = app.invoke(make_initial_state("Подай заявку в TUM"), config=cfg)
+    assert "__interrupt__" in paused
+
+    for expected_attempt in (1, 2):
+        paused = app.invoke(Command(resume=bad_edit), config=cfg)
+        assert "__interrupt__" in paused
+        assert paused["__interrupt__"][0].value["attempt"] == expected_attempt
+
+    done = app.invoke(Command(resume=bad_edit), config=cfg)
+    conn.close()
+
+    assert "__interrupt__" not in done
+    assert done["user_rejected"] is True and done["stop_reason"] == "user_rejected"
+    assert fake_llm.replan_calls == 0  # детермінований вихід без LLM
+    assert len(list_submitted_applications(db_path)) == 0
+
+
+def test_hitl_idempotency_key_uses_thread_id_from_config(tmp_path):
+    """thread_id для ключа береться з config (у стані його немає): різні треди -> різні ключі."""
+    db_path = str(tmp_path / "hitl_keys.db")
+    conn = sqlite3.connect(db_path, check_same_thread=False)
+    saver = SqliteSaver(conn)
+
+    for thread_id in ("thread-A", "thread-B"):
+        fake_llm = ScriptedLLM(
+            plan_responses=[Plan(goal="Подати заявку в TUM", steps=["Подати заявку [tool: submit_application]"])],
+            executor_responses=[AIMessage(content="", tool_calls=[_tc("c1", "submit_application", _sample_submit_args())])],
+            replan_responses=[ReplanDecision(action="finish", reasoning="Ок", final_answer="Подано.")],
+        )
+        app = build_plan_execute_graph(fake_llm, checkpointer=saver, db_path=db_path)
+        cfg = {"configurable": {"thread_id": thread_id}, "recursion_limit": recursion_limit_for()}
+        state = make_initial_state("Подай заявку в TUM")
+        assert "thread_id" not in state  # поля thread_id у стані немає свідомо
+        app.invoke(state, config=cfg)
+        app.invoke(Command(resume={"decision": "approve"}), config=cfg)
+    conn.close()
+
+    keys = sorted(row["idempotency_key"] for row in list_submitted_applications(db_path))
+    assert keys == ["thread-A:1", "thread-B:1"]
+
+
 def test_hitl_unknown_decision_fails_safe_to_reject(tmp_path):
     db_path = str(tmp_path / "hitl_unknown.db")
     conn = sqlite3.connect(db_path, check_same_thread=False)
