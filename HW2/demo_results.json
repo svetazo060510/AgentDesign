@@ -1,0 +1,240 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "demos": {
+    "T1_simple": {
+      "task": "task1",
+      "kind": "simple",
+      "query": "Які вимоги до вступу (GPA, IELTS, дедлайн, proof of funds) у TUM?",
+      "goal": "Отримати вимоги до вступу у Технічний університет Мюнхена (TUM)",
+      "final_plan": [
+        "Отримати вимоги вступу для університету TUM [tool: get_admission_requirements]"
+      ],
+      "total_steps": 1,
+      "replan_count": 0,
+      "tools_used": [
+        "get_admission_requirements"
+      ],
+      "stop_reason": "completed",
+      "elapsed_ms": 23818,
+      "final_answer": "Ось вимоги до вступу у Технічний університет Мюнхена (TUM) (усі дані демонстраційні): мінімальний середній бал GPA становить 3.2 за шкалою 0.0-4.0, необхідний мінімальний бал IELTS — 6.5, дедлайн подачі документів — 2027-05-31, а підтвердження фінансової спроможності вимагає суми 11904 EUR."
+    },
+    "T1_complex": {
+      "task": "task1",
+      "kind": "complex",
+      "query": "Підбери магістратуру з медицини у Чехії (CZ) до 7000 EUR. Для знайденого вишу покажи дедлайн і proof of funds, перевір мої шанси з GPA 3.2, IELTS 6.5 і бюджетом 16000 EUR, а також порахуй вартість за 1 рік у USD зі стипендією 20%.",
+      "goal": "Підібрати магістратуру з медицини у Чехії до 7000 EUR, перевірити вимоги, шанси вступу та розрахувати вартість у USD.",
+      "final_plan": [
+        "Знайти університети з медицини у Чехії вартістю до 7000 EUR [tool: search_universities]",
+        "Отримати вимоги вступу (дедлайн та proof of funds) для знайденого університету [tool: get_admission_requirements]",
+        "Перевірити шанси вступу за GPA 3.2, IELTS 6.5 та бюджетом 16000 EUR [tool: check_eligibility]",
+        "Розрахувати повну вартість за 1 рік у USD зі стипендією 20% [tool: estimate_total_cost]"
+      ],
+      "total_steps": 4,
+      "replan_count": 0,
+      "tools_used": [
+        "search_universities",
+        "get_admission_requirements",
+        "check_eligibility",
+        "estimate_total_cost"
+      ],
+      "stop_reason": "completed",
+      "elapsed_ms": 31943,
+      "final_answer": "За результатами підбору (демонстраційні дані): Карлів університет (Charles University, Прага, Чехія) пропонує магістратуру з медицини (Medicine). Річна вартість навчання становить 6000 EUR (що вкладається у ваш бюджет до 7000 EUR). Вимоги до вступу: мінімальний GPA 3.0 (ваший показник 3.2), мінімальний бал IELTS 6.5 (ваш результат 6.5), дедлайн подачі документів — 2027-04-30, підтвердження коштів — 7500 EUR. Ви відповідаєте всім критеріям вступу (eligible: true). Розрахунок вартості у USD (станом на 2026-11-01) з урахуванням знижки за стипендією 20.0%: вартість навчання після стипендії — 5184.0 EUR, витрати на проживання на рік — 10368.0 EUR, річний загальний кошторис — 15552.0 USD (total_for_all_years: 15552.0 USD)."
+    },
+    "T1_replan": {
+      "task": "task1",
+      "kind": "replan",
+      "query": "Знайди магістратуру з AI у Нідерландах (NL) з вартістю навчання до 5000 EUR на рік. Якщо в Нідерландах таких немає, зміни план і знайди альтернативу з AI у Німеччині (DE) до 5000 EUR.",
+      "goal": "Знайти магістратуру з AI у Нідерландах або Німеччині вартістю до 5000 EUR на рік",
+      "final_plan": [
+        "Шукати університети з AI в Польщі або Чехії вартістю до 5000 EUR [tool: search_universities]"
+      ],
+      "total_steps": 2,
+      "replan_count": 1,
+      "tools_used": [
+        "search_universities",
+        "search_universities"
+      ],
+      "stop_reason": "completed",
+      "elapsed_ms": 21603,
+      "final_answer": "За результатами пошуку (демонстраційні дані), у Німеччині знайдено магістратуру з AI у Technical University of Munich (TUM), розташованому в місті Munich. Вартість навчання становить 4000.0 EUR на рік, що повністю відповідає вашому бюджету до 5000 EUR."
+    },
+    "T2_restart_phase1": {
+      "task": "task2",
+      "thread_id": "session-resume-001",
+      "pid": 36264,
+      "plan": [
+        "Знайти університети у Словаччині за спеціальністю медицина та бюджетом до 6000 EUR [tool: search_universities]",
+        "Отримати вимоги вступу для знайдених університетів [tool: get_admission_requirements]",
+        "Розрахувати загальну вартість навчання та проживання за 1 рік у EUR [tool: estimate_total_cost]"
+      ],
+      "current_step": 1,
+      "results_count": 1,
+      "results_preview": [
+        "Крок 1 [search_universities]: {\"data_type\": \"demonstration_mock_data\", \"count\": 1, \"universities\": [{\"id\": \"UNIBA\", \"name\": \"Comenius University Bratislava\", \"country\": \"SK\", \"city\": \"Bratislava\", \"de"
+      ]
+    },
+    "T2_restart_phase2": {
+      "task": "task2",
+      "thread_id": "session-resume-001",
+      "pid": 36273,
+      "restored_from_step": 1,
+      "total_steps": 3,
+      "stop_reason": "completed",
+      "elapsed_ms": 4696,
+      "final_answer": "За результатами пошуку (демонстраційні дані) для магістратури з медицини у Словаччині підходить Comenius University Bratislava у місті Братислава. Вартість навчання становить 4500 EUR на рік. Вимоги до вступу: мінімальний GPA 2.8 за шкалою 0.0-4.0, мінімальний бал IELTS 6.0, дедлайн подачі документів — 2027-05-15, необхідне підтвердження фінансування в розмірі 5000 EUR. Орієнтовна загальна вартість за перший рік (включаючи проживання 8400 EUR) складає 12900 EUR."
+    },
+    "T2_thread_isolation": {
+      "task": "task2",
+      "thread_id": "session-isolated-002",
+      "query": "Які вимоги до вступу в University of Warsaw (UW)?",
+      "total_steps": 1,
+      "stop_reason": "completed",
+      "isolated_ok": true,
+      "final_answer": "Зверніть увагу, що дані демонстраційні. За результатами запиту до University of Warsaw (Польща), вимоги для вступу такі: мінімальний GPA становить 2.7 (за шкалою 0.0-4.0), мінімальний бал IELTS — 6.0, дедлайн подачі документів — 2027-07-15, а необхідне підтвердження фінансування складає 7200 EUR."
+    },
+    "T3_rag_only": {
+      "task": "task3",
+      "query": "Як відкрити блокований рахунок Sperrkonto для німецької візи і чи потрібен апостиль для Чехії?",
+      "allowed_tool_sets": [
+        [
+          "search_knowledge"
+        ]
+      ],
+      "tools_used": [
+        "search_knowledge",
+        "search_knowledge"
+      ],
+      "tools_ok": true,
+      "total_steps": 2,
+      "elapsed_ms": 54285,
+      "final_answer": "Ось інформація про відкриття блокованого рахунку Sperrkonto для візи до Німеччини та вимоги щодо легалізації документів для Чехії (усі дані є демонстраційними). Для німецької студентської візи (National Visa D) ключовою фінансовою умовою є відкриття блокованого рахунку Sperrkonto через сервіси на кшталт Expatrio або Coracle із сумою 11 904 EUR на рік (992 EUR на місяць). Щодо вимог для Чехії (CZ), для легалізації українського диплома та додатка з оцінками ставиться штамп апостиль у Міністерстві освіти України. Для зарахування часто потрібна нострифікація — офіційне визнання еквівалентності освіти, яке триває від 30 до 60 днів, а переклад документів має виконувати судовий або присяжний перекладач (sworn translator)."
+    },
+    "T3_tool_only": {
+      "task": "task3",
+      "query": "Порахуй повну вартість 2 років навчання в TUM зі стипендією 50% у USD.",
+      "allowed_tool_sets": [
+        [
+          "estimate_total_cost"
+        ]
+      ],
+      "tools_used": [
+        "search_universities",
+        "estimate_total_cost"
+      ],
+      "tools_ok": false,
+      "total_steps": 2,
+      "elapsed_ms": 13836,
+      "final_answer": "За результатами розрахунку (демонстраційні дані станом на 2026-11-01), повна вартість 2 років навчання в Technical University of Munich (TUM) зі стипендією 50% становить 30240.0 USD. Щорічні витрати після застосування стипендії складають 15120.0 USD (включно з платою за навчання після знижки 2160.0 EUR та витратами на проживання 12960.0 EUR)."
+    },
+    "T3_hybrid": {
+      "task": "task3",
+      "query": "Підбери магістратуру з медицини в Чехії (CZ) до 7000 EUR і поясни, чи потрібна нострифікація диплома.",
+      "allowed_tool_sets": [
+        [
+          "search_universities",
+          "search_knowledge"
+        ]
+      ],
+      "tools_used": [
+        "search_universities",
+        "get_admission_requirements",
+        "search_knowledge"
+      ],
+      "tools_ok": false,
+      "total_steps": 3,
+      "elapsed_ms": 22458,
+      "final_answer": "За результатами пошуку (демонстраційні дані), у Чехії під вашу ціль підходить програма магістратури з медицини в Charles University (Прага). Вартість навчання становить 6000 EUR на рік, що відповідає вашому бюджету до 7000 EUR. Мінімальний середній бал (GPA) для вступу складає 3.0 (за шкалою 0.0-4.0), мінімальний бал IELTS — 6.5, дедлайн подачі документів — 2027-04-30, а підтвердження фінансування вимагається на суму 7500 EUR. Процедура нострифікації диплома в Чехії передбачає легалізацію українського диплома (апостиль у Міністерстві освіти України) та офіційне визнання еквівалентності освіти в Чехії (nostrification), яке займає від 30 до 60 днів. Переклад документів має виконуватися судовим або присяжним перекладачем."
+    },
+    "T4_hitl_approve": {
+      "task": "task4",
+      "thread_id": "hitl-approve",
+      "decision": "approve",
+      "interrupt_args": {
+        "degree": "master",
+        "applicant_name": "Test Student",
+        "application_fee_eur": 75,
+        "specialty": "AI",
+        "applicant_email": "test.student@example.com",
+        "university": "TUM"
+      },
+      "resume_payload": {
+        "decision": "approve"
+      },
+      "stop_reason": "completed",
+      "rows_before": 0,
+      "rows_after": 1,
+      "last_row": {
+        "application_id": "APP-TUM-D8B6E8",
+        "idempotency_key": "hitl-approve:2",
+        "university_id": "TUM",
+        "university_name": "Technical University of Munich",
+        "degree": "master",
+        "specialty": "AI",
+        "applicant_name": "Test Student",
+        "applicant_email": "test.student@example.com",
+        "application_fee_eur": 75.0,
+        "created_at": "2026-12-04T19:19:45.040439+00:00"
+      },
+      "final_answer": "Усі дані є демонстраційними (demonstration_mock_data). Офіційну заявку на магістратуру до Technical University of Munich (TUM) на спеціальність AI успішно подано. Ідентифікатор заявки: APP-TUM-D8B6E8. Статус: submitted. Дата створення: 2026-12-04T19:19:45.040439+00:00. Вартість подачі заявки складає 75.0 EUR. Вимоги університету включали мінімальний GPA 3.2 (за шкалою 0.0-4.0), мінімальний бал IELTS 6.5, дедлайн подачі 2027-05-31, а також підтвердження фінансування у розмірі 11904 EUR."
+    },
+    "T4_hitl_reject": {
+      "task": "task4",
+      "thread_id": "hitl-reject",
+      "decision": "reject",
+      "interrupt_args": {
+        "university": "TUM",
+        "applicant_email": "test.student@example.com",
+        "specialty": "AI",
+        "application_fee_eur": 75,
+        "applicant_name": "Test Student",
+        "degree": "master"
+      },
+      "resume_payload": {
+        "decision": "reject",
+        "reason": "Хочу спершу уточнити стипендію"
+      },
+      "stop_reason": "user_rejected",
+      "rows_before": 1,
+      "rows_after": 1,
+      "last_row": null,
+      "final_answer": "Подачу заявки скасовано за рішенням користувача (HITL reject).\n\nІсторія виконаних кроків:\nКрок 1 [get_admission_requirements]: {\"data_type\": \"demonstration_mock_data\", \"id\": \"TUM\", \"name\": \"Technical University of Munich\", \"country\": \"DE\", \"gpa_scale\": \"0.0-4.0\", \"min_gpa\": 3.2, \"min_ielts\": 6.5, \"deadline\": \"2027-05-31\", \"proof_of_funds_eur\": 11904}\nКрок 2 [HITL:reject] Дію submit_application скасовано. Причина: Хочу спершу уточнити стипендію"
+    },
+    "T4_hitl_edit": {
+      "task": "task4",
+      "thread_id": "hitl-edit",
+      "decision": "edit",
+      "interrupt_args": {
+        "degree": "master",
+        "specialty": "AI",
+        "application_fee_eur": 75,
+        "applicant_name": "Test Student",
+        "applicant_email": "test.student@example.com",
+        "university": "TUM"
+      },
+      "resume_payload": {
+        "decision": "edit",
+        "updated_args": {
+          "specialty": "Data Science",
+          "application_fee_eur": 75.0
+        }
+      },
+      "stop_reason": "completed",
+      "rows_before": 1,
+      "rows_after": 2,
+      "last_row": {
+        "application_id": "APP-TUM-61348A",
+        "idempotency_key": "hitl-edit:2",
+        "university_id": "TUM",
+        "university_name": "Technical University of Munich",
+        "degree": "master",
+        "specialty": "Data Science",
+        "applicant_name": "Test Student",
+        "applicant_email": "test.student@example.com",
+        "application_fee_eur": 75.0,
+        "created_at": "2026-12-04T19:20:34.183971+00:00"
+      },
+      "final_answer": "Офіційну заявку на магістратуру в Technical University of Munich (TUM) на спеціальність Data Science для кандидата Test Student успішно подано. Нижче наведено деталі подачі (усі дані демонстраційні): ID заявки: APP-TUM-61348A, університет: Technical University of Munich, ступінь: master, спеціальність: Data Science, кандидат: Test Student (test.student@example.com), збір за подачу заявки: 75.0 EUR, дата створення: 2026-12-04T19:20:34.183971+00:00."
+    }
+  }
+}

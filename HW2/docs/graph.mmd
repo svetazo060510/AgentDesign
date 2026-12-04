@@ -1,0 +1,24 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	planner(planner)
+	executor(executor)
+	hitl_gate(hitl_gate)
+	hitl_execute(hitl_execute)
+	replanner(replanner)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> planner;
+	executor -.-> hitl_gate;
+	executor -.-> replanner;
+	hitl_execute --> replanner;
+	hitl_gate --> hitl_execute;
+	planner --> executor;
+	replanner -.-> __end__;
+	replanner -.-> executor;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
