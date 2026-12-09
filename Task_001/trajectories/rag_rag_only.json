@@ -1,0 +1,57 @@
+{
+  "run_id": "rag-rag_only",
+  "agent_type": "react",
+  "thread_id": "rag-rag_only",
+  "started_at": "2026-12-08T15:00:01.519117+00:00",
+  "stop_reason": "completed",
+  "total_events": 3,
+  "events": [
+    {
+      "run_id": "rag-rag_only",
+      "thread_id": "rag-rag_only",
+      "ts": "2026-12-08T15:00:02.603094+00:00",
+      "node": "agent_node",
+      "step_id": 1,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 1077.18,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "rag-rag_only",
+      "thread_id": "rag-rag_only",
+      "ts": "2026-12-08T15:00:09.557528+00:00",
+      "node": "tools_node",
+      "step_id": 1,
+      "type": "tool_call",
+      "tool": "search_analytics_kb",
+      "args": {
+        "top_k": 3,
+        "query": "IQR vs Z-score аномалії вибір методу"
+      },
+      "status": "ok",
+      "duration_ms": 6953.21,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-rag_only",
+      "thread_id": "rag-rag_only",
+      "ts": "2026-12-08T15:00:16.736528+00:00",
+      "node": "agent_node",
+      "step_id": 2,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 7176.86,
+      "fallback_used": false,
+      "stop_reason": "completed",
+      "detail": "tool_calls=0"
+    }
+  ]
+}

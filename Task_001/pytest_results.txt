@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- /Users/svitlana/AgentDesign/Task_001/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/svitlana/AgentDesign/Task_001
+configfile: pytest.ini
+testpaths: tests
+plugins: langsmith-0.16.9, anyio-4.16.0
+collecting ... collected 44 items / 1 deselected / 43 selected
+
+tests/test_agents.py::test_oscillation_detector_repeats_and_alternation PASSED [  2%]
+tests/test_agents.py::test_react_cycle_and_trajectory_json PASSED        [  4%]
+tests/test_agents.py::test_react_max_steps_and_loop_detected PASSED      [  6%]
+tests/test_agents.py::test_react_timeout_with_fake_clock PASSED          [  9%]
+tests/test_agents.py::test_sqlite_saver_persistence_and_thread_isolation PASSED [ 11%]
+tests/test_agents.py::test_hitl_approve_deletes_staging_and_reject_preserves_sales PASSED [ 13%]
+tests/test_agents.py::test_react_stop_reasons_return_partial_summary PASSED [ 16%]
+tests/test_agents.py::test_react_fallback_and_validation_error_recovery PASSED [ 18%]
+tests/test_agents.py::test_react_passes_per_call_llm_timeout PASSED      [ 20%]
+tests/test_agents.py::test_plan_execute_replan_changes_strategy_and_merges_trajectory PASSED [ 23%]
+tests/test_agents.py::test_plan_execute_respects_max_replans PASSED      [ 25%]
+tests/test_agents.py::test_plan_execute_deadline_is_reset_for_each_request PASSED [ 27%]
+tests/test_schemas.py::test_run_query_valid_inputs PASSED                [ 30%]
+tests/test_schemas.py::test_run_query_rejects_unknown_table_and_column PASSED [ 32%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[1=1] PASSED [ 34%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-07'; DROP TABLE sales_2025] PASSED [ 37%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-07' -- comment] PASSED [ 39%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-07' /* comment */] PASSED [ 41%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-07' OR region = 'Kyiv'] PASSED [ 44%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-07] PASSED [ 46%]
+tests/test_schemas.py::test_where_clause_blocks_sql_injections_and_broken_quotes[month = '2025-"07'] PASSED [ 48%]
+tests/test_schemas.py::test_where_clause_normalizes_spaces_quotes_and_case[month='2025-07'-month = ?-expected_params0] PASSED [ 51%]
+tests/test_schemas.py::test_where_clause_normalizes_spaces_quotes_and_case[month = '2025-07'-month = ?-expected_params1] PASSED [ 53%]
+tests/test_schemas.py::test_where_clause_normalizes_spaces_quotes_and_case[month = "2025-07"-month = ?-expected_params2] PASSED [ 55%]
+tests/test_schemas.py::test_where_clause_normalizes_spaces_quotes_and_case[month  =  '2025-07' and category = "Electronics"-month = ? AND category = ?-expected_params3] PASSED [ 58%]
+tests/test_schemas.py::test_where_clause_normalizes_spaces_quotes_and_case[category in ('Electronics', "Home")-category IN (?, ?)-expected_params4] PASSED [ 60%]
+tests/test_schemas.py::test_delete_records_requires_non_empty_where PASSED [ 62%]
+tests/test_schemas.py::test_describe_stats_valid_and_invalid PASSED      [ 65%]
+tests/test_schemas.py::test_detect_anomalies_validation PASSED           [ 67%]
+tests/test_schemas.py::test_linear_forecast_validation PASSED            [ 69%]
+tests/test_schemas.py::test_numeric_inputs_reject_nan_and_infinity PASSED [ 72%]
+tests/test_schemas.py::test_linear_forecast_ignore_indices_validation PASSED [ 74%]
+tests/test_schemas.py::test_plan_validator_limits_and_cleaning PASSED    [ 76%]
+tests/test_schemas.py::test_replan_decision_requires_fields_for_action PASSED [ 79%]
+tests/test_tools.py::test_run_query_monthly_mom_matches_ground_truth PASSED [ 81%]
+tests/test_tools.py::test_run_query_scalar_sum_and_error_hint PASSED     [ 83%]
+tests/test_tools.py::test_describe_stats_and_anomalies_both_methods PASSED [ 86%]
+tests/test_tools.py::test_linear_forecast_matches_ground_truth PASSED    [ 88%]
+tests/test_tools.py::test_fallbacks_zscore_to_iqr_and_linear_to_moving_average PASSED [ 90%]
+tests/test_tools.py::test_delete_records_preview_idempotency_audit_and_row_limit PASSED [ 93%]
+tests/test_tools.py::test_rag_search_offline_with_fake_embeddings PASSED [ 95%]
+tests/test_tools.py::test_linear_forecast_ignore_indices_keeps_time_axis PASSED [ 97%]
+tests/test_tools.py::test_linear_fallback_not_used_for_invalid_input PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_tools.py::test_rag_search_offline_with_fake_embeddings
+  /Users/svitlana/AgentDesign/Task_001/.venv/lib/python3.13/site-packages/chromadb/api/collection_configuration.py:327: DeprecationWarning: legacy embedding function config: 'FakeEmbeddingFunction' object has no attribute 'get_config'
+    return json.dumps(create_collection_configuration_to_json(config, metadata))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 43 passed, 1 deselected, 1 warning in 1.39s ==================

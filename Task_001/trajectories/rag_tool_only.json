@@ -1,0 +1,97 @@
+{
+  "run_id": "rag-tool_only",
+  "agent_type": "react",
+  "thread_id": "rag-tool_only",
+  "started_at": "2026-12-08T15:00:24.749332+00:00",
+  "stop_reason": "completed",
+  "total_events": 5,
+  "events": [
+    {
+      "run_id": "rag-tool_only",
+      "thread_id": "rag-tool_only",
+      "ts": "2026-12-08T15:01:30.055489+00:00",
+      "node": "agent_node",
+      "step_id": 1,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 65290.39,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "rag-tool_only",
+      "thread_id": "rag-tool_only",
+      "ts": "2026-12-08T15:01:30.060765+00:00",
+      "node": "tools_node",
+      "step_id": 1,
+      "type": "tool_call",
+      "tool": "run_query",
+      "args": {
+        "table": "sales_2025",
+        "columns": [
+          "total_price"
+        ],
+        "where_clause": "category = 'Electronics'",
+        "aggregation": "sum"
+      },
+      "status": "error",
+      "duration_ms": 3.66,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-tool_only",
+      "thread_id": "rag-tool_only",
+      "ts": "2026-12-08T15:01:41.620891+00:00",
+      "node": "agent_node",
+      "step_id": 2,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 11558.99,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "rag-tool_only",
+      "thread_id": "rag-tool_only",
+      "ts": "2026-12-08T15:01:41.626984+00:00",
+      "node": "tools_node",
+      "step_id": 2,
+      "type": "tool_call",
+      "tool": "run_query",
+      "args": {
+        "aggregation": "sum",
+        "table": "sales_2025",
+        "columns": [
+          "revenue"
+        ],
+        "where_clause": "category = 'Electronics'"
+      },
+      "status": "ok",
+      "duration_ms": 3.91,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-tool_only",
+      "thread_id": "rag-tool_only",
+      "ts": "2026-12-08T15:01:45.413320+00:00",
+      "node": "agent_node",
+      "step_id": 3,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 3784.8,
+      "fallback_used": false,
+      "stop_reason": "completed",
+      "detail": "tool_calls=0"
+    }
+  ]
+}

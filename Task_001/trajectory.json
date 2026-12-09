@@ -1,0 +1,196 @@
+{
+  "run_id": "react-sales-2025",
+  "agent_type": "react",
+  "thread_id": "react-sales-2025",
+  "started_at": "2026-12-08T14:56:38.900094+00:00",
+  "stop_reason": "completed",
+  "total_events": 9,
+  "events": [
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:56:44.744296+00:00",
+      "node": "agent_node",
+      "step_id": 1,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 5790.45,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:56:44.747224+00:00",
+      "node": "tools_node",
+      "step_id": 1,
+      "type": "tool_call",
+      "tool": "run_query",
+      "args": {
+        "aggregation": "group_by_month_mom",
+        "table": "sales_2025"
+      },
+      "status": "ok",
+      "duration_ms": 1.0,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:56:52.842274+00:00",
+      "node": "agent_node",
+      "step_id": 2,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 8094.15,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:56:52.844423+00:00",
+      "node": "tools_node",
+      "step_id": 2,
+      "type": "tool_call",
+      "tool": "detect_anomalies",
+      "args": {
+        "method": "zscore",
+        "values": [
+          106000,
+          109000,
+          112000,
+          115000,
+          118000,
+          121000,
+          24000,
+          124000,
+          127000,
+          130000,
+          224000,
+          134000
+        ]
+      },
+      "status": "ok",
+      "duration_ms": 0.28,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:57:01.150034+00:00",
+      "node": "agent_node",
+      "step_id": 3,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 8304.5,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:57:01.152043+00:00",
+      "node": "tools_node",
+      "step_id": 3,
+      "type": "tool_call",
+      "tool": "linear_forecast",
+      "args": {
+        "values": [
+          106000,
+          109000,
+          112000,
+          115000,
+          118000,
+          121000,
+          24000,
+          124000,
+          127000,
+          130000,
+          224000,
+          134000
+        ],
+        "periods_ahead": 3
+      },
+      "status": "ok",
+      "duration_ms": 0.14,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:57:01.898898+00:00",
+      "node": "agent_node",
+      "step_id": 4,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 745.66,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:57:01.901772+00:00",
+      "node": "tools_node",
+      "step_id": 4,
+      "type": "tool_call",
+      "tool": "linear_forecast",
+      "args": {
+        "periods_ahead": 3,
+        "ignore_indices": [
+          6,
+          10
+        ],
+        "values": [
+          106000,
+          109000,
+          112000,
+          115000,
+          118000,
+          121000,
+          24000,
+          124000,
+          127000,
+          130000,
+          224000,
+          134000
+        ]
+      },
+      "status": "ok",
+      "duration_ms": 0.14,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "react-sales-2025",
+      "thread_id": "react-sales-2025",
+      "ts": "2026-12-08T14:57:13.333837+00:00",
+      "node": "agent_node",
+      "step_id": 5,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 11430.89,
+      "fallback_used": false,
+      "stop_reason": "completed",
+      "detail": "tool_calls=0"
+    }
+  ]
+}

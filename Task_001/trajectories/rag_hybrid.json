@@ -1,0 +1,118 @@
+{
+  "run_id": "rag-hybrid",
+  "agent_type": "react",
+  "thread_id": "rag-hybrid",
+  "started_at": "2026-12-08T15:01:53.416720+00:00",
+  "stop_reason": "completed",
+  "total_events": 6,
+  "events": [
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:01:55.722645+00:00",
+      "node": "agent_node",
+      "step_id": 1,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 2296.22,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=2"
+    },
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:01:55.728531+00:00",
+      "node": "tools_node",
+      "step_id": 1,
+      "type": "tool_call",
+      "tool": "run_query",
+      "args": {
+        "aggregation": "group_by_month_mom",
+        "table": "sales_2025"
+      },
+      "status": "ok",
+      "duration_ms": 4.26,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:01:55.758236+00:00",
+      "node": "tools_node",
+      "step_id": 1,
+      "type": "tool_call",
+      "tool": "search_analytics_kb",
+      "args": {
+        "query": "викиди вплив на лінійний прогноз аномалії"
+      },
+      "status": "ok",
+      "duration_ms": 29.62,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:01:59.236489+00:00",
+      "node": "agent_node",
+      "step_id": 2,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 3477.22,
+      "fallback_used": false,
+      "stop_reason": null,
+      "detail": "tool_calls=1"
+    },
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:01:59.239806+00:00",
+      "node": "tools_node",
+      "step_id": 2,
+      "type": "tool_call",
+      "tool": "detect_anomalies",
+      "args": {
+        "values": [
+          106000,
+          109000,
+          112000,
+          115000,
+          118000,
+          121000,
+          24000,
+          124000,
+          127000,
+          130000,
+          224000,
+          134000
+        ],
+        "method": "zscore"
+      },
+      "status": "ok",
+      "duration_ms": 0.25,
+      "fallback_used": false,
+      "stop_reason": null
+    },
+    {
+      "run_id": "rag-hybrid",
+      "thread_id": "rag-hybrid",
+      "ts": "2026-12-08T15:03:08.556061+00:00",
+      "node": "agent_node",
+      "step_id": 3,
+      "type": "llm_decision",
+      "tool": null,
+      "args": null,
+      "status": "ok",
+      "duration_ms": 69314.87,
+      "fallback_used": false,
+      "stop_reason": "completed",
+      "detail": "tool_calls=0"
+    }
+  ]
+}
