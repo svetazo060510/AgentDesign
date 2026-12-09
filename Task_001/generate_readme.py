@@ -197,7 +197,7 @@ Task_001/
 | --- | --- | --- |
 | `run_query(table, columns, where_clause, aggregation)` | Read-only запит до SQLite; `group_by_month_mom` одразу рахує помісячну виручку, MoM % і масив `values` | Whitelist таблиць і колонок, парсер `where_clause` (тільки `AND`, параметри `?`), підключення `mode=ro` |
 | `describe_stats(data_json)` | Базова статистика: count, sum, mean, median, std, min, max, Q1, Q3 | Непорожній JSON-масив скінченних чисел (відсіює `NaN` / `Infinity`) |
-| `detect_anomalies(values, method)` | Пошук викидів через `zscore` (`|z| > 2.0`) або `iqr` (`1.5 * IQR`) | Мінімум 4 числа; при нульовій дисперсії автоматичний fallback `zscore → iqr` |
+| `detect_anomalies(values, method)` | Пошук викидів через `zscore` (`abs(z) > 2.0`) або `iqr` (`1.5 * IQR`) | Мінімум 4 числа; при нульовій дисперсії автоматичний fallback `zscore → iqr` |
 | `linear_forecast(values, periods_ahead, ignore_indices)` | Лінійний прогноз (OLS) на 1..12 періодів; `ignore_indices` дозволяє прибрати аномалії без зміщення осі часу | Мінімум 3 точки після фільтрації; при збої OLS — fallback на ковзне середнє |
 | `delete_records(table, where_clause)` | Ризикова операція: видалення рядків + запис у `audit_log` в одній транзакції | Працює тільки через HITL, обов'язковий `where_clause`, ліміт `MAX_DELETE_ROWS = {MAX_DELETE_ROWS}` |
 | `search_analytics_kb(query, top_k)` | Пошук по локальній базі знань у ChromaDB | `query` від 2 символів, `top_k` у межах 1..5, фільтрація за `MAX_DISTANCE` |
