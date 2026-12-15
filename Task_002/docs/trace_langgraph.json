@@ -1,0 +1,14 @@
+{
+  "trace_id": "01a27a34-85fa-773d-a0cf-9f8a945f895f",
+  "run_name": "ChatGoogleGenerativeAI",
+  "status": "success",
+  "total_tokens": 1156,
+  "spans": [
+    {
+      "name": "ChatGoogleGenerativeAI",
+      "run_type": "llm",
+      "status": "success",
+      "total_tokens": 1156
+    }
+  ]
+}

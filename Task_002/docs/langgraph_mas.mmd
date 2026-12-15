@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guardrail(input_guardrail)
+	supervisor(supervisor)
+	data_loader(data_loader)
+	sales_analyst(sales_analyst)
+	anomaly_detector(anomaly_detector)
+	report_reviewer(report_reviewer)
+	export_hitl_node(export_hitl_node)
+	output_guardrail(output_guardrail)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guardrail;
+	anomaly_detector --> supervisor;
+	data_loader --> supervisor;
+	export_hitl_node --> supervisor;
+	input_guardrail -.-> output_guardrail;
+	input_guardrail -.-> supervisor;
+	report_reviewer --> supervisor;
+	sales_analyst --> supervisor;
+	supervisor -.-> anomaly_detector;
+	supervisor -.-> data_loader;
+	supervisor -.-> export_hitl_node;
+	supervisor -. &nbsp;FINISH&nbsp; .-> output_guardrail;
+	supervisor -.-> report_reviewer;
+	supervisor -.-> sales_analyst;
+	output_guardrail --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

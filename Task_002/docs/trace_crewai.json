@@ -1,0 +1,14 @@
+{
+  "trace_id": "01a27a32-8a84-7f3f-8ec7-e519965552b8",
+  "run_name": "crewai_sales_dashboard",
+  "status": "success",
+  "total_tokens": 0,
+  "spans": [
+    {
+      "name": "crewai_sales_dashboard",
+      "run_type": "chain",
+      "status": "success",
+      "total_tokens": 0
+    }
+  ]
+}
