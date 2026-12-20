@@ -5,12 +5,15 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import re
 import time
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable, Optional, TypeVar
+from typing import TYPE_CHECKING, Any, Awaitable, Callable, Optional, TypeVar
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+
+if TYPE_CHECKING:  # важка залежність імпортується лише під час створення LLM
+    from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
@@ -40,15 +43,19 @@ LLM_CALL_TIMEOUT_SEC: float = 60.0
 
 RETRY_ATTEMPTS: int = 3
 RETRY_BASE_DELAY: float = 3.0
+# Статус-коди шукаємо як окремі слова, щоб «5030 токенів» не вважалось помилкою 503
+TRANSIENT_STATUS_RE = re.compile(r"\b(?:429|500|502|503|504)\b")
 TRANSIENT_MARKERS: tuple[str, ...] = (
-    "429",
     "resource_exhausted",
-    "503",
-    "504",
     "unavailable",
     "deadline exceeded",
     "timeout",
+    "timed out",
+    "overloaded",
 )
+
+# Режим маршрутизації supervisor: hybrid — LLM пропонує, validate_route перевіряє; deterministic — без LLM-виклику
+ROUTING_MODE: str = os.getenv("ROUTING_MODE", "hybrid").strip().lower()
 
 T = TypeVar("T")
 
@@ -81,8 +88,10 @@ def init_llm(
     model_name: Optional[str] = None,
     temperature: float = 0.0,
     timeout: float = LLM_CALL_TIMEOUT_SEC,
-) -> ChatGoogleGenerativeAI:
+) -> "ChatGoogleGenerativeAI":
     """Ініціалізує Gemini LLM із temperature=0 для відтворюваних демо."""
+    from langchain_google_genai import ChatGoogleGenerativeAI
+
     api_key = os.getenv("GOOGLE_API_KEY", "").strip()
     if not api_key:
         raise ValueError("Не задано GOOGLE_API_KEY у .env або змінних оточення.")
@@ -115,10 +124,33 @@ def extract_token_usage(response: Any) -> tuple[int, int, int]:
     return prompt, completion, total
 
 
+def message_text(content: Any) -> str:
+    """Витягує чистий текст із відповіді LLM.
+
+    Gemini (як і інші моделі) може повертати content списком блоків
+    [{'type': 'text', 'text': '...'}]; str() такого списку дає сире repr, яке не можна показувати користувачу.
+    """
+    content = getattr(content, "content", content)
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict):
+                if item.get("type", "text") == "text" and item.get("text"):
+                    parts.append(str(item["text"]))
+            elif getattr(item, "text", None):
+                parts.append(str(item.text))
+        return "".join(parts).strip()
+    return str(content or "").strip()
+
+
 def is_transient_error(exc: Exception) -> bool:
-    """Визначає, чи є помилка тимчасовою (429/503/504/timeout) і варто повторити виклик."""
+    """Визначає, чи є помилка тимчасовою (429/5xx/timeout) і варто повторити виклик."""
     text = f"{type(exc).__name__}: {exc}".lower()
-    return any(marker in text for marker in TRANSIENT_MARKERS)
+    return bool(TRANSIENT_STATUS_RE.search(text)) or any(marker in text for marker in TRANSIENT_MARKERS)
 
 
 async def acall_with_retry(
@@ -186,6 +218,7 @@ class BudgetController:
     completion_tokens: int = 0
     cost_usd: float = 0.0
     elapsed_active_s: float = 0.0
+    llm_calls: int = 0
 
     def check(self) -> tuple[bool, str]:
         """Перевіряє, чи не перевищено жоден із лімітів бюджету."""
@@ -207,9 +240,11 @@ class BudgetController:
         completion_tokens: int = 0,
         total_tokens: Optional[int] = None,
         active_s: float = 0.0,
+        llm_calls: int = 0,
     ) -> None:
         """Реєструє один виконаний крок, токени, активний час і вартість."""
         self.current_step += 1
+        self.llm_calls += max(0, int(llm_calls))
         self.prompt_tokens += max(0, int(prompt_tokens))
         self.completion_tokens += max(0, int(completion_tokens))
         added_total = total_tokens if total_tokens is not None else (prompt_tokens + completion_tokens)
@@ -226,6 +261,7 @@ class BudgetController:
             "completion_tokens": self.completion_tokens,
             "cost_usd": self.cost_usd,
             "elapsed_active_s": self.elapsed_active_s,
+            "llm_calls": self.llm_calls,
         }
 
 

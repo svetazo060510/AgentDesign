@@ -7,3 +7,6 @@ chroma_db/
 *.db-wal
 *.db-shm
 .DS_Store
+*.db
+.deepeval/
+.deepteam/
