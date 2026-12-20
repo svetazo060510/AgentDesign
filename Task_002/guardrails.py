@@ -427,7 +427,7 @@ _METRIC_LABELS: dict[str, str] = {
     "avg_check": r"(?:середн\w+\s+чек\w*|avg_check|average\s+check)",
 }
 _MENTION_FILL = r"\s*(?:[:=—–-]|становить|склала|складає|дорівнює|is|was)?\s*(?:\*\*|`)?\s*[$₴€~≈]?\s*"
-_MENTION_NUM = r"(?P<num>-?\d(?:[ \t\u00a0]?\d|[.,]\d)*)"
+_MENTION_NUM = r"(?P<num>-?\d(?:[ \u00a0]?\d|[.,]\d)*)"
 # Не рахуємо відсотки, дати (2026-02) і скорочені одиниці (тис., млн): їх не можна порівнювати напряму
 _MENTION_TAIL = r"(?!\d)(?!\s*%)(?!-\d)(?!\s*(?:тис|млн|k\b|m\b))"
 METRIC_MENTION_RES: dict[str, re.Pattern[str]] = {
