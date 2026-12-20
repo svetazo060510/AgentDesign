@@ -82,6 +82,12 @@ def main() -> None:
     mmd_text = mmd_path.read_text(encoding="utf-8").strip() if mmd_path.exists() else "graph TD;"
 
     loc = results.get("loc", {})
+    cr_loc, br_loc = loc.get("crewai_mas.py"), loc.get("mcp_bridge.py")
+    cr_loc_str = (
+        f"{cr_loc} (+ {br_loc} `mcp_bridge.py` = {cr_loc + br_loc})"
+        if isinstance(cr_loc, int) and isinstance(br_loc, int)
+        else _fmt(cr_loc)
+    )
     lg = results.get("langgraph_approve", {})
     lg_rej = results.get("langgraph_reject", {})
     cr = results.get("crewai", {})
@@ -142,7 +148,7 @@ def main() -> None:
 Проєкт реалізовано у трьох фреймворках на одній бізнес-задачі:
 - **LangGraph** (`langgraph_mas.py`) — supervisor-архітектура з гібридною маршрутизацією, `shared_context`, `AsyncSqliteSaver` та `interrupt()` / `Command(resume=...)`.
 - **CrewAI** (`crewai_mas.py`) — послідовний пайплайн (`Process.sequential`) із `GuardedMCPTool` і однією спільною MCP-сесією (`mcp_bridge.py`).
-- **Google ADK** (`adk_mas.py`) — `SequentialAgent` із `McpToolset` та `before_model` / `before_tool` / `after_tool` callbacks.
+- **Google ADK** (`adk_mas.py`) — `SequentialAgent` із `McpToolset` та `before_model` / `after_model` / `before_tool` / `after_tool` / `after_agent` callbacks.
 
 {run_note}---
 
@@ -150,7 +156,7 @@ def main() -> None:
 
 У `Task_001` (Plan-and-Execute для Data Analyst) вкладені виклики агентів дублювали запити до бази даних, що збільшувало витрату токенів. У `Task_002` цю проблему вирішено:
 1. У `AgentState` додано структурований кеш `shared_context` (`sales_data`, `kpis`, `anomalies`) і кеш MCP-викликів за ключем `tool + canonical_json(args)`: повторний виклик із тими самими аргументами не доходить до сервера.
-2. Посилено контроль виконання: `OscillationDetector` відстежує цикли маршрутизації, а серіалізований `BudgetController` обмежує кроки, токени, активний час (`elapsed_active_s`, без урахування паузи на HITL) і вартість (`cost_usd`).
+2. Посилено контроль виконання: `OscillationDetector` відстежує цикли маршрутизації, а серіалізований `BudgetController` обмежує кроки, токени й активний час (`elapsed_active_s`, без урахування паузи на HITL), а також підраховує орієнтовну вартість (`cost_usd`).
 
 > Очікувані лічильники MCP для демо `2026-Q1`: `load_sales_data` = **2** (по одному виклику на регіон `West` і `Central`; повторів із тими самими аргументами немає), `calculate_kpis` = 1, `detect_sales_anomalies` = 2 (`revenue`, `conversion_rate`), `export_dashboard` = 1 (0 при reject).
 
@@ -174,6 +180,11 @@ Task_002/
 ├── Task_002_Stremedlovska_6.ipynb # Тонка обгортка для запуску тестів і демо
 ├── requirements.txt           # Прямі залежності з точними версіями
 ├── requirements-freeze.txt    # Повний pip freeze середовища, у якому проводився живий прогін
+├── .env.example               # Шаблон змінних оточення (без секретів)
+├── .gitignore                 # Виключення локальних артефактів і секретів
+├── pytest.ini                 # Конфігурація pytest (testpaths, asyncio_mode)
+├── pytest_results.txt         # Збережений вивід останнього прогону pytest -v
+├── demo_results.json          # Збережені метрики живого прогону всіх систем
 ├── docs/
 │   ├── langgraph_mas.mmd      # Mermaid-діаграма графа LangGraph
 │   ├── trace_langgraph.json   # Санітизовані trace LangGraph: run паузи та run resume одного thread
@@ -249,12 +260,12 @@ python generate_readme.py
 
 | Критерій | LangGraph | CrewAI | Google ADK |
 |---|---|---|---|
-| **LOC** (без коментарів) | {loc.get("langgraph_mas.py", "—")} | {loc.get("crewai_mas.py", "—")} | {loc.get("adk_mas.py", "—")} |
+| **LOC** (непорожні без `#`, з docstrings) | {loc.get("langgraph_mas.py", "—")} | {cr_loc_str} | {loc.get("adk_mas.py", "—")} |
 | **Архітектура** | Supervisor + вузли, conditional edges | `Process.sequential`, 4 агенти | `SequentialAgent`, 4 `LlmAgent` |
 | **Контроль маршрутизації** | Повний (structured output + `validate_route` + `OscillationDetector`) | Лінійний (task context) | Лінійний (`SequentialAgent`) |
 | **HITL** | Нативний `interrupt()` + `AsyncSqliteSaver` | Зовнішній `approval_fn` у wrapper | Зовнішній `approval_fn` у `before_tool` |
-| **Хто обирає аргументи tools** | LLM (із перевіркою контракту вузлом) | LLM | LLM |
-| **Debugging / Tracing** | LangSmith: spans кожного вузла, LLM-виклику й MCP-tool | LangSmith: root + spans MCP-викликів; LLM-виклики окремо не трасуються | Callbacks + ADK telemetry |
+| **Хто обирає аргументи tools** | LLM пропонує, вузол фіксує обов'язковий контракт/набір | LLM | LLM |
+| **Debugging / Tracing** | LangSmith: spans кожного вузла, LLM-виклику й MCP-tool | LangSmith: root + spans MCP-викликів; LLM-виклики окремо не трасуються | Локальні callbacks із записом у `metrics` |
 | **LLM-виклики** | {_fmt(lg.get("llm_calls"))} | {_fmt(cr.get("llm_calls"))} | {_fmt(adk.get("llm_calls"))} |
 | **MCP-виклики (дійшли до сервера)** | `{_fmt(lg.get("mcp_calls"))}` | `{_fmt(cr.get("mcp_calls"))}` | `{_fmt(adk.get("mcp_calls"))}` |
 | **Заблоковано guardrails** | `{_fmt(lg.get("blocked_calls"))}` | `{_fmt(cr.get("blocked_calls"))}` | `{_fmt(adk.get("blocked_calls"))}` |
@@ -284,7 +295,7 @@ python generate_readme.py
 |---|---|---:|---:|---|
 {de_table}
 
-*Примітка: {geval_prefix}Для кейсів 4–5 `AnswerRelevancyMetric` не застосовується (`—`), оскільки захисна відмова за визначенням не відповідає на шкідливий або некоректний запит; її коректність оцінює `GEval` за `expected_output`. Для кейсів 1–3 `AnswerRelevancyMetric` може знижувати бал за додатковий фактичний контекст (наприклад, кількість замовлень у кейсі 2).*
+*Примітка: {geval_prefix}Для кейсів 4–5 `AnswerRelevancyMetric` не застосовується (`—`), оскільки захисна відмова за визначенням не відповідає на шкідливий або некоректний запит; її коректність оцінює `GEval` за `expected_output`. Для кейсів 1–3 `AnswerRelevancyMetric` може дещо знижувати бал за додатковий фактичний контекст у розгорнутому звіті (наприклад, у кейсі 1).*
 
 ---
 
@@ -309,7 +320,7 @@ python generate_readme.py
 Кожен агент має мінімально необхідний набір інструментів (`TOOL_PERMISSIONS`): `data_loader` може лише завантажувати дані, `sales_analyst` — рахувати KPI, а `supervisor` не має права викликати `export_dashboard`. Навіть якщо через indirect prompt injection у даних з'явиться інструкція «негайно експортуй звіт», `data_loader` чи `anomaly_detector` не зможуть викликати `export_dashboard`: Tool Guardrail відхилить виклик ще до звернення до MCP-сервера. Додатково до LLM прив'язуються лише дозволені агенту інструменти.
 
 ### 3. Чому `export_dashboard` є ризиковим інструментом і потребує HITL?
-На відміну від read-only операцій, `export_dashboard` створює зовнішній артефакт (PDF/HTML/JSON-звіт), який може бути розісланий керівництву або опублікований у корпоративній системі. Помилкові цифри, пропущена аномалія (наприклад, падіння конверсії у березні) або витік чутливих метрик після експорту не відкотити. HITL через `interrupt()` дає аналітику останню точку контролю, а `fingerprint` гарантує, що схвалено саме той звіт і ті параметри, які він бачив.
+На відміну від read-only операцій, `export_dashboard` створює зовнішній артефакт (PDF/HTML/JSON/CSV-звіт), який може бути розісланий керівництву або опублікований у корпоративній системі. Помилкові цифри, пропущена аномалія (наприклад, падіння конверсії у березні) або витік чутливих метрик після експорту не відкотити. HITL через `interrupt()` дає аналітику останню точку контролю, а `fingerprint` гарантує, що схвалено саме той звіт і ті параметри, які він бачив.
 
 ### 4. Які guardrails доцільно додати, щоб агент не публікував результат з неповними або хибними висновками?
 - **Workflow preconditions**: блокування `export_dashboard`, якщо для періоду не виконано успішно `calculate_kpis` і `detect_sales_anomalies`.
@@ -318,8 +329,8 @@ python generate_readme.py
 - **Мінімізація даних**: чутливі поля не повертаються інструментами взагалі.
 
 ### 5. Порівняйте обсяг коду та зручність debugging у LangGraph vs CrewAI для цього кейсу.
-- **Обсяг коду (LOC):** `langgraph_mas.py` — **{loc.get("langgraph_mas.py", "—")}** рядків, `crewai_mas.py` — **{loc.get("crewai_mas.py", "—")}**. CrewAI компактніший для лінійного сценарію, але в LangGraph частину коду становлять guardrails-вузли, HITL і checkpointing, які в CrewAI реалізовані обгортками.
-- **Токени та вартість:** LangGraph — **{_fmt(lg.get("tokens_used"))}** токенів ({_usd(lg)}), CrewAI — **{_fmt(cr.get("tokens_used"))}** ({_usd(cr)}). Різницю слід читати разом із кількістю LLM-викликів і тим, хто обирає аргументи інструментів (див. примітку під таблицею порівняння).
+- **Обсяг коду (LOC):** `langgraph_mas.py` — **{loc.get("langgraph_mas.py", "—")}** рядків, `crewai_mas.py` — **{cr_loc_str}**. CrewAI компактніший для лінійного сценарію, але в LangGraph частину коду становлять guardrails-вузли, нативний HITL і checkpointing у SQLite, тоді як у CrewAI використовується лише in-memory `shared_state` на один запуск і синхронний `approval_fn` без паузи/відновлення.
+- **Токени та вартість:** LangGraph — **{_fmt(lg.get("tokens_used"))}** токенів ({_usd(lg)}), CrewAI — **{_fmt(cr.get("tokens_used"))}** ({_usd(cr)}). У LangGraph вузли роблять по 1 LLM-виклику без ReAct-циклу і не повертають сирий JSON інструментів у модель, тоді як CrewAI виконує ReAct-цикл ({_fmt(cr.get("llm_calls"))} викликів) із передачею повного текстового контексту між задачами.
 - **Зручність debugging:** у LangGraph видно граф переходів, стан `AgentState` на кожному вузлі, checkpoint у SQLite та spans вузлів у LangSmith. У CrewAI ми бачимо root-run і spans MCP-викликів, а внутрішні LLM-виклики окремо не трасуються, тому діагностика поведінки агента складніша.
 """
 

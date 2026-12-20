@@ -104,4 +104,4 @@ tests/test_adk_helpers.py::test_after_agent_callback_logs_missing_expected_tool
     pipeline = SequentialAgent(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 86 passed, 3 warnings in 5.12s ========================
+======================== 86 passed, 3 warnings in 5.09s ========================

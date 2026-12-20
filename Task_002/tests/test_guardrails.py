@@ -280,6 +280,7 @@ def test_locale_number_formats_and_strict_rounding_tolerance() -> None:
     assert sanitize_and_validate_output("Виручка: 555.000,00; замовлень: 2.085; середній чек: 266,19.", ctx).allowed
     assert sanitize_and_validate_output("Виручка: 555000.4; середній чек: ~266.", ctx).allowed
     assert sanitize_and_validate_output("Середній чек: 266.2.", ctx).allowed
+    assert sanitize_and_validate_output("Виручка: 555 000\t2085", ctx).allowed
 
     for bad in ("Виручка: 557 000", "Середній чек: 267", "Замовлень: 2 086"):
         assert not sanitize_and_validate_output(bad, ctx).allowed, f"Expected block for: {bad}"
