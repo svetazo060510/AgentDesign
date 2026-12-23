@@ -1,0 +1,109 @@
+{
+  "run_id": "cf8eee0e-3d0d-44a2-a516-79d02133bde0",
+  "thread_id": "demo-3-hitl",
+  "user_query": "Подай мою заявку в TUM на MSc Artificial Intelligence. Ім'я: Olena Koval, email: olena@example.com, GPA 3.7, IELTS 7.5.",
+  "started_at": "2026-12-22T20:52:25+00:00",
+  "finished_at": "2026-12-22T20:52:26+00:00",
+  "status": "awaiting_hitl",
+  "duration_s": 1.3437,
+  "budget": {
+    "prompt_tokens": 606,
+    "completion_tokens": 130,
+    "tokens_used": 736,
+    "llm_calls": 1,
+    "usage_missing_count": 0,
+    "elapsed_active_s": 1.3212,
+    "cost_usd": 0.000507,
+    "cost_is_estimate": true,
+    "pricing_as_of": "2026-12"
+  },
+  "summary": {
+    "run_id": "cf8eee0e-3d0d-44a2-a516-79d02133bde0",
+    "thread_id": "demo-3-hitl",
+    "status": "awaiting_hitl",
+    "total_steps": 5,
+    "duration_s": 1.3437,
+    "agents_invoked": [
+      "input_guardrail",
+      "supervisor",
+      "application_planner",
+      "export_hitl_node"
+    ],
+    "steps_by_agent": {
+      "input_guardrail": 1,
+      "supervisor": 1,
+      "application_planner": 2,
+      "export_hitl_node": 1
+    },
+    "steps_by_event": {
+      "guardrail": 1,
+      "route": 1,
+      "plan_created": 1,
+      "hitl_requested": 1,
+      "hitl": 1
+    }
+  },
+  "final_answer": "",
+  "events": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-22T20:52:25+00:00",
+      "elapsed_s": 0.0021,
+      "agent_name": "input_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "input",
+        "allowed": true,
+        "flags": [],
+        "reason": "ok"
+      }
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-22T20:52:25+00:00",
+      "elapsed_s": 0.0035,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "application_planner",
+        "reason": "Запит на подачу заявки або покроковий план вступу",
+        "mode": "deterministic"
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-22T20:52:26+00:00",
+      "elapsed_s": 1.331,
+      "agent_name": "application_planner",
+      "event_type": "plan_created",
+      "details": {
+        "steps_count": 1,
+        "summary": "Надіслано запит на подачу заявки до університету TUM для кандидата Olena Koval."
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-12-22T20:52:26+00:00",
+      "elapsed_s": 1.3327,
+      "agent_name": "application_planner",
+      "event_type": "hitl_requested",
+      "details": {
+        "tool": "submit_application",
+        "step": 0,
+        "fingerprint": "a093940bc71e84639c3d30c2eb26701921809a38ba1f73605e7f10a4c78961e6"
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-12-22T20:52:26+00:00",
+      "elapsed_s": 1.3378,
+      "agent_name": "export_hitl_node",
+      "event_type": "hitl",
+      "details": {
+        "action": "submit_application",
+        "decision": "awaiting_approval",
+        "fingerprint": "a093940bc71e84639c3d30c2eb26701921809a38ba1f73605e7f10a4c78961e6"
+      }
+    }
+  ]
+}

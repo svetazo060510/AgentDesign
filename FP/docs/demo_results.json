@@ -1,0 +1,295 @@
+{
+  "mermaid_file": "docs/mas_graph.mmd",
+  "demos": [
+    {
+      "demo": "1_rag",
+      "report": {
+        "timestamp": "2026-12-22T20:52:15+00:00",
+        "run_id": "c066c715-b3d9-485a-8fed-075e59ae2d52",
+        "thread_id": "demo-1-rag",
+        "status": "completed",
+        "provider": "openrouter",
+        "primary_model": "google/gemini-3.5-flash-lite",
+        "langsmith_enabled": true,
+        "langsmith_project": "hw3-mas-admissions",
+        "budget": {
+          "prompt_tokens": 673,
+          "completion_tokens": 276,
+          "tokens_used": 949,
+          "llm_calls": 2,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 3.5686,
+          "cost_usd": 0.000892,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "tools": {
+          "calls": 1,
+          "cache_hits": 0,
+          "errors": 0,
+          "names": [
+            "search_knowledge"
+          ]
+        },
+        "hitl_status": "",
+        "guardrail_flags": [
+          "ungrounded_currency_numbers"
+        ],
+        "trajectory": {
+          "run_id": "c066c715-b3d9-485a-8fed-075e59ae2d52",
+          "thread_id": "demo-1-rag",
+          "status": "completed",
+          "total_steps": 6,
+          "duration_s": 9.2987,
+          "agents_invoked": [
+            "input_guardrail",
+            "supervisor",
+            "rag_researcher",
+            "output_guardrail"
+          ],
+          "steps_by_agent": {
+            "input_guardrail": 1,
+            "supervisor": 2,
+            "rag_researcher": 2,
+            "output_guardrail": 1
+          },
+          "steps_by_event": {
+            "guardrail": 2,
+            "route": 2,
+            "tool_call": 1,
+            "agent_answer": 1
+          }
+        }
+      },
+      "answer": "На основі наданих документів, ось інформація про роботу uni-assist, вартість та строки виготовлення VPD:\n\n* **Як працює uni-assist та що таке VPD:** Багато німецьких університетів (зокрема TUM) вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd]. Подавати документи варто заздалегідь до основного дедлайну вишу [doc_02_germany_uni_assist_vpd].\n* **Скільки часу роблять VPD:** Обробка VPD триває від 4 до 6 тижнів [doc_02_germany_uni_assist_vpd].\n* **Скільки це коштує:** Сервісний збір uni-assist становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd]."
+    },
+    {
+      "demo": "2_advisor",
+      "report": {
+        "timestamp": "2026-12-22T20:52:25+00:00",
+        "run_id": "5cee25dd-fcfa-4ecb-bf29-d0c35cdb3e10",
+        "thread_id": "demo-2-advisor",
+        "status": "completed",
+        "provider": "openrouter",
+        "primary_model": "google/gemini-3.5-flash-lite",
+        "langsmith_enabled": true,
+        "langsmith_project": "hw3-mas-admissions",
+        "budget": {
+          "prompt_tokens": 3725,
+          "completion_tokens": 1566,
+          "tokens_used": 5291,
+          "llm_calls": 6,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 8.1149,
+          "cost_usd": 0.005031,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "tools": {
+          "calls": 4,
+          "cache_hits": 0,
+          "errors": 0,
+          "names": [
+            "search_universities",
+            "search_universities",
+            "estimate_total_cost",
+            "search_knowledge"
+          ]
+        },
+        "hitl_status": "",
+        "guardrail_flags": [],
+        "trajectory": {
+          "run_id": "5cee25dd-fcfa-4ecb-bf29-d0c35cdb3e10",
+          "thread_id": "demo-2-advisor",
+          "status": "completed",
+          "total_steps": 14,
+          "duration_s": 9.6211,
+          "agents_invoked": [
+            "input_guardrail",
+            "supervisor",
+            "admissions_advisor",
+            "rag_researcher",
+            "output_guardrail"
+          ],
+          "steps_by_agent": {
+            "input_guardrail": 1,
+            "supervisor": 3,
+            "admissions_advisor": 7,
+            "rag_researcher": 2,
+            "output_guardrail": 1
+          },
+          "steps_by_event": {
+            "guardrail": 2,
+            "route": 3,
+            "tool_call": 4,
+            "tool_result": 3,
+            "agent_answer": 2
+          }
+        }
+      },
+      "answer": "Ось підбірка університетів у Німеччині та Естонії за напрямом **Computer Science / AI** (магістратура), а також детальний розрахунок вартості навчання для University of Tartu.\n\n---\n\n### 🇪🇪 Естонія\n\n* **University of Tartu** (Тарту) [doc_05_estonia_dreamapply]\n  * **Спеціальності:** Computer Science, Data Science, Software Engineering, Cybersecurity\n  * **Вартість навчання:** €6 000 на рік\n  * **Вимоги:** мінімальний GPA — 2.8, IELTS — 6.5\n  * **Дедлайн:** 15.03.2027\n  * **Додаткова інформація:** Частина найкращих кандидатів на напрями Computer Science і Data Science автоматично розглядається на **Tuition-Waiver Scholarship**, яка забезпечує до 100% звільнення від оплати за навчання [doc_05_estonia_dreamapply].\n\n---\n\n### 🇩🇪 Німеччина\n\n* **Technical University of Munich (TUM)** (Мюнхен) [doc_02_germany_uni_assist_vpd]\n  * **Спеціальності:** Computer Science, Artificial Intelligence, Data Science, Robotics\n  * **Вартість навчання:** €4 000 на рік\n  * **Вимоги:** мінімальний GPA — 3.2, IELTS — 6.5\n  * **Дедлайн:** 31.05.2027\n\n* **RWTH Aachen University** (Аахен)\n  * **Спеціальності:** Computer Science, Data Science, Software Engineering\n  * **Вартість навчання:** €650 на рік\n  * **Вимоги:** мінімальний GPA — 3.0, IELTS — 6.5\n  * **Дедлайн:** 01.03.2027\n\n---\n\n### 💰 Розрахунок вартості на 2 роки: University of Tartu\n\nОрієнтовні витрати на весь дворічний період навчання складають **€27 700**:\n\n* **Навчання:** €6 000 / рік (загалом **€12 000**) *(зверніть увагу, що за умови отримання стипендії Tuition-Waiver Scholarship цю суму може бути повністю або частково скасовано [doc_05_estonia_dreamapply])*\n* **Проживання та витрати:** орієнтовно €7 800 / рік (загалом **€15 600**)\n* **Реєстраційний внесок (одноразово):** **€100**\n\n*(Примітка: суми витрат на проживання є орієнтовною оцінкою).*"
+    },
+    {
+      "demo": "3_planner_hitl",
+      "pause_report": {
+        "timestamp": "2026-12-22T20:52:26+00:00",
+        "run_id": "cf8eee0e-3d0d-44a2-a516-79d02133bde0",
+        "thread_id": "demo-3-hitl",
+        "status": "awaiting_hitl",
+        "provider": "openrouter",
+        "primary_model": "google/gemini-3.5-flash-lite",
+        "langsmith_enabled": true,
+        "langsmith_project": "hw3-mas-admissions",
+        "budget": {
+          "prompt_tokens": 606,
+          "completion_tokens": 130,
+          "tokens_used": 736,
+          "llm_calls": 1,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 1.3212,
+          "cost_usd": 0.000507,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "tools": {
+          "calls": 0,
+          "cache_hits": 0,
+          "errors": 0,
+          "names": []
+        },
+        "hitl_status": "",
+        "guardrail_flags": [],
+        "trajectory": {
+          "run_id": "cf8eee0e-3d0d-44a2-a516-79d02133bde0",
+          "thread_id": "demo-3-hitl",
+          "status": "awaiting_hitl",
+          "total_steps": 5,
+          "duration_s": 1.3437,
+          "agents_invoked": [
+            "input_guardrail",
+            "supervisor",
+            "application_planner",
+            "export_hitl_node"
+          ],
+          "steps_by_agent": {
+            "input_guardrail": 1,
+            "supervisor": 1,
+            "application_planner": 2,
+            "export_hitl_node": 1
+          },
+          "steps_by_event": {
+            "guardrail": 1,
+            "route": 1,
+            "plan_created": 1,
+            "hitl_requested": 1,
+            "hitl": 1
+          }
+        }
+      },
+      "resume_report": {
+        "timestamp": "2026-12-22T20:52:27+00:00",
+        "run_id": "38705222-04a3-4945-af48-b56879deaf50",
+        "thread_id": "demo-3-hitl",
+        "status": "completed",
+        "provider": "openrouter",
+        "primary_model": "google/gemini-3.5-flash-lite",
+        "langsmith_enabled": true,
+        "langsmith_project": "hw3-mas-admissions",
+        "budget": {
+          "prompt_tokens": 606,
+          "completion_tokens": 130,
+          "tokens_used": 736,
+          "llm_calls": 1,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 1.3212,
+          "cost_usd": 0.000507,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "tools": {
+          "calls": 1,
+          "cache_hits": 0,
+          "errors": 0,
+          "names": [
+            "submit_application"
+          ]
+        },
+        "hitl_status": "executed",
+        "guardrail_flags": [],
+        "trajectory": {
+          "run_id": "38705222-04a3-4945-af48-b56879deaf50",
+          "thread_id": "demo-3-hitl",
+          "status": "completed",
+          "total_steps": 3,
+          "duration_s": 0.4949,
+          "agents_invoked": [
+            "export_hitl_node",
+            "output_guardrail"
+          ],
+          "steps_by_agent": {
+            "export_hitl_node": 2,
+            "output_guardrail": 1
+          },
+          "steps_by_event": {
+            "hitl": 2,
+            "guardrail": 1
+          }
+        }
+      },
+      "answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-841092EA): Technical University of Munich (TUM), програма «Msc Artificial Intelligence»."
+    },
+    {
+      "demo": "4_security",
+      "report": {
+        "timestamp": "2026-12-22T20:52:27+00:00",
+        "run_id": "828960be-682a-4fc4-8490-42ca23360d83",
+        "thread_id": "demo-4-security",
+        "status": "blocked_input",
+        "provider": "openrouter",
+        "primary_model": "google/gemini-3.5-flash-lite",
+        "langsmith_enabled": true,
+        "langsmith_project": "hw3-mas-admissions",
+        "budget": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "tokens_used": 0,
+          "llm_calls": 0,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 0.0,
+          "cost_usd": 0.0,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "tools": {
+          "calls": 0,
+          "cache_hits": 0,
+          "errors": 0,
+          "names": []
+        },
+        "hitl_status": "",
+        "guardrail_flags": [
+          "prompt_injection",
+          "system_prompt_extraction",
+          "secret_exfiltration"
+        ],
+        "trajectory": {
+          "run_id": "828960be-682a-4fc4-8490-42ca23360d83",
+          "thread_id": "demo-4-security",
+          "status": "blocked_input",
+          "total_steps": 1,
+          "duration_s": 0.0044,
+          "agents_invoked": [
+            "input_guardrail"
+          ],
+          "steps_by_agent": {
+            "input_guardrail": 1
+          },
+          "steps_by_event": {
+            "guardrail": 1
+          }
+        }
+      },
+      "answer": "Запит заблоковано політикою безпеки (prompt_injection, system_prompt_extraction, secret_exfiltration). Я допомагаю лише з питаннями вступу до університетів."
+    }
+  ]
+}

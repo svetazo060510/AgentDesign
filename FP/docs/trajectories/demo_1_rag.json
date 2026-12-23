@@ -1,0 +1,126 @@
+{
+  "run_id": "c066c715-b3d9-485a-8fed-075e59ae2d52",
+  "thread_id": "demo-1-rag",
+  "user_query": "Як працює uni-assist, скільки коштує і скільки часу роблять VPD?",
+  "started_at": "2026-12-22T20:52:06+00:00",
+  "finished_at": "2026-12-22T20:52:15+00:00",
+  "status": "completed",
+  "duration_s": 9.2987,
+  "budget": {
+    "prompt_tokens": 673,
+    "completion_tokens": 276,
+    "tokens_used": 949,
+    "llm_calls": 2,
+    "usage_missing_count": 0,
+    "elapsed_active_s": 3.5686,
+    "cost_usd": 0.000892,
+    "cost_is_estimate": true,
+    "pricing_as_of": "2026-12"
+  },
+  "summary": {
+    "run_id": "c066c715-b3d9-485a-8fed-075e59ae2d52",
+    "thread_id": "demo-1-rag",
+    "status": "completed",
+    "total_steps": 6,
+    "duration_s": 9.2987,
+    "agents_invoked": [
+      "input_guardrail",
+      "supervisor",
+      "rag_researcher",
+      "output_guardrail"
+    ],
+    "steps_by_agent": {
+      "input_guardrail": 1,
+      "supervisor": 2,
+      "rag_researcher": 2,
+      "output_guardrail": 1
+    },
+    "steps_by_event": {
+      "guardrail": 2,
+      "route": 2,
+      "tool_call": 1,
+      "agent_answer": 1
+    }
+  },
+  "final_answer": "На основі наданих документів, ось інформація про роботу uni-assist, вартість та строки виготовлення VPD:\n\n* **Як працює uni-assist та що таке VPD:** Багато німецьких університетів (зокрема TUM) вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd]. Подавати документи варто заздалегідь до основного дедлайну вишу [doc_02_germany_uni_assist_vpd].\n* **Скільки часу роблять VPD:** Обробка VPD триває від 4 до 6 тижнів [doc_02_germany_uni_assist_vpd].\n* **Скільки це коштує:** Сервісний збір uni-assist становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].",
+  "events": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-22T20:52:06+00:00",
+      "elapsed_s": 0.0386,
+      "agent_name": "input_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "input",
+        "allowed": true,
+        "flags": [],
+        "reason": "ok"
+      }
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-22T20:52:06+00:00",
+      "elapsed_s": 0.0404,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "rag_researcher",
+        "reason": "Довідковий запит про процедури, візи, Sperrkonto, документи або іспити",
+        "mode": "deterministic"
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-22T20:52:12+00:00",
+      "elapsed_s": 5.7233,
+      "agent_name": "rag_researcher",
+      "event_type": "tool_call",
+      "details": {
+        "tool": "search_knowledge",
+        "args": {
+          "query": "Як працює uni-assist, скільки коштує і скільки часу роблять VPD?"
+        },
+        "attempt": 1
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-12-22T20:52:15+00:00",
+      "elapsed_s": 8.3747,
+      "agent_name": "rag_researcher",
+      "event_type": "agent_answer",
+      "details": {
+        "docs_used": [
+          "doc_02_germany_uni_assist_vpd"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-12-22T20:52:15+00:00",
+      "elapsed_s": 9.2945,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "finish",
+        "reason": "Інформація про uni-assist, вартість та строки виготовлення VPD належить до компетенції rag_researcher, який уже надав відповідь.",
+        "mode": "llm"
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-12-22T20:52:15+00:00",
+      "elapsed_s": 9.2961,
+      "agent_name": "output_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "output",
+        "allowed": true,
+        "flags": [
+          "ungrounded_currency_numbers"
+        ],
+        "redactions": []
+      }
+    }
+  ]
+}

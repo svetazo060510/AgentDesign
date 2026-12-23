@@ -1,0 +1,31 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	input_guardrail(input_guardrail)
+	supervisor(supervisor)
+	rag_researcher(rag_researcher)
+	admissions_advisor(admissions_advisor)
+	application_planner(application_planner)
+	export_hitl_node(export_hitl_node)
+	output_guardrail(output_guardrail)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> input_guardrail;
+	admissions_advisor --> supervisor;
+	application_planner -.-> export_hitl_node;
+	application_planner -.-> supervisor;
+	export_hitl_node --> output_guardrail;
+	input_guardrail -.-> __end__;
+	input_guardrail -.-> supervisor;
+	rag_researcher --> supervisor;
+	supervisor -.-> admissions_advisor;
+	supervisor -.-> application_planner;
+	supervisor -.-> output_guardrail;
+	supervisor -.-> rag_researcher;
+	output_guardrail --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

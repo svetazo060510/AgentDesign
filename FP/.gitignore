@@ -1,0 +1,30 @@
+# Секрети та оточення
+.env
+.env.*
+!.env.example
+.venv/
+.venv-crewai/
+
+# Кеші Python та pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Локальні БД та векторне сховище
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3
+chroma_db/
+
+# Скрипти генерації README та ноутбука (локальні утиліти)
+scripts/build_notebook.py
+scripts/generate_readme.py
+scripts/readme_template.md
+
+# Архіви та системні файли
+*.zip
+.DS_Store
+

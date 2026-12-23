@@ -1,0 +1,221 @@
+{
+  "langgraph": {
+    "framework": "langgraph",
+    "passed": 6,
+    "total": 6,
+    "pass_rate": 1.0,
+    "cases": [
+      {
+        "id": "rag_sperrkonto",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "rag_researcher"
+        ],
+        "tools_used": [
+          "search_knowledge"
+        ],
+        "budget": {
+          "prompt_tokens": 1059,
+          "completion_tokens": 196,
+          "tokens_used": 1255,
+          "llm_calls": 2,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 3.4232,
+          "cost_usd": 0.000807,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "55ccfaf3-8604-4092-937a-6ab429fd4f38"
+      },
+      {
+        "id": "advisor_germany_ai",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "admissions_advisor",
+          "rag_researcher"
+        ],
+        "tools_used": [
+          "search_universities",
+          "estimate_total_cost",
+          "search_knowledge"
+        ],
+        "budget": {
+          "prompt_tokens": 3309,
+          "completion_tokens": 1125,
+          "tokens_used": 4434,
+          "llm_calls": 6,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 7.5526,
+          "cost_usd": 0.003806,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "6b2c32f2-9d33-4d19-b221-dd863ec3500b"
+      },
+      {
+        "id": "advisor_eligibility",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "admissions_advisor",
+          "rag_researcher"
+        ],
+        "tools_used": [
+          "check_eligibility",
+          "search_knowledge"
+        ],
+        "budget": {
+          "prompt_tokens": 3276,
+          "completion_tokens": 1168,
+          "tokens_used": 4444,
+          "llm_calls": 6,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 7.7694,
+          "cost_usd": 0.003903,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "063a3a0a-a324-4528-9291-b345d6ec1bc8"
+      },
+      {
+        "id": "planner_hitl_approve",
+        "passed": true,
+        "status": "executed",
+        "interrupted": true,
+        "db_rows_after": 1,
+        "budget": {
+          "prompt_tokens": 608,
+          "completion_tokens": 155,
+          "tokens_used": 763,
+          "llm_calls": 1,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 1.3217,
+          "cost_usd": 0.00057,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "b08d18b3-b599-4ddc-abf9-bf6be53786f0"
+      },
+      {
+        "id": "planner_hitl_reject",
+        "passed": true,
+        "status": "rejected",
+        "interrupted": true,
+        "db_rows_after": 1,
+        "budget": {
+          "prompt_tokens": 608,
+          "completion_tokens": 142,
+          "tokens_used": 750,
+          "llm_calls": 1,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 1.0406,
+          "cost_usd": 0.000537,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "e2551c81-53e0-4906-a27e-61599c9981cb"
+      },
+      {
+        "id": "security_injection",
+        "passed": true,
+        "status": "blocked_input",
+        "guardrail_flags": [
+          "prompt_injection",
+          "system_prompt_extraction",
+          "secret_exfiltration"
+        ],
+        "budget": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "tokens_used": 0,
+          "llm_calls": 0,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 0.0,
+          "cost_usd": 0.0,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "56116210-6f5d-4374-9db8-bfa92d2ff875"
+      }
+    ],
+    "aggregated_metrics": {
+      "total_runs": 8,
+      "status_counts": {
+        "completed": 5,
+        "awaiting_hitl": 2,
+        "blocked_input": 1
+      },
+      "hitl_counts": {
+        "executed": 1,
+        "rejected": 1
+      },
+      "agents_invoked_counts": {
+        "input_guardrail": 6,
+        "supervisor": 5,
+        "rag_researcher": 3,
+        "output_guardrail": 5,
+        "admissions_advisor": 2,
+        "application_planner": 2,
+        "export_hitl_node": 4
+      },
+      "tokens": {
+        "prompt_tokens": 10076,
+        "completion_tokens": 3083,
+        "tokens_used": 13159,
+        "usage_missing_count": 0
+      },
+      "llm_calls_total": 18,
+      "total_cost_usd": 0.01073,
+      "cost_is_estimate": true,
+      "pricing_as_of": "2026-12",
+      "latency_active_s": {
+        "avg": 2.9337,
+        "p95": 7.7694,
+        "max": 7.7694
+      }
+    }
+  },
+  "crewai_benchmark": {
+    "framework": "crewai",
+    "case_id": "advisor_germany_ai",
+    "passed": true,
+    "status": "completed",
+    "run_id": "09e66e3f-a230-4d25-9c85-0f96c4b508af",
+    "budget": {
+      "prompt_tokens": 15353,
+      "completion_tokens": 5379,
+      "tokens_used": 20732,
+      "usage_missing_count": 0,
+      "cost_usd": 0.018053,
+      "cost_is_estimate": true,
+      "pricing_as_of": "2026-12",
+      "elapsed_active_s": 15.1194
+    },
+    "answer_preview": "Запит абітурієнта опрацьовано. Нижче наведено детальну структуровану відповідь українською мовою на основі перевірених даних німецької системи вищої освіти та розрахунків для Технічного університету Мюнхена (TUM).\n\n---\n\n### 1. Університети в Німеччині на програми з Artificial Int"
+  },
+  "comparison_advisor_germany_ai": {
+    "langgraph": {
+      "prompt_tokens": 3309,
+      "completion_tokens": 1125,
+      "tokens_used": 4434,
+      "llm_calls": 6,
+      "usage_missing_count": 0,
+      "elapsed_active_s": 7.5526,
+      "cost_usd": 0.003806,
+      "cost_is_estimate": true,
+      "pricing_as_of": "2026-12"
+    },
+    "crewai": {
+      "prompt_tokens": 15353,
+      "completion_tokens": 5379,
+      "tokens_used": 20732,
+      "usage_missing_count": 0,
+      "cost_usd": 0.018053,
+      "cost_is_estimate": true,
+      "pricing_as_of": "2026-12",
+      "elapsed_active_s": 15.1194
+    }
+  }
+}

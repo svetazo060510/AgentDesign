@@ -1,0 +1,324 @@
+{
+  "universities": [
+    {
+      "id": "tum",
+      "name": "Technical University of Munich (TUM)",
+      "aliases": ["tum", "мюнхен", "тум", "technical university of munich"],
+      "country": "Germany",
+      "city": "Munich",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Data Science",
+        "Robotics"
+      ],
+      "language": "English / German",
+      "tuition_eur_per_year": 4000.0,
+      "living_cost_eur_per_year": 11904.0,
+      "application_fee_eur": 75.0,
+      "min_gpa": 3.2,
+      "min_ielts": 6.5,
+      "deadline": "2027-05-31",
+      "financial_proof_eur": 11904.0,
+      "required_docs": [
+        "Диплом та додаток із оцінками (переклад + апостиль)",
+        "Сертифікат IELTS / TOEFL",
+        "Мотиваційний лист та CV",
+        "Опис пройдених курсів (Module Handbook / Curricular Analysis)",
+        "VPD від uni-assist"
+      ],
+      "scholarships_available": ["DAAD", "Deutschlandstipendium"]
+    },
+    {
+      "id": "rwth_aachen",
+      "name": "RWTH Aachen University",
+      "aliases": ["rwth", "aachen", "аахен", "rwth aachen"],
+      "country": "Germany",
+      "city": "Aachen",
+      "degree_levels": ["bachelor", "master"],
+      "fields": ["Computer Science", "Data Science", "Software Engineering"],
+      "language": "English / German",
+      "tuition_eur_per_year": 650.0,
+      "living_cost_eur_per_year": 11904.0,
+      "application_fee_eur": 0.0,
+      "min_gpa": 3.0,
+      "min_ielts": 6.5,
+      "deadline": "2027-03-01",
+      "financial_proof_eur": 11904.0,
+      "required_docs": [
+        "Диплом бакалавра та транскрипт оцінок",
+        "Сертифікат IELTS 6.5+ або еквівалент",
+        "GRE (для не-ЄС абітурієнтів на CS)",
+        "Опис академічних модулів"
+      ],
+      "scholarships_available": ["DAAD", "RWTH Education Fund"]
+    },
+    {
+      "id": "tu_delft",
+      "name": "Delft University of Technology (TU Delft)",
+      "aliases": ["tu delft", "delft", "делфт", "делфтський"],
+      "country": "Netherlands",
+      "city": "Delft",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Cybersecurity",
+        "Data Science"
+      ],
+      "language": "English",
+      "tuition_eur_per_year": 21500.0,
+      "living_cost_eur_per_year": 14400.0,
+      "application_fee_eur": 100.0,
+      "min_gpa": 3.3,
+      "min_ielts": 7.0,
+      "deadline": "2027-04-01",
+      "financial_proof_eur": 14400.0,
+      "required_docs": [
+        "Диплом та транскрипт із середнім балом >= 75%",
+        "IELTS 7.0 (не нижче 6.5 за кожну секцію)",
+        "Мотиваційне есе",
+        "2 рекомендаційні листи",
+        "CV"
+      ],
+      "scholarships_available": [
+        "Justus & Louise van Effen Excellence Scholarship",
+        "NL Scholarship"
+      ]
+    },
+    {
+      "id": "utartu",
+      "name": "University of Tartu",
+      "aliases": ["tartu", "utartu", "тарту", "university of tartu"],
+      "country": "Estonia",
+      "city": "Tartu",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Data Science",
+        "Software Engineering",
+        "Cybersecurity"
+      ],
+      "language": "English",
+      "tuition_eur_per_year": 6000.0,
+      "living_cost_eur_per_year": 7800.0,
+      "application_fee_eur": 100.0,
+      "min_gpa": 2.8,
+      "min_ielts": 6.5,
+      "deadline": "2027-03-15",
+      "financial_proof_eur": 7800.0,
+      "required_docs": [
+        "Диплом та додаток із оцінками",
+        "IELTS 6.5+ (мінімум 5.5 у кожній секції)",
+        "Мотиваційний лист",
+        "Копія паспорта"
+      ],
+      "scholarships_available": [
+        "Tuition-Waiver Scholarship (до 100%)",
+        "Estonian National Scholarship"
+      ]
+    },
+    {
+      "id": "warsaw_tech",
+      "name": "Warsaw University of Technology",
+      "aliases": [
+        "wut",
+        "warsaw tech",
+        "варшава",
+        "варшавська політехніка",
+        "pw"
+      ],
+      "country": "Poland",
+      "city": "Warsaw",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Software Engineering",
+        "Robotics"
+      ],
+      "language": "English / Polish",
+      "tuition_eur_per_year": 4200.0,
+      "living_cost_eur_per_year": 8400.0,
+      "application_fee_eur": 20.0,
+      "min_gpa": 2.7,
+      "min_ielts": 6.0,
+      "deadline": "2027-06-30",
+      "financial_proof_eur": 8400.0,
+      "required_docs": [
+        "Атестат або диплом із апостилем",
+        "Сертифікат англійської B2 (IELTS 6.0+)",
+        "Медична довідка",
+        "Копія паспорта та фото"
+      ],
+      "scholarships_available": [
+        "NAWA Banach Scholarship",
+        "Rector's Scholarship"
+      ]
+    },
+    {
+      "id": "kpi",
+      "name": "National Technical University of Ukraine 'Igor Sikorsky KPI'",
+      "aliases": ["kpi", "кпі", "ігор сікорський", "київський політехнічний"],
+      "country": "Ukraine",
+      "city": "Kyiv",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Cybersecurity",
+        "Software Engineering"
+      ],
+      "language": "Ukrainian / English",
+      "tuition_eur_per_year": 1400.0,
+      "living_cost_eur_per_year": 5400.0,
+      "application_fee_eur": 0.0,
+      "min_gpa": 2.5,
+      "min_ielts": 5.5,
+      "deadline": "2027-08-20",
+      "financial_proof_eur": 0.0,
+      "required_docs": [
+        "Документ про попередню освіту та додаток",
+        "Результати НМТ (бакалавр) або ЄВІ/ЄФВВ (магістр)",
+        "Мотиваційний лист",
+        "Паспорт та ІПН"
+      ],
+      "scholarships_available": [
+        "Державне замовлення (бюджет)",
+        "Академічна стипендія"
+      ]
+    },
+    {
+      "id": "ucu",
+      "name": "Ukrainian Catholic University (UCU)",
+      "aliases": ["ucu", "уку", "український католицький університет"],
+      "country": "Ukraine",
+      "city": "Lviv",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Data Science",
+        "Artificial Intelligence",
+        "Business Analytics"
+      ],
+      "language": "Ukrainian / English",
+      "tuition_eur_per_year": 4200.0,
+      "living_cost_eur_per_year": 6000.0,
+      "application_fee_eur": 0.0,
+      "min_gpa": 3.1,
+      "min_ielts": 6.5,
+      "deadline": "2027-07-25",
+      "financial_proof_eur": 0.0,
+      "required_docs": [
+        "Диплом / атестат та додаток із оцінками",
+        "Результати НМТ або ЄВІ/ЄФВВ",
+        "Мотиваційний лист та співбесіда",
+        "Сертифікат англійської B2 (для магістратури Data Science)"
+      ],
+      "scholarships_available": [
+        "Стипендії меценатів УКУ (до 100%)",
+        "Гранти IT-компаній"
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "name": "University of Edinburgh",
+      "aliases": ["edinburgh", "единбург", "uoe", "university of edinburgh"],
+      "country": "UK",
+      "city": "Edinburgh",
+      "degree_levels": ["bachelor", "master"],
+      "fields": [
+        "Computer Science",
+        "Artificial Intelligence",
+        "Data Science",
+        "Cybersecurity"
+      ],
+      "language": "English",
+      "tuition_eur_per_year": 38500.0,
+      "living_cost_eur_per_year": 15600.0,
+      "application_fee_eur": 70.0,
+      "min_gpa": 3.5,
+      "min_ielts": 7.0,
+      "deadline": "2027-03-31",
+      "financial_proof_eur": 15600.0,
+      "required_docs": [
+        "Диплом із відзнакою (First / Upper Second-Class equivalent)",
+        "IELTS 7.0 (не нижче 6.5 за кожну секцію)",
+        "Personal Statement",
+        "Академічна рекомендація"
+      ],
+      "scholarships_available": [
+        "Chevening Scholarship",
+        "Edinburgh Global Master's Scholarship"
+      ]
+    }
+  ],
+  "fx_rates_from_eur": {
+    "EUR": 1.0,
+    "USD": 1.08,
+    "UAH": 45.0,
+    "GBP": 0.85,
+    "PLN": 4.3
+  },
+  "country_aliases": {
+    "germany": "germany",
+    "німеччина": "germany",
+    "німеччині": "germany",
+    "de": "germany",
+    "netherlands": "netherlands",
+    "нідерланди": "netherlands",
+    "нідерландах": "netherlands",
+    "голландія": "netherlands",
+    "голландії": "netherlands",
+    "голландия": "netherlands",
+    "nl": "netherlands",
+    "estonia": "estonia",
+    "естонія": "estonia",
+    "естонії": "estonia",
+    "ee": "estonia",
+    "poland": "poland",
+    "польща": "poland",
+    "польщі": "poland",
+    "pl": "poland",
+    "ukraine": "ukraine",
+    "україна": "ukraine",
+    "україні": "ukraine",
+    "ua": "ukraine",
+    "uk": "uk",
+    "united kingdom": "uk",
+    "great britain": "uk",
+    "велика британія": "uk",
+    "великій британії": "uk",
+    "британія": "uk",
+    "gb": "uk"
+  },
+  "degree_aliases": {
+    "bachelor": "bachelor",
+    "bsc": "bachelor",
+    "ba": "bachelor",
+    "бакалавр": "bachelor",
+    "бакалаврат": "bachelor",
+    "master": "master",
+    "msc": "master",
+    "ma": "master",
+    "магістр": "master",
+    "магістратура": "master"
+  },
+  "field_aliases": {
+    "cs": "computer science",
+    "комп'ютерні науки": "computer science",
+    "компютерні науки": "computer science",
+    "ai": "artificial intelligence",
+    "ml": "artificial intelligence",
+    "ші": "artificial intelligence",
+    "штучний інтелект": "artificial intelligence",
+    "ds": "data science",
+    "наука про дані": "data science",
+    "кібербезпека": "cybersecurity",
+    "інженерія пз": "software engineering",
+    "робототехніка": "robotics",
+    "бізнес-аналітика": "business analytics"
+  }
+}
+
