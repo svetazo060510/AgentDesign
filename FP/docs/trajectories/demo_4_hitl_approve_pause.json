@@ -1,0 +1,167 @@
+{
+  "run_id": "f86ed03c-b4cf-4f6a-a892-aee0e5b31b07",
+  "thread_id": "demo-4-hitl-approve",
+  "user_query": "Склади покроковий план вступу в TUM (перевір вимоги і чи проходжу я з GPA 3.7, IELTS 7.5, бюджетом 16000 EUR/рік) і подай мою заявку на MSc Artificial Intelligence. Ім'я: Olena Koval, email: olena@example.com.",
+  "started_at": "2026-12-23T22:55:44+00:00",
+  "finished_at": "2026-12-23T22:55:47+00:00",
+  "status": "awaiting_hitl",
+  "duration_s": 2.6644,
+  "budget": {
+    "prompt_tokens": 623,
+    "completion_tokens": 290,
+    "tokens_used": 913,
+    "llm_calls": 1,
+    "usage_missing_count": 0,
+    "elapsed_active_s": 1.546,
+    "cost_usd": 0.000912,
+    "cost_is_estimate": true,
+    "pricing_as_of": "2026-12"
+  },
+  "summary": {
+    "run_id": "f86ed03c-b4cf-4f6a-a892-aee0e5b31b07",
+    "thread_id": "demo-4-hitl-approve",
+    "status": "awaiting_hitl",
+    "total_steps": 9,
+    "duration_s": 2.6644,
+    "agents_invoked": [
+      "input_guardrail",
+      "supervisor",
+      "application_planner",
+      "export_hitl_node"
+    ],
+    "steps_by_agent": {
+      "input_guardrail": 1,
+      "supervisor": 1,
+      "application_planner": 6,
+      "export_hitl_node": 1
+    },
+    "steps_by_event": {
+      "guardrail": 1,
+      "route": 1,
+      "plan_created": 1,
+      "tool_call": 2,
+      "tool_result": 2,
+      "hitl_requested": 1,
+      "hitl": 1
+    }
+  },
+  "final_answer": "",
+  "events": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-23T22:55:44+00:00",
+      "elapsed_s": 0.0016,
+      "agent_name": "input_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "input",
+        "allowed": true,
+        "flags": [],
+        "reason": "ok"
+      }
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-23T22:55:44+00:00",
+      "elapsed_s": 0.003,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "application_planner",
+        "reason": "Запит на подачу заявки або покроковий план вступу",
+        "mode": "deterministic"
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-23T22:55:46+00:00",
+      "elapsed_s": 1.5539,
+      "agent_name": "application_planner",
+      "event_type": "plan_created",
+      "details": {
+        "steps_count": 3,
+        "summary": "План містить перевірку вимог TUM, оцінку відповідності профілю кандидата та подачу заявки на програму MSc Artificial Intelligence.",
+        "parse_errors": []
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-12-23T22:55:46+00:00",
+      "elapsed_s": 1.5557,
+      "agent_name": "application_planner",
+      "event_type": "tool_call",
+      "details": {
+        "tool": "get_admission_requirements",
+        "args": {
+          "university": "TUM"
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-12-23T22:55:46+00:00",
+      "elapsed_s": 2.1606,
+      "agent_name": "application_planner",
+      "event_type": "tool_result",
+      "details": {
+        "tool": "get_admission_requirements",
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-12-23T22:55:46+00:00",
+      "elapsed_s": 2.1642,
+      "agent_name": "application_planner",
+      "event_type": "tool_call",
+      "details": {
+        "tool": "check_eligibility",
+        "args": {
+          "university": "TUM",
+          "gpa": 3.7,
+          "ielts": 7.5,
+          "annual_budget_eur": 16000
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-12-23T22:55:47+00:00",
+      "elapsed_s": 2.6483,
+      "agent_name": "application_planner",
+      "event_type": "tool_result",
+      "details": {
+        "tool": "check_eligibility",
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-12-23T22:55:47+00:00",
+      "elapsed_s": 2.652,
+      "agent_name": "application_planner",
+      "event_type": "hitl_requested",
+      "details": {
+        "tool": "submit_application",
+        "step": 2,
+        "fingerprint": "abaef3eb3e0a4626aeded1a8afbc0fb6eb4ceee26d4056fe79cc7f81f58020c6"
+      }
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-12-23T22:55:47+00:00",
+      "elapsed_s": 2.6559,
+      "agent_name": "export_hitl_node",
+      "event_type": "hitl",
+      "details": {
+        "action": "submit_application",
+        "decision": "awaiting_approval",
+        "fingerprint": "abaef3eb3e0a4626aeded1a8afbc0fb6eb4ceee26d4056fe79cc7f81f58020c6"
+      }
+    }
+  ]
+}

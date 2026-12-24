@@ -1,28 +1,28 @@
 {
-  "run_id": "38705222-04a3-4945-af48-b56879deaf50",
+  "run_id": "c9919213-67a7-4359-9bae-922311f56efc",
   "thread_id": "demo-3-hitl",
   "user_query": "[HITL resume]",
-  "started_at": "2026-12-22T20:52:26+00:00",
-  "finished_at": "2026-12-22T20:52:27+00:00",
+  "started_at": "2026-12-23T22:51:25+00:00",
+  "finished_at": "2026-12-23T22:51:26+00:00",
   "status": "completed",
-  "duration_s": 0.4949,
+  "duration_s": 0.5022,
   "budget": {
-    "prompt_tokens": 606,
-    "completion_tokens": 130,
-    "tokens_used": 736,
+    "prompt_tokens": 586,
+    "completion_tokens": 118,
+    "tokens_used": 704,
     "llm_calls": 1,
     "usage_missing_count": 0,
-    "elapsed_active_s": 1.3212,
-    "cost_usd": 0.000507,
+    "elapsed_active_s": 1.2307,
+    "cost_usd": 0.000471,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "38705222-04a3-4945-af48-b56879deaf50",
+    "run_id": "c9919213-67a7-4359-9bae-922311f56efc",
     "thread_id": "demo-3-hitl",
     "status": "completed",
     "total_steps": 3,
-    "duration_s": 0.4949,
+    "duration_s": 0.5022,
     "agents_invoked": [
       "export_hitl_node",
       "output_guardrail"
@@ -36,36 +36,36 @@
       "guardrail": 1
     }
   },
-  "final_answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-841092EA): Technical University of Munich (TUM), програма «Msc Artificial Intelligence».",
+  "final_answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-3F3B807E): Technical University of Munich (TUM), програма «MSc Artificial Intelligence».",
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-22T20:52:26+00:00",
-      "elapsed_s": 0.0021,
+      "timestamp": "2026-12-23T22:51:25+00:00",
+      "elapsed_s": 0.0015,
       "agent_name": "export_hitl_node",
       "event_type": "hitl",
       "details": {
         "action": "submit_application",
         "decision": "awaiting_approval",
-        "fingerprint": "a093940bc71e84639c3d30c2eb26701921809a38ba1f73605e7f10a4c78961e6"
+        "fingerprint": "f97e7d16a5bb75e6cac19b2cf41791171bc8976945d6eaa15f35b635e875cdce"
       }
     },
     {
       "step": 2,
-      "timestamp": "2026-12-22T20:52:27+00:00",
-      "elapsed_s": 0.4906,
+      "timestamp": "2026-12-23T22:51:26+00:00",
+      "elapsed_s": 0.494,
       "agent_name": "export_hitl_node",
       "event_type": "hitl",
       "details": {
         "action": "submit_application",
         "decision": "executed",
-        "fingerprint": "a093940bc71e84639c3d30c2eb26701921809a38ba1f73605e7f10a4c78961e6"
+        "fingerprint": "f97e7d16a5bb75e6cac19b2cf41791171bc8976945d6eaa15f35b635e875cdce"
       }
     },
     {
       "step": 3,
-      "timestamp": "2026-12-22T20:52:27+00:00",
-      "elapsed_s": 0.4921,
+      "timestamp": "2026-12-23T22:51:26+00:00",
+      "elapsed_s": 0.4959,
       "agent_name": "output_guardrail",
       "event_type": "guardrail",
       "details": {

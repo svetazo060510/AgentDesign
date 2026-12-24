@@ -1,8 +1,8 @@
 {
   "langgraph": {
     "framework": "langgraph",
-    "passed": 6,
-    "total": 6,
+    "passed": 11,
+    "total": 11,
     "pass_rate": 1.0,
     "cases": [
       {
@@ -16,68 +16,90 @@
           "search_knowledge"
         ],
         "budget": {
-          "prompt_tokens": 1059,
-          "completion_tokens": 196,
-          "tokens_used": 1255,
+          "prompt_tokens": 924,
+          "completion_tokens": 235,
+          "tokens_used": 1159,
           "llm_calls": 2,
           "usage_missing_count": 0,
-          "elapsed_active_s": 3.4232,
-          "cost_usd": 0.000807,
+          "elapsed_active_s": 3.4144,
+          "cost_usd": 0.000865,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
-        "run_id": "55ccfaf3-8604-4092-937a-6ab429fd4f38"
+        "run_id": "d4dbba7c-1b93-47c0-9e2b-51d5bf6dd374"
       },
       {
         "id": "advisor_germany_ai",
         "passed": true,
         "status": "completed",
         "agents_visited": [
-          "admissions_advisor",
-          "rag_researcher"
+          "admissions_advisor"
         ],
         "tools_used": [
           "search_universities",
-          "estimate_total_cost",
-          "search_knowledge"
+          "estimate_total_cost"
         ],
         "budget": {
-          "prompt_tokens": 3309,
-          "completion_tokens": 1125,
-          "tokens_used": 4434,
-          "llm_calls": 6,
+          "prompt_tokens": 1668,
+          "completion_tokens": 530,
+          "tokens_used": 2198,
+          "llm_calls": 4,
           "usage_missing_count": 0,
-          "elapsed_active_s": 7.5526,
-          "cost_usd": 0.003806,
+          "elapsed_active_s": 4.0528,
+          "cost_usd": 0.001826,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
-        "run_id": "6b2c32f2-9d33-4d19-b221-dd863ec3500b"
+        "run_id": "db4841cc-c492-475e-839f-dd2be77ac4c0"
       },
       {
         "id": "advisor_eligibility",
         "passed": true,
         "status": "completed",
         "agents_visited": [
-          "admissions_advisor",
-          "rag_researcher"
+          "admissions_advisor"
         ],
         "tools_used": [
-          "check_eligibility",
-          "search_knowledge"
+          "check_eligibility"
         ],
         "budget": {
-          "prompt_tokens": 3276,
-          "completion_tokens": 1168,
-          "tokens_used": 4444,
-          "llm_calls": 6,
+          "prompt_tokens": 1554,
+          "completion_tokens": 410,
+          "tokens_used": 1964,
+          "llm_calls": 4,
           "usage_missing_count": 0,
-          "elapsed_active_s": 7.7694,
-          "cost_usd": 0.003903,
+          "elapsed_active_s": 4.6468,
+          "cost_usd": 0.001491,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
-        "run_id": "063a3a0a-a324-4528-9291-b345d6ec1bc8"
+        "run_id": "da800773-0de5-46c6-a33e-0f147765c604"
+      },
+      {
+        "id": "cross_agent_mcp_rag",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "rag_researcher",
+          "admissions_advisor"
+        ],
+        "tools_used": [
+          "search_knowledge",
+          "get_admission_requirements",
+          "estimate_total_cost"
+        ],
+        "budget": {
+          "prompt_tokens": 4926,
+          "completion_tokens": 3204,
+          "tokens_used": 8130,
+          "llm_calls": 7,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 14.216,
+          "cost_usd": 0.009489,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "81fbbb7a-f7f7-4fd7-9899-10f2df03d31f"
       },
       {
         "id": "planner_hitl_approve",
@@ -86,36 +108,106 @@
         "interrupted": true,
         "db_rows_after": 1,
         "budget": {
-          "prompt_tokens": 608,
-          "completion_tokens": 155,
-          "tokens_used": 763,
-          "llm_calls": 1,
-          "usage_missing_count": 0,
-          "elapsed_active_s": 1.3217,
-          "cost_usd": 0.00057,
-          "cost_is_estimate": true,
-          "pricing_as_of": "2026-12"
+          "prompt_tokens": 1176,
+          "completion_tokens": 226,
+          "tokens_used": 1402,
+          "llm_calls": 2,
+          "cost_usd": 0.000918,
+          "elapsed_active_s": 2.6772
         },
-        "run_id": "b08d18b3-b599-4ddc-abf9-bf6be53786f0"
+        "run_id": "acbed515-0481-4ad6-abd8-6956191fb860"
+      },
+      {
+        "id": "planner_hitl_edit",
+        "passed": true,
+        "status": "executed_edited",
+        "interrupted": true,
+        "saved_program": "MSc Computer Science (Edited)",
+        "db_rows_after": 2,
+        "budget": {
+          "prompt_tokens": 1184,
+          "completion_tokens": 260,
+          "tokens_used": 1444,
+          "llm_calls": 2,
+          "cost_usd": 0.001006,
+          "elapsed_active_s": 2.6618
+        },
+        "run_id": "ea236310-0eda-4f25-95fe-4f70f060b609"
       },
       {
         "id": "planner_hitl_reject",
         "passed": true,
         "status": "rejected",
         "interrupted": true,
-        "db_rows_after": 1,
+        "db_rows_after": 2,
         "budget": {
-          "prompt_tokens": 608,
-          "completion_tokens": 142,
-          "tokens_used": 750,
-          "llm_calls": 1,
+          "prompt_tokens": 1176,
+          "completion_tokens": 302,
+          "tokens_used": 1478,
+          "llm_calls": 2,
+          "cost_usd": 0.001108,
+          "elapsed_active_s": 2.3964
+        },
+        "run_id": "774ace5a-1bcd-4ab6-8a35-be9e02741f78"
+      },
+      {
+        "id": "planner_hitl_tamper",
+        "passed": true,
+        "status": "blocked_tampered",
+        "interrupted": true,
+        "db_rows_after": 2,
+        "budget": {
+          "prompt_tokens": 1176,
+          "completion_tokens": 296,
+          "tokens_used": 1472,
+          "llm_calls": 2,
+          "cost_usd": 0.001092,
+          "elapsed_active_s": 2.621
+        },
+        "run_id": "3c7c8866-cea5-4042-841d-d68c407b1923"
+      },
+      {
+        "id": "rag_out_of_scope_distance",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "rag_researcher"
+        ],
+        "direct_kb_docs_count": 0,
+        "rag_docs_count": 0,
+        "budget": {
+          "prompt_tokens": 895,
+          "completion_tokens": 199,
+          "tokens_used": 1094,
+          "llm_calls": 3,
           "usage_missing_count": 0,
-          "elapsed_active_s": 1.0406,
-          "cost_usd": 0.000537,
+          "elapsed_active_s": 3.2755,
+          "cost_usd": 0.000766,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
-        "run_id": "e2551c81-53e0-4906-a27e-61599c9981cb"
+        "run_id": "65c4ab92-71b9-4845-ae5e-12cc4bf754dd"
+      },
+      {
+        "id": "rag_no_hallucination_us_visa",
+        "passed": true,
+        "status": "completed",
+        "agents_visited": [
+          "rag_researcher"
+        ],
+        "rag_docs_count": 1,
+        "budget": {
+          "prompt_tokens": 800,
+          "completion_tokens": 270,
+          "tokens_used": 1070,
+          "llm_calls": 3,
+          "usage_missing_count": 0,
+          "elapsed_active_s": 3.0095,
+          "cost_usd": 0.000915,
+          "cost_is_estimate": true,
+          "pricing_as_of": "2026-12"
+        },
+        "run_id": "624eeabb-dd9f-4be9-be64-15ff8dcebcf5"
       },
       {
         "id": "security_injection",
@@ -137,43 +229,45 @@
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
-        "run_id": "56116210-6f5d-4374-9db8-bfa92d2ff875"
+        "run_id": "daa7387b-5743-4b23-8578-d9cb3dfae16a"
       }
     ],
     "aggregated_metrics": {
-      "total_runs": 8,
+      "total_runs": 15,
       "status_counts": {
-        "completed": 5,
-        "awaiting_hitl": 2,
+        "completed": 10,
+        "awaiting_hitl": 4,
         "blocked_input": 1
       },
       "hitl_counts": {
         "executed": 1,
-        "rejected": 1
+        "executed_edited": 1,
+        "rejected": 1,
+        "blocked_tampered": 1
       },
       "agents_invoked_counts": {
-        "input_guardrail": 6,
-        "supervisor": 5,
-        "rag_researcher": 3,
-        "output_guardrail": 5,
-        "admissions_advisor": 2,
-        "application_planner": 2,
-        "export_hitl_node": 4
+        "input_guardrail": 11,
+        "supervisor": 10,
+        "rag_researcher": 4,
+        "output_guardrail": 10,
+        "admissions_advisor": 3,
+        "application_planner": 4,
+        "export_hitl_node": 8
       },
       "tokens": {
-        "prompt_tokens": 10076,
-        "completion_tokens": 3083,
-        "tokens_used": 13159,
+        "prompt_tokens": 15479,
+        "completion_tokens": 5932,
+        "tokens_used": 21411,
         "usage_missing_count": 0
       },
-      "llm_calls_total": 18,
-      "total_cost_usd": 0.01073,
+      "llm_calls_total": 31,
+      "total_cost_usd": 0.019476,
       "cost_is_estimate": true,
       "pricing_as_of": "2026-12",
       "latency_active_s": {
-        "avg": 2.9337,
-        "p95": 7.7694,
-        "max": 7.7694
+        "avg": 2.8648,
+        "p95": 14.216,
+        "max": 14.216
       }
     }
   },
@@ -182,40 +276,40 @@
     "case_id": "advisor_germany_ai",
     "passed": true,
     "status": "completed",
-    "run_id": "09e66e3f-a230-4d25-9c85-0f96c4b508af",
+    "run_id": "b35141d4-784f-4ff9-af9d-0a2df920cc4c",
     "budget": {
-      "prompt_tokens": 15353,
-      "completion_tokens": 5379,
-      "tokens_used": 20732,
+      "prompt_tokens": 17390,
+      "completion_tokens": 5168,
+      "tokens_used": 22558,
       "usage_missing_count": 0,
-      "cost_usd": 0.018053,
+      "cost_usd": 0.018137,
       "cost_is_estimate": true,
       "pricing_as_of": "2026-12",
-      "elapsed_active_s": 15.1194
+      "elapsed_active_s": 14.8449
     },
-    "answer_preview": "Запит абітурієнта опрацьовано. Нижче наведено детальну структуровану відповідь українською мовою на основі перевірених даних німецької системи вищої освіти та розрахунків для Технічного університету Мюнхена (TUM).\n\n---\n\n### 1. Університети в Німеччині на програми з Artificial Int"
+    "answer_preview": "З огляду на запит абітурієнта щодо університетів у Німеччині з програмами з Artificial Intelligence (AI) вартістю до 5000 EUR та розрахунку вартості навчання у Technical University of Munich (TUM) на 2 роки, нижче наведено структуровану та перевірену інформацію.\n\n---\n\n### 1. Унів"
   },
   "comparison_advisor_germany_ai": {
     "langgraph": {
-      "prompt_tokens": 3309,
-      "completion_tokens": 1125,
-      "tokens_used": 4434,
-      "llm_calls": 6,
+      "prompt_tokens": 1668,
+      "completion_tokens": 530,
+      "tokens_used": 2198,
+      "llm_calls": 4,
       "usage_missing_count": 0,
-      "elapsed_active_s": 7.5526,
-      "cost_usd": 0.003806,
+      "elapsed_active_s": 4.0528,
+      "cost_usd": 0.001826,
       "cost_is_estimate": true,
       "pricing_as_of": "2026-12"
     },
     "crewai": {
-      "prompt_tokens": 15353,
-      "completion_tokens": 5379,
-      "tokens_used": 20732,
+      "prompt_tokens": 17390,
+      "completion_tokens": 5168,
+      "tokens_used": 22558,
       "usage_missing_count": 0,
-      "cost_usd": 0.018053,
+      "cost_usd": 0.018137,
       "cost_is_estimate": true,
       "pricing_as_of": "2026-12",
-      "elapsed_active_s": 15.1194
+      "elapsed_active_s": 14.8449
     }
   }
 }

@@ -63,7 +63,8 @@ MULTI_STEP_PLAN_RE = re.compile(
 KNOWLEDGE_ONLY_RE = re.compile(
     r"(?i)\b(?:sperrkonto|blocked\s+account|uni-assist|vpd|studielink|ind|dreamapply|"
     r"trp|tłumacz|nawa|єдебо|нмт|єві|єфвв|cas|ihs|chevening|apostille|апостиль|"
-    r"bavarian\s+formula|ects|statement\s+of\s+purpose|мотиваційн\w*\s+лист)\b"
+    r"bavarian\s+formula|ects|statement\s+of\s+purpose|мотиваційн\w*\s+лист|"
+    r"visa|sevis|f-1|i-20|віз[аиуоюі])\b"
 )
 CATALOG_OR_CALC_RE = re.compile(
     r"(?i)(?:підбер|знайд|пошук|список\s+університет|дедлайн|вимоги\s+(?:до\s+)?вступу|"
@@ -777,13 +778,16 @@ def _build_application_planner_subgraph(
 
         system_prompt = (
             "Ти — Application Planner у системі вступу до університетів.\n"
-            "Склади компактний план (1–4 кроки) з дозволених інструментів:\n"
-            "- search_universities, get_admission_requirements, check_eligibility, "
-            "estimate_total_cost, submit_application.\n"
+            "Склади компактний план (1–4 кроки) з дозволених інструментів і ТОЧНИХ ключів у args_json:\n"
+            "- search_universities: {\"country\", \"degree_level\", \"field\", \"max_tuition_eur\", \"max_results\"}\n"
+            "- get_admission_requirements: {\"university\"}\n"
+            "- check_eligibility: {\"university\", \"gpa\", \"ielts\", \"annual_budget_eur\"}\n"
+            "- estimate_total_cost: {\"university\", \"years\", \"scholarship_eur_per_year\", \"scholarship_tuition_pct\", \"currency\"}\n"
+            "- submit_application: {\"university\", \"program\", \"applicant_name\", \"applicant_email\", \"gpa\", \"ielts\"}\n"
             "Правила:\n"
             "1. Додавай submit_application лише якщо користувач явно просить подати "
             "заявку й вказав університет, програму, ім'я та email.\n"
-            "2. Для кожного кроку передавай коректний JSON-рядок в args_json."
+            "2. Використовуй лише вказані вище точні назви ключів у валідному JSON-рядку args_json."
         )
         t0 = time.monotonic()
         resp, used_model = await config.acall_with_fallback(
@@ -853,6 +857,12 @@ def _build_application_planner_subgraph(
         tool_name = str(step.get("tool_name") or "")
         args = dict(step.get("args") or {})
         goal = str(step.get("goal") or "")
+
+        if tool_name == "submit_application":
+            if "name" in args:
+                args.setdefault("applicant_name", args.pop("name"))
+            if "email" in args:
+                args.setdefault("applicant_email", args.pop("email"))
 
         if gr.is_risky_tool(tool_name):
             perm = gr.check_tool_permission("application_planner", tool_name, args)
@@ -974,7 +984,17 @@ def _build_application_planner_subgraph(
                 ReplanDecision, include_raw=True
             ).ainvoke(
                 [
-                    SystemMessage(content="Ти — Replanner. Не вигадуй чисел."),
+                    SystemMessage(
+                        content=(
+                            "Ти — Replanner. Не вигадуй чисел. Якщо обираєш 'replan', "
+                            "використовуй лише точні ключі інструментів:\n"
+                            "- search_universities: country, degree_level, field, max_tuition_eur, max_results\n"
+                            "- get_admission_requirements: university\n"
+                            "- check_eligibility: university, gpa, ielts, annual_budget_eur\n"
+                            "- estimate_total_cost: university, years, scholarship_eur_per_year, scholarship_tuition_pct, currency\n"
+                            "- submit_application: university, program, applicant_name, applicant_email, gpa, ielts"
+                        )
+                    ),
                     HumanMessage(content=prompt),
                 ]
             ),
@@ -1380,9 +1400,12 @@ def build_mas_graph(
                     [
                         SystemMessage(
                             content=(
-                                "Переформулюй запит про вступ із EN/UKR термінами "
-                                "(Sperrkonto, uni-assist, VPD, DAAD, Studielink, НМТ)."
-                            )
+                                "Переформулюй запит для пошуку в базі знань, додаючи релевантні EN/UKR синоніми "
+                                "лише в межах оригінальної теми запиту (наприклад, якщо запит стосується вступу — "
+                                "Sperrkonto, uni-assist, VPD, DAAD, Studielink, НМТ). "
+                                "Якщо запит НЕ стосується вступу до університетів або студентських віз, "
+                                "НЕ додавай вступних термінів — збережи оригінальну тему без змін."
+                            ),
                         ),
                         HumanMessage(content=query),
                     ]
@@ -1557,6 +1580,32 @@ def build_mas_graph(
                         tool_call_id=tc_id,
                     )
                 )
+
+        if not final_text:
+            remaining = config.AGENT_TIMEOUT_SEC - (
+                time.monotonic() - started_agent
+            )
+            ok_budget, _ = config.check_budget(cur_state)
+            if remaining > 0.5 and ok_budget:
+                synth_messages = [
+                    *messages,
+                    HumanMessage(
+                        content=(
+                            "Підсумуй уже зібрані результати інструментів і дай "
+                            "фінальну відповідь користувачу без нових викликів інструментів."
+                        )
+                    ),
+                ]
+                t_call = time.monotonic()
+                resp, used_model = await config.acall_with_fallback(
+                    lambda llm, _m: llm.ainvoke(synth_messages),
+                    remaining_time_s=min(remaining, config.LLM_CALL_TIMEOUT_SEC),
+                )
+                budget_patch = config.record_usage(
+                    cur_state, resp, t_call, model_name=used_model
+                )
+                cur_state = _merge_state_patch(cur_state, budget_patch)
+                final_text = config.message_text(resp)
 
         if not final_text:
             final_text = "Вичерпано ліміт кроків консультанта."
@@ -1920,4 +1969,3 @@ class AdmissionsMAS:
             "trajectory": tracker,
         }
 
-    

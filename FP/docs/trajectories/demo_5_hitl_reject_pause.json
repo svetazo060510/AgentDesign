@@ -1,0 +1,110 @@
+{
+  "run_id": "87b4c24d-bafc-4f53-b20c-cf00f69dd4aa",
+  "thread_id": "demo-5-hitl-reject",
+  "user_query": "Подай мою заявку в University of Tartu на MSc Data Science. Ім'я: Andrii Melnyk, email: andrii@example.com, GPA 3.5, IELTS 7.0.",
+  "started_at": "2026-12-23T22:55:47+00:00",
+  "finished_at": "2026-12-23T22:55:48+00:00",
+  "status": "awaiting_hitl",
+  "duration_s": 1.0486,
+  "budget": {
+    "prompt_tokens": 589,
+    "completion_tokens": 154,
+    "tokens_used": 743,
+    "llm_calls": 1,
+    "usage_missing_count": 0,
+    "elapsed_active_s": 1.0297,
+    "cost_usd": 0.000562,
+    "cost_is_estimate": true,
+    "pricing_as_of": "2026-12"
+  },
+  "summary": {
+    "run_id": "87b4c24d-bafc-4f53-b20c-cf00f69dd4aa",
+    "thread_id": "demo-5-hitl-reject",
+    "status": "awaiting_hitl",
+    "total_steps": 5,
+    "duration_s": 1.0486,
+    "agents_invoked": [
+      "input_guardrail",
+      "supervisor",
+      "application_planner",
+      "export_hitl_node"
+    ],
+    "steps_by_agent": {
+      "input_guardrail": 1,
+      "supervisor": 1,
+      "application_planner": 2,
+      "export_hitl_node": 1
+    },
+    "steps_by_event": {
+      "guardrail": 1,
+      "route": 1,
+      "plan_created": 1,
+      "hitl_requested": 1,
+      "hitl": 1
+    }
+  },
+  "final_answer": "",
+  "events": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-23T22:55:47+00:00",
+      "elapsed_s": 0.0019,
+      "agent_name": "input_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "input",
+        "allowed": true,
+        "flags": [],
+        "reason": "ok"
+      }
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-23T22:55:47+00:00",
+      "elapsed_s": 0.0032,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "application_planner",
+        "reason": "Запит на подачу заявки або покроковий план вступу",
+        "mode": "deterministic"
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 1.0384,
+      "agent_name": "application_planner",
+      "event_type": "plan_created",
+      "details": {
+        "steps_count": 1,
+        "summary": "План містить один крок для безпосередньої подачі заявки до University of Tartu згідно з наданими даними кандидата.",
+        "parse_errors": []
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 1.0402,
+      "agent_name": "application_planner",
+      "event_type": "hitl_requested",
+      "details": {
+        "tool": "submit_application",
+        "step": 0,
+        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 1.0446,
+      "agent_name": "export_hitl_node",
+      "event_type": "hitl",
+      "details": {
+        "action": "submit_application",
+        "decision": "awaiting_approval",
+        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+      }
+    }
+  ]
+}

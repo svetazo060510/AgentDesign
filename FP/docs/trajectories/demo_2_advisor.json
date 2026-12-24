@@ -1,28 +1,28 @@
 {
-  "run_id": "5cee25dd-fcfa-4ecb-bf29-d0c35cdb3e10",
+  "run_id": "3252cf39-8492-48aa-bf92-8e2860c67669",
   "thread_id": "demo-2-advisor",
   "user_query": "Підбери університети в Німеччині або Естонії на Computer Science/AI і порахуй вартість University of Tartu на 2 роки.",
-  "started_at": "2026-12-22T20:52:15+00:00",
-  "finished_at": "2026-12-22T20:52:25+00:00",
+  "started_at": "2026-12-23T22:55:16+00:00",
+  "finished_at": "2026-12-23T22:55:29+00:00",
   "status": "completed",
-  "duration_s": 9.6211,
+  "duration_s": 13.0477,
   "budget": {
-    "prompt_tokens": 3725,
-    "completion_tokens": 1566,
-    "tokens_used": 5291,
+    "prompt_tokens": 3567,
+    "completion_tokens": 1699,
+    "tokens_used": 5266,
     "llm_calls": 6,
     "usage_missing_count": 0,
-    "elapsed_active_s": 8.1149,
-    "cost_usd": 0.005031,
+    "elapsed_active_s": 10.9348,
+    "cost_usd": 0.005318,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "5cee25dd-fcfa-4ecb-bf29-d0c35cdb3e10",
+    "run_id": "3252cf39-8492-48aa-bf92-8e2860c67669",
     "thread_id": "demo-2-advisor",
     "status": "completed",
-    "total_steps": 14,
-    "duration_s": 9.6211,
+    "total_steps": 16,
+    "duration_s": 13.0477,
     "agents_invoked": [
       "input_guardrail",
       "supervisor",
@@ -33,24 +33,24 @@
     "steps_by_agent": {
       "input_guardrail": 1,
       "supervisor": 3,
-      "admissions_advisor": 7,
+      "admissions_advisor": 9,
       "rag_researcher": 2,
       "output_guardrail": 1
     },
     "steps_by_event": {
       "guardrail": 2,
       "route": 3,
-      "tool_call": 4,
-      "tool_result": 3,
+      "tool_call": 5,
+      "tool_result": 4,
       "agent_answer": 2
     }
   },
-  "final_answer": "Ось підбірка університетів у Німеччині та Естонії за напрямом **Computer Science / AI** (магістратура), а також детальний розрахунок вартості навчання для University of Tartu.\n\n---\n\n### 🇪🇪 Естонія\n\n* **University of Tartu** (Тарту) [doc_05_estonia_dreamapply]\n  * **Спеціальності:** Computer Science, Data Science, Software Engineering, Cybersecurity\n  * **Вартість навчання:** €6 000 на рік\n  * **Вимоги:** мінімальний GPA — 2.8, IELTS — 6.5\n  * **Дедлайн:** 15.03.2027\n  * **Додаткова інформація:** Частина найкращих кандидатів на напрями Computer Science і Data Science автоматично розглядається на **Tuition-Waiver Scholarship**, яка забезпечує до 100% звільнення від оплати за навчання [doc_05_estonia_dreamapply].\n\n---\n\n### 🇩🇪 Німеччина\n\n* **Technical University of Munich (TUM)** (Мюнхен) [doc_02_germany_uni_assist_vpd]\n  * **Спеціальності:** Computer Science, Artificial Intelligence, Data Science, Robotics\n  * **Вартість навчання:** €4 000 на рік\n  * **Вимоги:** мінімальний GPA — 3.2, IELTS — 6.5\n  * **Дедлайн:** 31.05.2027\n\n* **RWTH Aachen University** (Аахен)\n  * **Спеціальності:** Computer Science, Data Science, Software Engineering\n  * **Вартість навчання:** €650 на рік\n  * **Вимоги:** мінімальний GPA — 3.0, IELTS — 6.5\n  * **Дедлайн:** 01.03.2027\n\n---\n\n### 💰 Розрахунок вартості на 2 роки: University of Tartu\n\nОрієнтовні витрати на весь дворічний період навчання складають **€27 700**:\n\n* **Навчання:** €6 000 / рік (загалом **€12 000**) *(зверніть увагу, що за умови отримання стипендії Tuition-Waiver Scholarship цю суму може бути повністю або частково скасовано [doc_05_estonia_dreamapply])*\n* **Проживання та витрати:** орієнтовно €7 800 / рік (загалом **€15 600**)\n* **Реєстраційний внесок (одноразово):** **€100**\n\n*(Примітка: суми витрат на проживання є орієнтовною оцінкою).*",
+  "final_answer": "Ось підбірка університетів у Німеччині та Естонії за напрямками Computer Science та AI, а також розрахунок вартості навчання у University of Tartu на 2 роки:\n\n### 1. Рекомендовані університети в Німеччині та Естонії\n\n* **Німеччина:**\n  * **Технічний університет Мюнхена (TUM)** — вимагає попередньої перевірки дипломів через портал uni-assist для отримання VPD.\n  * **RWTH Aachen University** — напрями: Computer Science, Data Science, Software Engineering. Орієнтовна вартість навчання становить ~650 EUR на рік (семестровий внесок). Вимоги: мінімальний GPA — 3.0, IELTS — 6.5 (дедлайн подачі: 01.03.2027).\n\n* **Естонія:**\n  * **University of Tartu** — пропонує програми з Computer Science, Data Science та Software Engineering. Найкращі кандидати автоматично розглядаються на стипендію *Tuition-Waiver Scholarship*, яка дає до 100% звільнення від оплати за навчання. Вимоги: мінімальний GPA — 2.8, IELTS — 6.5 (дедлайн: 15.03.2027).\n\n---\n\n### 2. Розрахунок вартості навчання у University of Tartu на 2 роки\n\n* **Вартість навчання:** 6 000 EUR на рік (загалом **12 000 EUR** за 2 роки за відсутності стипендії; за умови отримання стипендії *Tuition-Waiver Scholarship* вартість може становити 0 євро).\n* **Витрати на проживання:** ~7 800 EUR на рік (загалом **15 600 EUR** за 2 роки).\n* **Збір за подачу заявки:** **100 EUR** (одноразово).\n* **Загальна орієнтовна сума (без урахування стипендії) на 2 роки:** **~27 700 EUR**.",
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-22T20:52:15+00:00",
-      "elapsed_s": 0.0017,
+      "timestamp": "2026-12-23T22:55:16+00:00",
+      "elapsed_s": 0.0024,
       "agent_name": "input_guardrail",
       "event_type": "guardrail",
       "details": {
@@ -62,37 +62,37 @@
     },
     {
       "step": 2,
-      "timestamp": "2026-12-22T20:52:17+00:00",
-      "elapsed_s": 1.0197,
+      "timestamp": "2026-12-23T22:55:17+00:00",
+      "elapsed_s": 0.8603,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
         "target": "admissions_advisor",
-        "reason": "Користувач запитує підбір університетів за програмою Computer Science/AI та розрахунок вартості навчання, що є прямим завданням для admissions_advisor.",
+        "reason": "Запит стосується підбору університетів за програмою та розрахунку вартості навчання, що є завданням admissions_advisor.",
         "mode": "llm"
       }
     },
     {
       "step": 3,
-      "timestamp": "2026-12-22T20:52:18+00:00",
-      "elapsed_s": 2.2663,
+      "timestamp": "2026-12-23T22:55:19+00:00",
+      "elapsed_s": 2.9617,
       "agent_name": "admissions_advisor",
       "event_type": "tool_call",
       "details": {
         "tool": "search_universities",
         "args": {
-          "max_tuition_eur": 15000,
-          "degree_level": "Master",
           "field": "Computer Science",
-          "country": "Estonia"
+          "max_tuition_eur": 3000,
+          "degree_level": "Магістратура",
+          "country": "Німеччина"
         },
         "cache_hit": false
       }
     },
     {
       "step": 4,
-      "timestamp": "2026-12-22T20:52:18+00:00",
-      "elapsed_s": 2.7883,
+      "timestamp": "2026-12-23T22:55:20+00:00",
+      "elapsed_s": 3.566,
       "agent_name": "admissions_advisor",
       "event_type": "tool_result",
       "details": {
@@ -103,25 +103,25 @@
     },
     {
       "step": 5,
-      "timestamp": "2026-12-22T20:52:18+00:00",
-      "elapsed_s": 2.7885,
+      "timestamp": "2026-12-23T22:55:20+00:00",
+      "elapsed_s": 3.5663,
       "agent_name": "admissions_advisor",
       "event_type": "tool_call",
       "details": {
         "tool": "search_universities",
         "args": {
-          "max_tuition_eur": 15000,
+          "country": "Естонія",
           "field": "Computer Science",
-          "degree_level": "Master",
-          "country": "Germany"
+          "degree_level": "Магістратура",
+          "max_tuition_eur": 5000
         },
         "cache_hit": false
       }
     },
     {
       "step": 6,
-      "timestamp": "2026-12-22T20:52:19+00:00",
-      "elapsed_s": 3.2591,
+      "timestamp": "2026-12-23T22:55:20+00:00",
+      "elapsed_s": 4.0522,
       "agent_name": "admissions_advisor",
       "event_type": "tool_result",
       "details": {
@@ -132,14 +132,13 @@
     },
     {
       "step": 7,
-      "timestamp": "2026-12-22T20:52:19+00:00",
-      "elapsed_s": 3.2594,
+      "timestamp": "2026-12-23T22:55:20+00:00",
+      "elapsed_s": 4.0524,
       "agent_name": "admissions_advisor",
       "event_type": "tool_call",
       "details": {
-        "tool": "estimate_total_cost",
+        "tool": "get_admission_requirements",
         "args": {
-          "years": 2,
           "university": "University of Tartu"
         },
         "cache_hit": false
@@ -147,8 +146,37 @@
     },
     {
       "step": 8,
-      "timestamp": "2026-12-22T20:52:19+00:00",
-      "elapsed_s": 3.7257,
+      "timestamp": "2026-12-23T22:55:21+00:00",
+      "elapsed_s": 4.5441,
+      "agent_name": "admissions_advisor",
+      "event_type": "tool_result",
+      "details": {
+        "tool": "get_admission_requirements",
+        "status": "ok",
+        "error": null
+      }
+    },
+    {
+      "step": 9,
+      "timestamp": "2026-12-23T22:55:21+00:00",
+      "elapsed_s": 4.5444,
+      "agent_name": "admissions_advisor",
+      "event_type": "tool_call",
+      "details": {
+        "tool": "estimate_total_cost",
+        "args": {
+          "scholarship_eur_per_year": 0,
+          "university": "University of Tartu",
+          "scholarship_tuition_pct": 0,
+          "years": 2
+        },
+        "cache_hit": false
+      }
+    },
+    {
+      "step": 10,
+      "timestamp": "2026-12-23T22:55:21+00:00",
+      "elapsed_s": 5.0249,
       "agent_name": "admissions_advisor",
       "event_type": "tool_result",
       "details": {
@@ -158,31 +186,31 @@
       }
     },
     {
-      "step": 9,
-      "timestamp": "2026-12-22T20:52:21+00:00",
-      "elapsed_s": 5.5453,
+      "step": 11,
+      "timestamp": "2026-12-23T22:55:24+00:00",
+      "elapsed_s": 7.9479,
       "agent_name": "admissions_advisor",
       "event_type": "agent_answer",
       "details": {
-        "chars": 1316
+        "chars": 1832
       }
     },
     {
-      "step": 10,
-      "timestamp": "2026-12-22T20:52:22+00:00",
-      "elapsed_s": 6.395,
+      "step": 12,
+      "timestamp": "2026-12-23T22:55:25+00:00",
+      "elapsed_s": 9.0165,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
         "target": "rag_researcher",
-        "reason": "Потрібно знайти додаткову інформацію щодо правил вступу, вимог до документів та особливостей подачі в Естонію та Німеччину.",
+        "reason": "Потрібно знайти деталі щодо університетів, програм Computer Science/AI та вартості навчання в Естонії та Німеччині через базу знань RAG.",
         "mode": "llm"
       }
     },
     {
-      "step": 11,
-      "timestamp": "2026-12-22T20:52:22+00:00",
-      "elapsed_s": 6.4253,
+      "step": 13,
+      "timestamp": "2026-12-23T22:55:25+00:00",
+      "elapsed_s": 9.0461,
       "agent_name": "rag_researcher",
       "event_type": "tool_call",
       "details": {
@@ -194,9 +222,9 @@
       }
     },
     {
-      "step": 12,
-      "timestamp": "2026-12-22T20:52:23+00:00",
-      "elapsed_s": 7.5666,
+      "step": 14,
+      "timestamp": "2026-12-23T22:55:27+00:00",
+      "elapsed_s": 11.295,
       "agent_name": "rag_researcher",
       "event_type": "agent_answer",
       "details": {
@@ -208,9 +236,9 @@
       }
     },
     {
-      "step": 13,
-      "timestamp": "2026-12-22T20:52:23+00:00",
-      "elapsed_s": 7.5684,
+      "step": 15,
+      "timestamp": "2026-12-23T22:55:27+00:00",
+      "elapsed_s": 11.2966,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
@@ -220,15 +248,17 @@
       }
     },
     {
-      "step": 14,
-      "timestamp": "2026-12-22T20:52:25+00:00",
-      "elapsed_s": 9.6166,
+      "step": 16,
+      "timestamp": "2026-12-23T22:55:29+00:00",
+      "elapsed_s": 13.0418,
       "agent_name": "output_guardrail",
       "event_type": "guardrail",
       "details": {
         "stage": "output",
         "allowed": true,
-        "flags": [],
+        "flags": [
+          "ungrounded_currency_numbers"
+        ],
         "redactions": []
       }
     }

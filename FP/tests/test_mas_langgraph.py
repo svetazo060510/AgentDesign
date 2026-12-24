@@ -111,14 +111,7 @@ async def test_mas_rag_researcher_rewrites_query_and_answers(
     _mock_llm_sequence(
         monkeypatch,
         [
-            # 1. Supervisor -> rag_researcher
-            {
-                "parsed": mas.RouteDecision(
-                    next_agent="rag_researcher", reason="Довідкове питання про візу"
-                ),
-                "raw": _usage_msg(),
-            },
-            # 2. RAG rewrite (після 0 результатів на перший запит)
+            # 1. RAG rewrite (після 0 результатів на перший запит; Supervisor маршрутизує детерміновано)
             {
                 "parsed": mas.RAGQueryRewrite(
                     rewritten_query="Sperrkonto blocked account Німеччина віза",
@@ -126,11 +119,11 @@ async def test_mas_rag_researcher_rewrites_query_and_answers(
                 ),
                 "raw": _usage_msg(),
             },
-            # 3. RAG генерація відповіді
+            # 2. RAG генерація відповіді
             _usage_msg(
                 "Для візи D потрібен Sperrkonto на 11 904 EUR/рік [doc_01_germany_sperrkonto]."
             ),
-            # 4. Supervisor -> finish
+            # 3. Supervisor -> finish
             {
                 "parsed": mas.RouteDecision(next_agent="finish", reason="Даних достатньо"),
                 "raw": _usage_msg(),

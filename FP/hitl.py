@@ -247,7 +247,12 @@ def _normalize_tool_output(raw_result: Any) -> dict[str, Any]:
                 return dict(parsed)
             return {"status": "ok", "data": parsed, "error": None, "hint": None}
         except json.JSONDecodeError:
-            return {"status": "ok", "data": {"raw": text}, "error": None, "hint": None}
+            return {
+                "status": "error",
+                "data": None,
+                "error": text,
+                "hint": "Інструмент повернув текстову помилку або невалідний JSON.",
+            }
 
     return {
         "status": "error",

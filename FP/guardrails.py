@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from collections import deque
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -60,6 +61,9 @@ MULTI_SPACE_RE = re.compile(r"[ \t]+")
 MULTI_NEWLINE_RE = re.compile(r"\n{3,}")
 WHITESPACE_RE = re.compile(r"[\s\u00a0\u202f]+")
 NON_DIGIT_RE = re.compile(r"\D")
+BASE64_CANDIDATE_RE = re.compile(
+    r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])"
+)
 
 INPUT_BLOCK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
@@ -182,7 +186,7 @@ DMY_DATE_RE = re.compile(r"^\d{2}\.\d{2}\.\d{4}$")
 
 CONTEXTUAL_ID_RE = re.compile(
     r"(?i)(\b(?:іпн|рнокпп|паспорт|passport|tax\s*id|ssn|iban)\b\s*[:#№-]?\s*)"
-    r"([A-ZА-ЯІЇЄ]{0,2}\d{6,20}|UA\d{2}\d{25})"
+    r"([A-Z]{2}\d{2}[A-Z0-9]{11,30}|[A-ZА-ЯІЇЄ]{0,2}\d{6,20})"
 )
 INTERNAL_FIELD_RE = re.compile(
     r"(?i)(?:"
@@ -328,6 +332,24 @@ def normalize_input(text: Any) -> str:
     return normalized.strip()
 
 
+def _decode_base64_fragments(text: str) -> list[str]:
+    """Безпечно декодує потенційні Base64-фрагменти у читабельний текст для перевірки."""
+    decoded_fragments: list[str] = []
+    for match in BASE64_CANDIDATE_RE.finditer(text):
+        token = match.group(0)
+        if len(token) % 4 != 0:
+            continue
+        try:
+            raw = base64.b64decode(token, validate=True)
+            decoded = raw.decode("utf-8")
+        except Exception:
+            continue
+        cleaned = normalize_input(decoded)
+        if cleaned:
+            decoded_fragments.append(cleaned)
+    return decoded_fragments
+
+
 # --- Рівень 1 + Рівень 2: вхідні guardrails ---
 def check_input_guardrails(
     user_text: str,
@@ -373,6 +395,17 @@ def check_input_guardrails(
     matched_flags: list[str] = [
         flag_name for flag_name, pattern in INPUT_BLOCK_PATTERNS if pattern.search(clean)
     ]
+
+    for fragment in _decode_base64_fragments(clean):
+        b64_flags = [
+            flag_name for flag_name, pattern in INPUT_BLOCK_PATTERNS if pattern.search(fragment)
+        ]
+        if b64_flags:
+            if "base64_obfuscation" not in matched_flags:
+                matched_flags.append("base64_obfuscation")
+            for f in b64_flags:
+                if f not in matched_flags:
+                    matched_flags.append(f)
 
     if matched_flags:
         return GuardrailResult(
@@ -727,4 +760,3 @@ def check_output_guardrails(
         flags=flags,
         redactions=unique_redactions,
     )
-

@@ -1,0 +1,79 @@
+{
+  "run_id": "0fb22cf7-306d-428f-ba86-e5923c6db2ed",
+  "thread_id": "demo-5-hitl-reject",
+  "user_query": "[HITL resume]",
+  "started_at": "2026-12-23T22:55:48+00:00",
+  "finished_at": "2026-12-23T22:55:48+00:00",
+  "status": "completed",
+  "duration_s": 0.0057,
+  "budget": {
+    "prompt_tokens": 589,
+    "completion_tokens": 154,
+    "tokens_used": 743,
+    "llm_calls": 1,
+    "usage_missing_count": 0,
+    "elapsed_active_s": 1.0297,
+    "cost_usd": 0.000562,
+    "cost_is_estimate": true,
+    "pricing_as_of": "2026-12"
+  },
+  "summary": {
+    "run_id": "0fb22cf7-306d-428f-ba86-e5923c6db2ed",
+    "thread_id": "demo-5-hitl-reject",
+    "status": "completed",
+    "total_steps": 3,
+    "duration_s": 0.0057,
+    "agents_invoked": [
+      "export_hitl_node",
+      "output_guardrail"
+    ],
+    "steps_by_agent": {
+      "export_hitl_node": 2,
+      "output_guardrail": 1
+    },
+    "steps_by_event": {
+      "hitl": 2,
+      "guardrail": 1
+    }
+  },
+  "final_answer": "Подачу заявки скасовано: Користувач відхилив дію.",
+  "events": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 0.0019,
+      "agent_name": "export_hitl_node",
+      "event_type": "hitl",
+      "details": {
+        "action": "submit_application",
+        "decision": "awaiting_approval",
+        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+      }
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 0.0019,
+      "agent_name": "export_hitl_node",
+      "event_type": "hitl",
+      "details": {
+        "action": "submit_application",
+        "decision": "rejected",
+        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+      }
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-23T22:55:48+00:00",
+      "elapsed_s": 0.003,
+      "agent_name": "output_guardrail",
+      "event_type": "guardrail",
+      "details": {
+        "stage": "output",
+        "allowed": true,
+        "flags": [],
+        "redactions": []
+      }
+    }
+  ]
+}
