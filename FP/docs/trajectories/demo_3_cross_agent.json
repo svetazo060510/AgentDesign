@@ -1,57 +1,57 @@
 {
-  "run_id": "78669483-6fc5-4ef0-9f87-fa464f47dc5a",
+  "run_id": "3199728e-1dbe-4df1-9586-923df6e06fc9",
   "thread_id": "demo-3-cross-agent",
   "user_query": "Перевір вимоги та порахуй бюджет на 2 роки для TUM (Німеччина), а також поясни, як оформити Sperrkonto і VPD через uni-assist.",
-  "started_at": "2026-12-26T15:31:09+00:00",
-  "finished_at": "2026-12-26T15:31:20+00:00",
+  "started_at": "2026-12-26T20:56:40+00:00",
+  "finished_at": "2026-12-26T20:56:47+00:00",
   "status": "completed",
-  "duration_s": 10.9202,
+  "duration_s": 7.2084,
   "budget": {
-    "prompt_tokens": 4158,
-    "completion_tokens": 1941,
-    "tokens_used": 6099,
+    "prompt_tokens": 4663,
+    "completion_tokens": 1065,
+    "tokens_used": 5728,
     "llm_calls": 6,
     "usage_missing_count": 0,
-    "elapsed_active_s": 10.8029,
-    "cost_usd": 0.006099,
+    "elapsed_active_s": 7.1078,
+    "cost_usd": 0.004061,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "78669483-6fc5-4ef0-9f87-fa464f47dc5a",
+    "run_id": "3199728e-1dbe-4df1-9586-923df6e06fc9",
     "thread_id": "demo-3-cross-agent",
     "status": "completed",
     "total_steps": 14,
-    "duration_s": 10.9202,
+    "duration_s": 7.2084,
     "agents_invoked": [
       "input_guardrail",
       "supervisor",
-      "admissions_advisor",
       "rag_researcher",
+      "admissions_advisor",
       "output_guardrail"
     ],
     "steps_by_agent": {
       "input_guardrail": 1,
       "supervisor": 3,
-      "admissions_advisor": 6,
       "rag_researcher": 3,
+      "admissions_advisor": 6,
       "output_guardrail": 1
     },
     "steps_by_event": {
       "guardrail": 2,
       "route": 3,
-      "mcp_primitives": 1,
       "tool_call": 3,
       "tool_result": 3,
-      "agent_answer": 2
+      "agent_answer": 2,
+      "mcp_primitives": 1
     }
   },
-  "final_answer": "Ось структурована інформація щодо вступу до **Technical University of Munich (TUM)**, мінімальних вимог, орієнтовного бюджету на 2 роки, а також роз'яснення щодо процедури оформлення VPD через uni-assist та блокованого рахунку (Sperrkonto).\n\n---\n\n### 1. Підібрані варіанти\n* **Університет:** Technical University of Munich (TUM), Німеччина\n* **Напрями:** Computer Science, Artificial Intelligence, Data Science, Robotics (бакалаври та магістри)\n* **Доступні стипендії (для довідки):** DAAD, Deutschlandstipendium\n\n---\n\n### 2. Мінімальні вимоги для вступу\n* **Мінімальний GPA:** від 3.2 (або еквівалент за німецькою шкалою)\n* **Мовний сертифікат (IELTS):** мінімум 6.5 (також можливий TOEFL)\n* **Дедлайн подачі заявки:** 31.05.2027 *(за офіційними даними системи)*\n* **Основний пакет документів:**\n  * Диплом та додаток із оцінками (обов'язковий нотаріальний переклад + апостиль)\n  * Сертифікат IELTS / TOEFL\n  * Мотиваційний лист (Statement of Purpose) та CV\n  * Детальний опис пройдених курсів (Module Handbook / Curricular Analysis)\n  * **VPD від uni-assist** (Preliminary Review Documentation)\n\n---\n\n### 3. Орієнтовний бюджет на 2 роки\n*Зверніть увагу: розрахунки нижче базуються на поточних даних і є орієнтовною оцінкою.*\n\n* **Вартість навчання:** 4 000 EUR на рік\n* **Витрати на проживання:** 11 904 EUR на рік\n* **Консул./реєстраційні збори:** 75 EUR (одноразово)\n* **Загальна орієнтовна вартість (за 2 роки):** **31 883 EUR** (включно з базовим навчанням та витратами на життя без урахування стипендій).\n\n---\n\n### 4. Як оформити VPD через uni-assist\n1. **Реєстрація:** Створіть акаунт на офіційному порталі **uni-assist**.\n2. **Завантаження документів:** Завантажте скани ваших освітніх документів (атестат/диплом з додатком), переклади на німецьку або англійську мову, завірені нотаріально, та копію закордонного паспорта.\n3. **Послуга VPD:** Оберіть університет TUM та подайте заявку на отримання *VPD (Vorprüfungsdokumentation)*. Зверніть увагу: uni-assist перевіряє лише відповідність ваших шкільних/університетських оцінок німецьким стандартам (це не сама заявка на вступ до TUM).\n4. **Сплата збору:** Сплатіть сервісний збір uni-assist за обробку документів.\n5. **Отримання:** Після перевірки uni-assist надішле вам цифровий документ VPD, який потім потрібно завантажити до університетського порталу TUM (TUMonline).\n\n---\n\n### 5. Як оформити Sperrkonto (Блокований рахунок)\nДля отриманн... [truncated 3061 chars]",
+  "final_answer": "### Підібрані варіанти\n* **Університет:** Technical University of Munich (TUM), Німеччина (Мюнхен)\n* **Доступні рівні та напрями:** Бакалаврат, магістратура (Computer Science, Artificial Intelligence, Data Science, Robotics)\n* **Мова викладання:** Англійська / Німецька\n\n---\n\n### Мінімальні вимоги\n* **Мінімальний GPA:** 3.2\n* **Мінімальний IELTS:** 6.5\n* **Дедлайн подачі:** 2027-05-31\n* **Необхідні документи:** \n  * Диплом та додаток із оцінками (переклад + апостиль)\n  * Сертифікат IELTS / TOEFL\n  * Мотиваційний лист та CV\n  * Опис пройдених курсів (Module Handbook / Curricular Analysis)\n  * VPD від uni-assist\n* **Доступні стипендії (за довідником):** DAAD, Deutschlandstipendium\n\n---\n\n### Орієнтовний бюджет\n* *Примітка: Усі суми та фінансові розрахунки є орієнтовною оцінкою.*\n* **Вартість навчання на рік:** €4,000\n* **Витрати на проживання на рік:** €11,904\n* **Загальна вартість на 2 роки (з урахуванням збору за подачу €75):** €31,883\n\n---\n\n### Наступні кроки\n1. Підготувати необхідний пакет документів, включно з академічною випискою та сертифікатом IELTS.\n2. Пройти перевірку та отримати VPD через uni-assist.\n3. Подати заявку до дедлайну (31.05.2027).\n\n---\n\nДля вступу та переїзду до Німеччини необхідно врахувати такі процедури та фінансові вимоги:\n\n*   **Оформлення VPD через uni-assist:** Багато німецьких університетів, зокрема TUM, вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD (*Vorprüfungsdokumentation*) [doc_02_germany_uni_assist_vpd]. Обробіток документів у uni-assist триває 4–6 тижнів, тому подавати їх слід заздалегідь до дедлайну університету [doc_02_germany_uni_assist_vpd]. Сервісний збір становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].\n*   **Оформлення Sperrkonto (блокованого рахунку):** Для отримання національної студентської візи категорії D необхідно підтвердити фінансову спроможність за допомогою блокованого рахунку (Sperrkonto) [doc_01_germany_sperrkonto]. Для цього можна скористатися популярними провайдерами, такими як Expatrio, Coracle або Fintiba [doc_01_germany_sperrkonto]. Альтернативою є офіційна стипендія (наприклад, DAAD) або порука (*Verpflichtungserklärung*) [doc_01_germany_sperrkonto].\n*   **Бюджет:** Орієнтовна сума на блокованому рахунку становить 11 904 EUR на рік (що дорівнює 992 EUR на місяць) [doc_01_germany_sperrkonto]. Так... [truncated 194 chars]",
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-26T15:31:09+00:00",
-      "elapsed_s": 0.0023,
+      "timestamp": "2026-12-26T20:56:40+00:00",
+      "elapsed_s": 0.0021,
       "agent_name": "input_guardrail",
       "event_type": "guardrail",
       "details": {
@@ -63,20 +63,74 @@
     },
     {
       "step": 2,
-      "timestamp": "2026-12-26T15:31:10+00:00",
-      "elapsed_s": 0.9723,
+      "timestamp": "2026-12-26T20:56:41+00:00",
+      "elapsed_s": 1.0044,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
-        "target": "admissions_advisor",
-        "reason": "Потрібно перевірити вимоги до вступу та порахувати бюджет для TUM.",
+        "target": "rag_researcher",
+        "reason": "Запит містить питання про візи, Sperrkonto та uni-assist/VPD, які належать до компетенції агента rag_researcher.",
         "mode": "llm"
       }
     },
     {
       "step": 3,
-      "timestamp": "2026-12-26T15:31:10+00:00",
-      "elapsed_s": 0.9809,
+      "timestamp": "2026-12-26T20:56:42+00:00",
+      "elapsed_s": 1.6022,
+      "agent_name": "rag_researcher",
+      "event_type": "tool_call",
+      "details": {
+        "tool": "search_knowledge",
+        "args": {
+          "query": "Sperrkonto uni-assist VPD Німеччина"
+        },
+        "attempt": 1
+      }
+    },
+    {
+      "step": 4,
+      "timestamp": "2026-12-26T20:56:42+00:00",
+      "elapsed_s": 1.6351,
+      "agent_name": "rag_researcher",
+      "event_type": "tool_result",
+      "details": {
+        "tool": "search_knowledge",
+        "doc_ids": [
+          "doc_02_germany_uni_assist_vpd",
+          "doc_01_germany_sperrkonto"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "timestamp": "2026-12-26T20:56:44+00:00",
+      "elapsed_s": 3.5532,
+      "agent_name": "rag_researcher",
+      "event_type": "agent_answer",
+      "details": {
+        "docs_used": [
+          "doc_02_germany_uni_assist_vpd",
+          "doc_01_germany_sperrkonto"
+        ],
+        "searches": 1
+      }
+    },
+    {
+      "step": 6,
+      "timestamp": "2026-12-26T20:56:45+00:00",
+      "elapsed_s": 4.8961,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "admissions_advisor",
+        "reason": "Потрібно перевірити вимоги та розрахувати бюджет для TUM, що відповідає компетенціям admissions_advisor.",
+        "mode": "llm"
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-12-26T20:56:45+00:00",
+      "elapsed_s": 4.9074,
       "agent_name": "admissions_advisor",
       "event_type": "mcp_primitives",
       "details": {
@@ -86,128 +140,72 @@
       }
     },
     {
-      "step": 4,
-      "timestamp": "2026-12-26T15:31:11+00:00",
-      "elapsed_s": 1.6808,
-      "agent_name": "admissions_advisor",
-      "event_type": "tool_call",
-      "details": {
-        "tool": "get_admission_requirements",
-        "args": {
-          "university": "Technical University of Munich"
-        },
-        "cache_hit": false
-      }
-    },
-    {
-      "step": 5,
-      "timestamp": "2026-12-26T15:31:11+00:00",
-      "elapsed_s": 1.6882,
-      "agent_name": "admissions_advisor",
-      "event_type": "tool_result",
-      "details": {
-        "tool": "get_admission_requirements",
-        "status": "ok",
-        "error": null
-      }
-    },
-    {
-      "step": 6,
-      "timestamp": "2026-12-26T15:31:11+00:00",
-      "elapsed_s": 1.6884,
-      "agent_name": "admissions_advisor",
-      "event_type": "tool_call",
-      "details": {
-        "tool": "estimate_total_cost",
-        "args": {
-          "years": 2,
-          "university": "Technical University of Munich"
-        },
-        "cache_hit": false
-      }
-    },
-    {
-      "step": 7,
-      "timestamp": "2026-12-26T15:31:11+00:00",
-      "elapsed_s": 1.6937,
-      "agent_name": "admissions_advisor",
-      "event_type": "tool_result",
-      "details": {
-        "tool": "estimate_total_cost",
-        "status": "ok",
-        "error": null
-      }
-    },
-    {
       "step": 8,
-      "timestamp": "2026-12-26T15:31:15+00:00",
-      "elapsed_s": 6.2483,
+      "timestamp": "2026-12-26T20:56:46+00:00",
+      "elapsed_s": 5.5751,
       "agent_name": "admissions_advisor",
-      "event_type": "agent_answer",
+      "event_type": "tool_call",
       "details": {
-        "chars": 3560
+        "tool": "get_admission_requirements",
+        "args": {
+          "university": "Technical University of Munich (TUM)"
+        },
+        "cache_hit": false
       }
     },
     {
       "step": 9,
-      "timestamp": "2026-12-26T15:31:17+00:00",
-      "elapsed_s": 7.4382,
-      "agent_name": "supervisor",
-      "event_type": "route",
+      "timestamp": "2026-12-26T20:56:46+00:00",
+      "elapsed_s": 5.5833,
+      "agent_name": "admissions_advisor",
+      "event_type": "tool_result",
       "details": {
-        "target": "rag_researcher",
-        "reason": "Потрібно залучити агента rag_researcher для пошуку інформації щодо оформлення Sperrkonto та VPD через uni-assist, оскільки це спеціалізовані візові та бюрократичні питання.",
-        "mode": "llm"
+        "tool": "get_admission_requirements",
+        "status": "ok",
+        "error": null
       }
     },
     {
       "step": 10,
-      "timestamp": "2026-12-26T15:31:18+00:00",
-      "elapsed_s": 8.3954,
-      "agent_name": "rag_researcher",
+      "timestamp": "2026-12-26T20:56:46+00:00",
+      "elapsed_s": 5.5834,
+      "agent_name": "admissions_advisor",
       "event_type": "tool_call",
       "details": {
-        "tool": "search_knowledge",
+        "tool": "estimate_total_cost",
         "args": {
-          "query": "Sperrkonto VPD uni assist Німеччина TUM"
+          "university": "Technical University of Munich (TUM)",
+          "years": 2
         },
-        "attempt": 1
+        "cache_hit": false
       }
     },
     {
       "step": 11,
-      "timestamp": "2026-12-26T15:31:18+00:00",
-      "elapsed_s": 8.4293,
-      "agent_name": "rag_researcher",
+      "timestamp": "2026-12-26T20:56:46+00:00",
+      "elapsed_s": 5.5886,
+      "agent_name": "admissions_advisor",
       "event_type": "tool_result",
       "details": {
-        "tool": "search_knowledge",
-        "doc_ids": [
-          "doc_02_germany_uni_assist_vpd",
-          "doc_01_germany_sperrkonto",
-          "doc_04_netherlands_studielink_ind"
-        ]
+        "tool": "estimate_total_cost",
+        "status": "ok",
+        "error": null
       }
     },
     {
       "step": 12,
-      "timestamp": "2026-12-26T15:31:20+00:00",
-      "elapsed_s": 10.8783,
-      "agent_name": "rag_researcher",
+      "timestamp": "2026-12-26T20:56:47+00:00",
+      "elapsed_s": 7.1792,
+      "agent_name": "admissions_advisor",
       "event_type": "agent_answer",
       "details": {
-        "docs_used": [
-          "doc_02_germany_uni_assist_vpd",
-          "doc_01_germany_sperrkonto",
-          "doc_04_netherlands_studielink_ind"
-        ],
-        "searches": 1
+        "chars": 1167
       }
     },
     {
       "step": 13,
-      "timestamp": "2026-12-26T15:31:20+00:00",
-      "elapsed_s": 10.8891,
+      "timestamp": "2026-12-26T20:56:47+00:00",
+      "elapsed_s": 7.1856,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
@@ -218,16 +216,14 @@
     },
     {
       "step": 14,
-      "timestamp": "2026-12-26T15:31:20+00:00",
-      "elapsed_s": 10.9068,
+      "timestamp": "2026-12-26T20:56:47+00:00",
+      "elapsed_s": 7.1979,
       "agent_name": "output_guardrail",
       "event_type": "guardrail",
       "details": {
         "stage": "output",
         "allowed": true,
-        "flags": [
-          "ungrounded_currency_numbers"
-        ],
+        "flags": [],
         "redactions": []
       }
     }

@@ -1,8 +1,8 @@
 {
   "_comment": "Дані, яких не можна отримати з коду: заповнюються автором. generate_readme.py підставляє їх у таблицю порівняння, тому вони не губляться при перегенерації README.",
   "dev_minutes": {
-    "langgraph": 840,
-    "crewai": 180
+    "langgraph": 1020,
+    "crewai": 240
   },
   "ratings_1_to_5": {
     "routing_control": {
@@ -18,7 +18,7 @@
   },
   "langsmith": {
     "trace_urls": [
-      "https://smith.langchain.com/public/de9d0386-cdbb-4a62-af02-482529616f3f/r/78669483-6fc5-4ef0-9f87-fa464f47dc5a?start_time=2026-12-26T15%3A31%3A09.631799Z"
+      "https://smith.langchain.com/public/9139a9b6-55ab-4b43-937b-596ee6409ebe/r/3199728e-1dbe-4df1-9586-923df6e06fc9?start_time=2026-12-26T20%3A56%3A40.770049Z"
     ],
     "screenshot": "docs/langsmith_trace.jpg"
   }

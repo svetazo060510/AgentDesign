@@ -1,0 +1,17 @@
+
+=== APPROVE ===
+interrupt(): {'university': 'tum', 'program': 'MSc Artificial Intelligence', 'applicant_name': 'Olena Koval', 'applicant_email': 'olena@example.com', 'gpa': 3.7, 'ielts': 7.5}
+Command(resume) -> hitl_status: executed
+Заявку підтверджено і зареєстровано (ID: APP-2026-BEB337B4): Technical University of Munich (TUM), програма «MSc Artificial Intelligence».
+
+=== REJECT ===
+interrupt(): {'university': 'tum', 'program': 'MSc Artificial Intelligence', 'applicant_name': 'Olena Koval', 'applicant_email': 'olena@example.com', 'gpa': 3.7, 'ielts': 7.5}
+Command(resume) -> hitl_status: rejected
+Подачу заявки скасовано: Ще не готовий мотиваційний лист
+
+=== EDIT ===
+interrupt(): {'university': 'tum', 'program': 'MSc Artificial Intelligence', 'applicant_name': 'Olena Koval', 'applicant_email': 'olena@example.com', 'gpa': 3.7, 'ielts': 7.5}
+Command(resume) -> hitl_status: executed_edited
+Заявку підтверджено і зареєстровано (ID: APP-2026-0FDCBB99): Technical University of Munich (TUM), програма «MSc Data Science».
+
+Записані заявки (reject не пише в БД): ['MSc Artificial Intelligence', 'MSc Data Science']

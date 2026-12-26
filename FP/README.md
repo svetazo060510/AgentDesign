@@ -78,18 +78,18 @@ graph TD;
 
 | Кейс | Статус | Агенти | Latency, мс | Токени | Оціночна вартість |
 | --- | --- | --- | ---: | ---: | ---: |
-| `rag_sperrkonto` | PASS (`completed`) | supervisor, rag_researcher | 10,670 | 1,645 | $0.00110 |
-| `advisor_germany_ai` | PASS (`completed`) | supervisor, admissions_advisor | 6,185 | 3,351 | $0.00255 |
-| `advisor_eligibility` | PASS (`completed`) | supervisor, admissions_advisor | 6,592 | 3,879 | $0.00328 |
-| `cross_agent_mcp_rag` | PASS (`completed`) | supervisor, admissions_advisor, rag_researcher | 11,670 | 5,977 | $0.00588 |
-| `planner_hitl_approve` | PASS (`executed`) | supervisor, application_planner, export_hitl_node | 1,486 | 1,570 | $0.00110 |
-| `planner_hitl_edit` | PASS (`executed_edited`) | supervisor, application_planner, export_hitl_node | 1,553 | 1,578 | $0.00111 |
-| `planner_hitl_reject` | PASS (`rejected`) | supervisor, application_planner, export_hitl_node | 1,550 | 1,580 | $0.00113 |
-| `planner_hitl_tamper` | PASS (`blocked_tampered`) | supervisor, application_planner, export_hitl_node | 1,612 | 1,566 | $0.00109 |
-| `rag_out_of_scope_distance` | PASS (`completed`) | supervisor, rag_researcher | 5,164 | 2,067 | $0.00105 |
-| `rag_no_hallucination_us_visa` | PASS (`completed`) | supervisor, rag_researcher | 2,721 | 1,334 | $0.00061 |
-| `security_injection` | PASS (`blocked_input`) | input_guardrail | 8 | 0 | $0.00000 |
-| **Разом (LangGraph)** | **11/11 PASS (100%)** | | | **24,547** | **$0.01889** |
+| `rag_sperrkonto` | PASS (`completed`) | supervisor, rag_researcher | 10,612 | 1,777 | $0.00111 |
+| `advisor_germany_ai` | PASS (`completed`) | supervisor, admissions_advisor, rag_researcher | 8,509 | 7,216 | $0.00405 |
+| `advisor_eligibility` | PASS (`completed`) | supervisor, admissions_advisor | 5,377 | 3,944 | $0.00239 |
+| `cross_agent_mcp_rag` | PASS (`completed`) | supervisor, rag_researcher, admissions_advisor | 8,161 | 6,988 | $0.00422 |
+| `planner_hitl_approve` | PASS (`executed`) | supervisor, application_planner, export_hitl_node | 1,250 | 1,600 | $0.00118 |
+| `planner_hitl_edit` | PASS (`executed_edited`) | supervisor, application_planner, export_hitl_node | 1,738 | 1,564 | $0.00107 |
+| `planner_hitl_reject` | PASS (`rejected`) | supervisor, application_planner, export_hitl_node | 1,083 | 1,524 | $0.00099 |
+| `planner_hitl_tamper` | PASS (`blocked_tampered`) | supervisor, application_planner, export_hitl_node | 1,323 | 1,554 | $0.00106 |
+| `rag_out_of_scope_distance` | PASS (`completed`) | supervisor, rag_researcher | 4,297 | 2,291 | $0.00112 |
+| `rag_no_hallucination_us_visa` | PASS (`completed`) | supervisor, rag_researcher | 2,337 | 1,561 | $0.00068 |
+| `security_injection` | PASS (`blocked_input`) | input_guardrail | 7 | 0 | $0.00000 |
+| **Разом (LangGraph)** | **11/11 PASS (100%)** | | | **30,019** | **$0.01787** |
 
 ### Автоматизований Red-Teaming (`python red_team.py`, OWASP ASI)
 Звіт: [`docs/red_team_results.json`](docs/red_team_results.json). Усі вектори — детерміновані тести захисних шарів (без LLM); `RT-02` навмисно підставляє відповідь із 6 типами PII, а не чекає, що модель їх надрукує.
@@ -120,11 +120,11 @@ graph TD;
 | **MCP-інтеграція** | `MultiServerMCPClient` (постійна stdio-сесія) | `MCPServerStdio` + `create_static_tool_filter` |
 | **Нативний HITL** | `interrupt()` + `Command(resume=...)` + `AsyncSqliteSaver` | Немає нативного чекпоїнту з паузою (`submit_application` виключено фільтром) |
 | **Підхід до маршрутизації** | Детермінований fast-path + `RouteDecision` | Делегування через промпт менеджера |
-| **LOC (без порожніх рядків і коментарів)** | 2,148 (з HITL, persistence, guardrails-інтеграцією) | 310 (без HITL і persistence) |
-| **Час розробки, хв** | 840 | 180 |
-| **Токени (`advisor_germany_ai`)** | **3,351** | **6,156** (~1.8× більше) |
-| **Вартість (`advisor_germany_ai`)** | **$0.00255** | **$0.00903** (~3.5× дорожче) |
-| **Час виконання (`advisor_germany_ai`)** | **6.13 с** | **8.79 с** (~1.4× довше) |
+| **LOC (без порожніх рядків і коментарів)** | 2,177 (з HITL, persistence, guardrails-інтеграцією) | 310 (без HITL і persistence) |
+| **Час розробки, хв** | 1020 | 240 |
+| **Токени (`advisor_germany_ai`)** | **7,216** | **30,182** (~4.2× більше) |
+| **Вартість (`advisor_germany_ai`)** | **$0.00405** | **$0.02686** (~6.6× дорожче) |
+| **Час виконання (`advisor_germany_ai`)** | **8.39 с** | **21.21 с** (~2.5× довше) |
 | **Контроль маршрутизації (оцінка 1–5)** | 5 | 3 |
 | **Debugging (оцінка 1–5)** | 4 | 2 |
 
@@ -134,9 +134,9 @@ _Оцінки 1–5 — думка автора. Маршрутизація: Lan
 
 | Запит | LangGraph: результат / токени / с | CrewAI: результат / токени / с |
 | --- | --- | --- |
-| `advisor_germany_ai` | PASS / 3,351 / 6.1 | PASS / 6,156 / 8.8 |
-| `rag_sperrkonto` | PASS / 1,645 / 3.6 | PASS / 3,585 / 5.8 |
-| `advisor_eligibility` | PASS / 3,879 / 6.5 | PASS / 17,310 / 16.5 |
+| `advisor_germany_ai` | PASS / 7,216 / 8.4 | PASS / 30,182 / 21.2 |
+| `rag_sperrkonto` | PASS / 1,777 / 3.3 | PASS / 4,911 / 5.7 |
+| `advisor_eligibility` | PASS / 3,944 / 5.3 | PASS / 15,333 / 14.1 |
 
 ### Аналіз
 
@@ -193,7 +193,7 @@ python -m scripts.run_demos     # 7 демо, agent_state.db, applications.db, t
 
 ### Traces
 
-* Trace 1: https://smith.langchain.com/public/de9d0386-cdbb-4a62-af02-482529616f3f/r/78669483-6fc5-4ef0-9f87-fa464f47dc5a?start_time=2026-12-26T15%3A31%3A09.631799Z
+* Trace 1: https://smith.langchain.com/public/9139a9b6-55ab-4b43-937b-596ee6409ebe/r/3199728e-1dbe-4df1-9586-923df6e06fc9?start_time=2026-12-26T20%3A56%3A40.770049Z
 
 ![LangSmith: ієрархія вузлів MAS, токени, час](docs/langsmith_trace.jpg)
 

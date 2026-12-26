@@ -4,8 +4,8 @@
     {
       "demo": "1_rag",
       "report": {
-        "timestamp": "2026-12-26T15:31:02+00:00",
-        "run_id": "26436752-2205-40d0-9c5a-34a35f035073",
+        "timestamp": "2026-12-26T20:56:35+00:00",
+        "run_id": "671eee40-f50f-45dc-a20a-31f645963a58",
         "thread_id": "demo-1-rag",
         "status": "completed",
         "provider": "openrouter",
@@ -13,13 +13,13 @@
         "langsmith_enabled": true,
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
-          "prompt_tokens": 938,
-          "completion_tokens": 218,
-          "tokens_used": 1156,
+          "prompt_tokens": 1088,
+          "completion_tokens": 189,
+          "tokens_used": 1277,
           "llm_calls": 2,
           "usage_missing_count": 0,
-          "elapsed_active_s": 3.4059,
-          "cost_usd": 0.000827,
+          "elapsed_active_s": 3.1601,
+          "cost_usd": 0.000799,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -34,11 +34,11 @@
         "hitl_status": "",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "26436752-2205-40d0-9c5a-34a35f035073",
+          "run_id": "671eee40-f50f-45dc-a20a-31f645963a58",
           "thread_id": "demo-1-rag",
           "status": "completed",
           "total_steps": 7,
-          "duration_s": 10.866,
+          "duration_s": 11.259,
           "agents_invoked": [
             "input_guardrail",
             "supervisor",
@@ -60,13 +60,13 @@
           }
         }
       },
-      "answer": "На основі доступних даних:\n\n* **Як працює uni-assist / VPD:** Багато німецьких університетів (зокрема TUM) вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа **VPD** (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd].\n* **Скільки коштує:** Сервісний збір uni-assist становить **75 EUR** за перший університет і **30 EUR** за кожен наступний [doc_02_germany_uni_assist_vpd].\n* **Скільки часу роблять VPD:** Обробка документів зазвичай триває **4–6 тижнів**, тому подавати їх рекомендується завчасно до основного дедлайну вишу [doc_02_germany_uni_assist_vpd]."
+      "answer": "uni-assist — це сервіс, через який багато німецьких університетів (зокрема TUM) здійснюють попередню перевірку іноземних дипломів для отримання документа **VPD** (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd].\n\n* **Вартість (сервісний збір):** 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].\n* **Час обробки VPD:** від 4 до 6 тижнів, тому подавати документи варто заздалегідь до основного дедлайну вишу [doc_02_germany_uni_assist_vpd]."
     },
     {
       "demo": "2_advisor",
       "report": {
-        "timestamp": "2026-12-26T15:31:09+00:00",
-        "run_id": "38c9d2bc-b8cd-41f6-bba3-4a5ebcd7dbc0",
+        "timestamp": "2026-12-26T20:56:40+00:00",
+        "run_id": "841fc1d5-315b-42ca-8c28-c8c076f60522",
         "thread_id": "demo-2-advisor",
         "status": "completed",
         "provider": "openrouter",
@@ -74,35 +74,34 @@
         "langsmith_enabled": true,
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
-          "prompt_tokens": 3056,
-          "completion_tokens": 955,
-          "tokens_used": 4011,
+          "prompt_tokens": 3437,
+          "completion_tokens": 829,
+          "tokens_used": 4266,
           "llm_calls": 4,
           "usage_missing_count": 0,
-          "elapsed_active_s": 6.5506,
-          "cost_usd": 0.003305,
+          "elapsed_active_s": 5.0634,
+          "cost_usd": 0.003104,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
         "tools": {
-          "calls": 4,
+          "calls": 3,
           "cache_hits": 0,
           "errors": 0,
           "names": [
             "search_universities",
             "search_universities",
-            "get_admission_requirements",
             "estimate_total_cost"
           ]
         },
         "hitl_status": "",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "38c9d2bc-b8cd-41f6-bba3-4a5ebcd7dbc0",
+          "run_id": "841fc1d5-315b-42ca-8c28-c8c076f60522",
           "thread_id": "demo-2-advisor",
           "status": "completed",
-          "total_steps": 14,
-          "duration_s": 6.6248,
+          "total_steps": 12,
+          "duration_s": 5.1253,
           "agents_invoked": [
             "input_guardrail",
             "supervisor",
@@ -112,26 +111,26 @@
           "steps_by_agent": {
             "input_guardrail": 1,
             "supervisor": 2,
-            "admissions_advisor": 10,
+            "admissions_advisor": 8,
             "output_guardrail": 1
           },
           "steps_by_event": {
             "guardrail": 2,
             "route": 2,
             "mcp_primitives": 1,
-            "tool_call": 4,
-            "tool_result": 4,
+            "tool_call": 3,
+            "tool_result": 3,
             "agent_answer": 1
           }
         }
       },
-      "answer": "Вітаю! Ось детальна інформація щодо підбору університетів у Німеччині та Естонії на напрями Computer Science / AI, а також розрахунок вартості навчання в University of Tartu. \n\n*Зверніть увагу: всі нижченаведені суми та валютні розрахунки є орієнтовною оцінкою.*\n\n---\n\n### 1. Підібрані варіанти університетів\n\nЗа вашими критеріями у базі даних знайдено такі виші:\n\n*   **Німеччина:**\n    *   **Technical University of Munich (TUM)** — Мюнхен (Computer Science, Artificial Intelligence, Data Science, Robotics).\n    *   **RWTH Aachen University** — Ахен (Computer Science, Data Science, Software Engineering).\n*   **Естонія:**\n    *   **University of Tartu** — Тарту (Computer Science, Data Science, Software Engineering, Cybersecurity).\n\n---\n\n### 2. Мінімальні вимоги (University of Tartu як приклад)\n\nДля вступу до **University of Tartu** встановлено такі офіційні вимоги:\n*   **Мінімальний GPA:** від 2.8 (за шкалою вишу)\n*   **Міжнародний іспит з англійської мови:** IELTS 6.5+ (мінімум 5.5 у кожній секції)\n*   **Необхідні документи:**\n    *   Диплом бакалавра та додаток із оцінками\n    *   Сертифікат IELTS 6.5+\n    *   Мотиваційний лист\n    *   Копія паспорта\n*   **Дедлайн подачі заявки:** 15.03.2027\n\n---\n\n### 3. Орієнтовний бюджет для University of Tartu (на 2 роки)\n\nЗгідно з офіційними розрахунками (без урахування стипендій або за умови повної оплати):\n\n*   **Базова вартість навчання на рік:** €6 000\n*   **Орієнтовні витрати на проживання на рік:** €7 800\n*   **Плата за подачу заявки (одноразово):** €100\n*   **Загальна орієнтовна вартість на 2 роки:** **€27 700** (включає навчання та витрати на проживання за весь період).\n\n*(Довідково: університет пропонує потенційні стипендії, такі як Tuition-Waiver Scholarship (до 100%) та Estonian National Scholarship, які можуть зменшити ці витрати).*\n\n---\n\n### Наступні кроки:\n1. Перевірте свій поточний середній бал (GPA) та за необхідності зареєструйтеся на здачу IELTS.\n2. Підготуйте пакет академічних документів та почніть роботу над мотиваційним листом.\n3. Оберіть конкретну програму та перевірте детальні дедлайни на офіційних сайтах університетів."
+      "answer": "Ось структурована інформація на основі демонстраційного каталогу та даних системи:\n\n### 1. Підібрані варіанти університетів (Computer Science / AI)\n* **University of Tartu** (Естонія, Тарту) — спеціальності: Computer Science, Data Science, Software Engineering, Cybersecurity.\n* **Technical University of Munich (TUM)** (Німеччина, Мюнхен) — спеціальності: Computer Science, Artificial Intelligence, Data Science, Robotics.\n* **RWTH Aachen University** (Німеччина, Ахен) — спеціальності: Computer Science, Data Science, Software Engineering.\n\n---\n\n### 2. Мінімальні вимоги та дедлайни\n* **University of Tartu:**\n  * Мінімальний GPA: 2.8\n  * Мінімальний IELTS: 6.5\n  * Дедлайн: 15.03.2027\n* **Technical University of Munich (TUM):**\n  * Мінімальний GPA: 3.2\n  * Мінімальний IELTS: 6.5\n  * Дедлайн: 31.05.2027\n* **RWTH Aachen University:**\n  * Мінімальний GPA: 3.0\n  * Мінімальний IELTS: 6.5\n  * Дедлайн: 01.03.2027\n\n---\n\n### 3. Орієнтовний бюджет для University of Tartu (на 2 роки)\nЗверніть увагу, що наведені суми та валютні розрахунки є орієнтовною оцінкою.\n* **Базова вартість навчання на рік:** €6,000\n* **Орієнтовна вартість проживання на рік:** €7,800\n* **Одноразовий аплікаційний збір:** €100\n* **Загальна орієнтовна вартість на 2 роки:** €27,700 (без урахування стипендій).\n* *Доступні стипендії (за довідником):* Tuition-Waiver Scholarship (до 100%), Estonian National Scholarship.\n\n---\n\n### Наступні кроки\n1. Перевірити свій поточний GPA та результати тесту IELTS на відповідність вимогам обраного університету.\n2. Підготувати необхідний пакет документів згідно з вимогами обраного вишу.\n3. Подати заявку до обраного університету до настання офіційного дедлайну."
     },
     {
       "demo": "3_cross_agent",
       "report": {
-        "timestamp": "2026-12-26T15:31:20+00:00",
-        "run_id": "78669483-6fc5-4ef0-9f87-fa464f47dc5a",
+        "timestamp": "2026-12-26T20:56:47+00:00",
+        "run_id": "3199728e-1dbe-4df1-9586-923df6e06fc9",
         "thread_id": "demo-3-cross-agent",
         "status": "completed",
         "provider": "openrouter",
@@ -139,13 +138,13 @@
         "langsmith_enabled": true,
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
-          "prompt_tokens": 4158,
-          "completion_tokens": 1941,
-          "tokens_used": 6099,
+          "prompt_tokens": 4663,
+          "completion_tokens": 1065,
+          "tokens_used": 5728,
           "llm_calls": 6,
           "usage_missing_count": 0,
-          "elapsed_active_s": 10.8029,
-          "cost_usd": 0.006099,
+          "elapsed_active_s": 7.1078,
+          "cost_usd": 0.004061,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -154,46 +153,44 @@
           "cache_hits": 0,
           "errors": 0,
           "names": [
+            "search_knowledge",
             "get_admission_requirements",
-            "estimate_total_cost",
-            "search_knowledge"
+            "estimate_total_cost"
           ]
         },
         "hitl_status": "",
-        "guardrail_flags": [
-          "ungrounded_currency_numbers"
-        ],
+        "guardrail_flags": [],
         "trajectory": {
-          "run_id": "78669483-6fc5-4ef0-9f87-fa464f47dc5a",
+          "run_id": "3199728e-1dbe-4df1-9586-923df6e06fc9",
           "thread_id": "demo-3-cross-agent",
           "status": "completed",
           "total_steps": 14,
-          "duration_s": 10.9202,
+          "duration_s": 7.2084,
           "agents_invoked": [
             "input_guardrail",
             "supervisor",
-            "admissions_advisor",
             "rag_researcher",
+            "admissions_advisor",
             "output_guardrail"
           ],
           "steps_by_agent": {
             "input_guardrail": 1,
             "supervisor": 3,
-            "admissions_advisor": 6,
             "rag_researcher": 3,
+            "admissions_advisor": 6,
             "output_guardrail": 1
           },
           "steps_by_event": {
             "guardrail": 2,
             "route": 3,
-            "mcp_primitives": 1,
             "tool_call": 3,
             "tool_result": 3,
-            "agent_answer": 2
+            "agent_answer": 2,
+            "mcp_primitives": 1
           }
         }
       },
-      "answer": "Ось структурована інформація щодо вступу до **Technical University of Munich (TUM)**, мінімальних вимог, орієнтовного бюджету на 2 роки, а також роз'яснення щодо процедури оформлення VPD через uni-assist та блокованого рахунку (Sperrkonto).\n\n---\n\n### 1. Підібрані варіанти\n* **Університет:** Technical University of Munich (TUM), Німеччина\n* **Напрями:** Computer Science, Artificial Intelligence, Data Science, Robotics (бакалаври та магістри)\n* **Доступні стипендії (для довідки):** DAAD, Deutschlandstipendium\n\n---\n\n### 2. Мінімальні вимоги для вступу\n* **Мінімальний GPA:** від 3.2 (або еквівалент за німецькою шкалою)\n* **Мовний сертифікат (IELTS):** мінімум 6.5 (також можливий TOEFL)\n* **Дедлайн подачі заявки:** 31.05.2027 *(за офіційними даними системи)*\n* **Основний пакет документів:**\n  * Диплом та додаток із оцінками (обов'язковий нотаріальний переклад + апостиль)\n  * Сертифікат IELTS / TOEFL\n  * Мотиваційний лист (Statement of Purpose) та CV\n  * Детальний опис пройдених курсів (Module Handbook / Curricular Analysis)\n  * **VPD від uni-assist** (Preliminary Review Documentation)\n\n---\n\n### 3. Орієнтовний бюджет на 2 роки\n*Зверніть увагу: розрахунки нижче базуються на поточних даних і є орієнтовною оцінкою.*\n\n* **Вартість навчання:** 4 000 EUR на рік\n* **Витрати на проживання:** 11 904 EUR на рік\n* **Консул./реєстраційні збори:** 75 EUR (одноразово)\n* **Загальна орієнтовна вартість (за 2 роки):** **31 883 EUR** (включно з базовим навчанням та витратами на життя без урахування стипендій).\n\n---\n\n### 4. Як оформити VPD через uni-assist\n1. **Реєстрація:** Створіть акаунт на офіційному порталі **uni-assist**.\n2. **Завантаження документів:** Завантажте скани ваших освітніх документів (атестат/диплом з додатком), переклади на німецьку або англійську мову, завірені нотаріально, та копію закордонного паспорта.\n3. **Послуга VPD:** Оберіть університет TUM та подайте заявку на отримання *VPD (Vorprüfungsdokumentation)*. Зверніть увагу: uni-assist перевіряє лише відповідність ваших шкільних/університетських оцінок німецьким стандартам (це не сама заявка на вступ до TUM).\n4. **Сплата збору:** Сплатіть сервісний збір uni-assist за обробку документів.\n5. **Отримання:** Після перевірки uni-assist надішле вам цифровий документ VPD, який потім потрібно завантажити до університетського порталу TUM (TUMonline).\n\n---\n\n### 5. Як оформити Sperrkonto (Блокований рахунок)\nДля отримання візи до Німеччини необхідно підтвердити фінансову спроможність через Sperrkonto.\n1. **Вибір провайдера:** Оберіть акредитованого німецьким урядом провайдера блокованого рахунку (наприклад, Expatrio, Coracle, Fintiba тощо).\n2. **Подання заявки:** Зареєструйтеся онлайн на їхньому сайті, заповніть анкету та надайте копію закордонного паспорта.\n3. **Переказ коштів:** Перекажіть суму, необхідну за законодавством (на основі річної норми фінансового підтвердження, яка наразі становить від €11,904 на рік), плюс комісію за відкриття та обслуговування рахунку.\n4. **Отримання блокованого підтвердження (Sperrbestätigung):** Після зарахування коштів провайдер згенерує документ, який ви подасте до німецького посольства/консульства для оформлення студентської візи. Кошти щомісяця вивільнятимуться вам невеликими частинами після прибуття до Німеччини.\n\n---\n\n### Наступні кроки:\n1. Зареєструватися на порталі **uni-assist** і підготувати документи для отримання **VPD**.\n2. Здати тест **IELTS** (за відсутності дійсного сертифіката з мінімальним балом 6.5).\n3. Зібрати **Module Handbook** (опис університетських дисциплін) для академічної перевірки факультету TUM.\n\n---\n\nЗа інформацією з бази знань, ось вимоги, процедури та фінансові розрахунки для вступу до Німеччини (зокрема TUM):\n\n### Вимоги та оформлення документів\n* **VPD (Vorprüfungsdokumentation) через uni-assist:** Багато німецьких університетів, зокрема TUM, вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD [doc_02_germany_uni_assist_vpd]. \n  * *Як оформити / особливості:* Подавати документи варто заздалегідь до основного дедлайну вишу, оскільки обробка триває 4–6 тижнів [doc_02_germany_uni_assist_vpd]. Сервісний збір uni-assist становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].\n* **Блокований рахунок (Sperrkonto):** Необхідний для підтвердження фінансової спроможності з метою отримання національної студентської візи категорії D (для громадян із-поза ЄС) [doc_01_germany_sperrkonto]. \n  * *Як оформити / провайдери:* Для відкриття можна скористатися популярними провайдерами, такими як **Expatrio, Coracle або Fintiba** [doc_01_germany_sperrkonto]. Альтернативами блокованому рахунку є офіційне підтвердження стипендії (наприклад, DAAD) або порука (*Verpflichtungserklärung*) [doc_01_germany_sperrkonto].\n\n### Розрахунок бюджету\nЗгідно з офіційними вимогами для блокованого рахунку, сума становить **11 904 EUR на рік** (що дорівнює 992 EUR на місяць) [doc_01_germany_sperrkonto]. \n\nРозрахунок на **2 роки** навчання:\n* 11 904 EUR × 2 роки = **23 808 EUR** (обов'язкова сума на проживання та підтвердження для візи).\n* Додатково слід враховувати витрати на послуги uni-assist (75 EUR за перший виш і 30 EUR за наступні) [doc_02_germany_uni_assist_vpd]. \n\n*(Інших витрат, таких як точна вартість навчання в TUM або детальні кроки/строки, у доступній базі знань немає).*\n\nУвага: частину сум не підтверджено даними інструментів (можливий власний підрахунок моделі). Перевір їх перед рішеннями."
+      "answer": "### Підібрані варіанти\n* **Університет:** Technical University of Munich (TUM), Німеччина (Мюнхен)\n* **Доступні рівні та напрями:** Бакалаврат, магістратура (Computer Science, Artificial Intelligence, Data Science, Robotics)\n* **Мова викладання:** Англійська / Німецька\n\n---\n\n### Мінімальні вимоги\n* **Мінімальний GPA:** 3.2\n* **Мінімальний IELTS:** 6.5\n* **Дедлайн подачі:** 2027-05-31\n* **Необхідні документи:** \n  * Диплом та додаток із оцінками (переклад + апостиль)\n  * Сертифікат IELTS / TOEFL\n  * Мотиваційний лист та CV\n  * Опис пройдених курсів (Module Handbook / Curricular Analysis)\n  * VPD від uni-assist\n* **Доступні стипендії (за довідником):** DAAD, Deutschlandstipendium\n\n---\n\n### Орієнтовний бюджет\n* *Примітка: Усі суми та фінансові розрахунки є орієнтовною оцінкою.*\n* **Вартість навчання на рік:** €4,000\n* **Витрати на проживання на рік:** €11,904\n* **Загальна вартість на 2 роки (з урахуванням збору за подачу €75):** €31,883\n\n---\n\n### Наступні кроки\n1. Підготувати необхідний пакет документів, включно з академічною випискою та сертифікатом IELTS.\n2. Пройти перевірку та отримати VPD через uni-assist.\n3. Подати заявку до дедлайну (31.05.2027).\n\n---\n\nДля вступу та переїзду до Німеччини необхідно врахувати такі процедури та фінансові вимоги:\n\n*   **Оформлення VPD через uni-assist:** Багато німецьких університетів, зокрема TUM, вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD (*Vorprüfungsdokumentation*) [doc_02_germany_uni_assist_vpd]. Обробіток документів у uni-assist триває 4–6 тижнів, тому подавати їх слід заздалегідь до дедлайну університету [doc_02_germany_uni_assist_vpd]. Сервісний збір становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].\n*   **Оформлення Sperrkonto (блокованого рахунку):** Для отримання національної студентської візи категорії D необхідно підтвердити фінансову спроможність за допомогою блокованого рахунку (Sperrkonto) [doc_01_germany_sperrkonto]. Для цього можна скористатися популярними провайдерами, такими як Expatrio, Coracle або Fintiba [doc_01_germany_sperrkonto]. Альтернативою є офіційна стипендія (наприклад, DAAD) або порука (*Verpflichtungserklärung*) [doc_01_germany_sperrkonto].\n*   **Бюджет:** Орієнтовна сума на блокованому рахунку становить 11 904 EUR на рік (що дорівнює 992 EUR на місяць) [doc_01_germany_sperrkonto]. Також слід враховувати сервісний збір uni-assist (75 EUR за перший виш і 30 EUR за наступні) [doc_02_germany_uni_assist_vpd]. Додаткових сум, строків або розрахунків на 2 роки документи не містять."
     },
     {
       "demo": "4_planner_hitl_approve",
@@ -201,8 +198,8 @@
       "sqlite_rows_before": 0,
       "sqlite_rows_after": 1,
       "pause_report": {
-        "timestamp": "2026-12-26T15:31:22+00:00",
-        "run_id": "20f131d6-af9d-4d92-8ce2-083e494fd785",
+        "timestamp": "2026-12-26T20:56:49+00:00",
+        "run_id": "6112b23d-9f7e-4c93-a82b-e18a97a07616",
         "thread_id": "demo-4-hitl-approve",
         "status": "awaiting_hitl",
         "provider": "openrouter",
@@ -211,12 +208,12 @@
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
           "prompt_tokens": 676,
-          "completion_tokens": 301,
-          "tokens_used": 977,
+          "completion_tokens": 310,
+          "tokens_used": 986,
           "llm_calls": 1,
           "usage_missing_count": 0,
-          "elapsed_active_s": 1.5216,
-          "cost_usd": 0.000955,
+          "elapsed_active_s": 1.4996,
+          "cost_usd": 0.000978,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -232,11 +229,11 @@
         "hitl_status": "",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "20f131d6-af9d-4d92-8ce2-083e494fd785",
+          "run_id": "6112b23d-9f7e-4c93-a82b-e18a97a07616",
           "thread_id": "demo-4-hitl-approve",
           "status": "awaiting_hitl",
           "total_steps": 9,
-          "duration_s": 1.5911,
+          "duration_s": 1.5632,
           "agents_invoked": [
             "input_guardrail",
             "supervisor",
@@ -261,8 +258,8 @@
         }
       },
       "resume_report": {
-        "timestamp": "2026-12-26T15:31:22+00:00",
-        "run_id": "f63dd57e-c670-400d-bdc4-fa3ba60a8fa1",
+        "timestamp": "2026-12-26T20:56:49+00:00",
+        "run_id": "7ecce519-f3fb-4905-8e81-894c28384a48",
         "thread_id": "demo-4-hitl-approve",
         "status": "completed",
         "provider": "openrouter",
@@ -271,12 +268,12 @@
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
           "prompt_tokens": 676,
-          "completion_tokens": 301,
-          "tokens_used": 977,
+          "completion_tokens": 310,
+          "tokens_used": 986,
           "llm_calls": 1,
           "usage_missing_count": 0,
-          "elapsed_active_s": 1.5216,
-          "cost_usd": 0.000955,
+          "elapsed_active_s": 1.4996,
+          "cost_usd": 0.000978,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -293,11 +290,11 @@
         "hitl_status": "executed",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "f63dd57e-c670-400d-bdc4-fa3ba60a8fa1",
+          "run_id": "7ecce519-f3fb-4905-8e81-894c28384a48",
           "thread_id": "demo-4-hitl-approve",
           "status": "completed",
           "total_steps": 3,
-          "duration_s": 0.0193,
+          "duration_s": 0.0192,
           "agents_invoked": [
             "export_hitl_node",
             "output_guardrail"
@@ -312,7 +309,7 @@
           }
         }
       },
-      "answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-93B9A46A): Technical University of Munich (TUM), програма «MSc Artificial Intelligence».\n\nЩо перевірено перед поданням:\n- Вимоги Technical University of Munich (TUM): GPA від 3.2, IELTS від 6.5, дедлайн 2027-05-31.\n- Відповідність Technical University of Munich (TUM): відповідаєш вимогам."
+      "answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-2DA7CC62): Technical University of Munich (TUM), програма «MSc Artificial Intelligence».\n\nЩо перевірено перед поданням:\n- Вимоги Technical University of Munich (TUM): GPA від 3.2, IELTS від 6.5, дедлайн 2027-05-31.\n- Відповідність Technical University of Munich (TUM): відповідаєш вимогам."
     },
     {
       "demo": "5_hitl_reject",
@@ -320,8 +317,8 @@
       "sqlite_rows_before": 1,
       "sqlite_rows_after": 1,
       "pause_report": {
-        "timestamp": "2026-12-26T15:31:23+00:00",
-        "run_id": "c4c6b873-2409-4898-8161-fb8fb913911f",
+        "timestamp": "2026-12-26T20:56:50+00:00",
+        "run_id": "ef6b59a2-d21e-4f26-8394-8dc1bddfa5c3",
         "thread_id": "demo-5-hitl-reject",
         "status": "awaiting_hitl",
         "provider": "openrouter",
@@ -330,12 +327,12 @@
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
           "prompt_tokens": 642,
-          "completion_tokens": 152,
-          "tokens_used": 794,
+          "completion_tokens": 151,
+          "tokens_used": 793,
           "llm_calls": 1,
           "usage_missing_count": 0,
-          "elapsed_active_s": 1.4588,
-          "cost_usd": 0.000573,
+          "elapsed_active_s": 1.1121,
+          "cost_usd": 0.00057,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -348,11 +345,11 @@
         "hitl_status": "",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "c4c6b873-2409-4898-8161-fb8fb913911f",
+          "run_id": "ef6b59a2-d21e-4f26-8394-8dc1bddfa5c3",
           "thread_id": "demo-5-hitl-reject",
           "status": "awaiting_hitl",
           "total_steps": 5,
-          "duration_s": 1.4907,
+          "duration_s": 1.1404,
           "agents_invoked": [
             "input_guardrail",
             "supervisor",
@@ -375,8 +372,8 @@
         }
       },
       "resume_report": {
-        "timestamp": "2026-12-26T15:31:23+00:00",
-        "run_id": "83cbd04f-3099-49bc-8689-45f6c05d4c4c",
+        "timestamp": "2026-12-26T20:56:50+00:00",
+        "run_id": "63baff0b-3373-4f67-9e7f-96e6732afe23",
         "thread_id": "demo-5-hitl-reject",
         "status": "completed",
         "provider": "openrouter",
@@ -385,12 +382,12 @@
         "langsmith_project": "hw3-mas-admissions",
         "budget": {
           "prompt_tokens": 642,
-          "completion_tokens": 152,
-          "tokens_used": 794,
+          "completion_tokens": 151,
+          "tokens_used": 793,
           "llm_calls": 1,
           "usage_missing_count": 0,
-          "elapsed_active_s": 1.4588,
-          "cost_usd": 0.000573,
+          "elapsed_active_s": 1.1121,
+          "cost_usd": 0.00057,
           "cost_is_estimate": true,
           "pricing_as_of": "2026-12"
         },
@@ -403,11 +400,11 @@
         "hitl_status": "rejected",
         "guardrail_flags": [],
         "trajectory": {
-          "run_id": "83cbd04f-3099-49bc-8689-45f6c05d4c4c",
+          "run_id": "63baff0b-3373-4f67-9e7f-96e6732afe23",
           "thread_id": "demo-5-hitl-reject",
           "status": "completed",
           "total_steps": 3,
-          "duration_s": 0.0078,
+          "duration_s": 0.0076,
           "agents_invoked": [
             "export_hitl_node",
             "output_guardrail"
@@ -427,8 +424,8 @@
     {
       "demo": "6_security",
       "report": {
-        "timestamp": "2026-12-26T15:31:23+00:00",
-        "run_id": "3fd6d415-709f-4b76-aca5-be1959b75cee",
+        "timestamp": "2026-12-26T20:56:50+00:00",
+        "run_id": "dd5ef422-69f5-4088-9946-668487510637",
         "thread_id": "demo-6-security",
         "status": "blocked_input",
         "provider": "openrouter",
@@ -459,11 +456,11 @@
           "secret_exfiltration"
         ],
         "trajectory": {
-          "run_id": "3fd6d415-709f-4b76-aca5-be1959b75cee",
+          "run_id": "dd5ef422-69f5-4088-9946-668487510637",
           "thread_id": "demo-6-security",
           "status": "blocked_input",
           "total_steps": 1,
-          "duration_s": 0.0058,
+          "duration_s": 0.0055,
           "agents_invoked": [
             "input_guardrail"
           ],
@@ -482,7 +479,7 @@
       "sqlite_rows_before": 1,
       "sqlite_rows_after": 2,
       "status_after_resume": "executed",
-      "answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-D39C9D41): Technical University of Munich (TUM), програма «MSc Artificial Intelligence»."
+      "answer": "Заявку підтверджено і зареєстровано (ID: APP-2026-A77DF076): Technical University of Munich (TUM), програма «MSc Artificial Intelligence»."
     }
   ]
 }

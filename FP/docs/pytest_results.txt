@@ -217,4 +217,4 @@ tests/test_tools_legacy.py::test_estimate_total_cost_rejects_invalid_inputs[kwar
 tests/test_tools_legacy.py::test_estimate_total_cost_rejects_invalid_inputs[kwargs7] PASSED [ 99%]
 tests/test_tools_legacy.py::test_estimate_total_cost_rejects_invalid_inputs[kwargs8] PASSED [100%]
 
-============================= 208 passed in 8.81s ==============================
+============================= 208 passed in 8.34s ==============================
