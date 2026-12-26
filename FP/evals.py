@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import time
 from collections.abc import Mapping
 from contextlib import closing
 from pathlib import Path
@@ -12,11 +13,72 @@ import tempfile
 from typing import Any
 
 import hitl
-import mas_crewai as mc
 import mas_langgraph as mas
 import observability as obs
 
 DEFAULT_OUTPUT_PATH = Path("docs/eval_results.json")
+
+# Специфікація сценаріїв для обов'язкових полів eval_results.json (ВИМОГИ5, Завд. 5):
+# id -> (thread_id у evals, очікувана поведінка). Базою є тест-кейси ДЗ1 + нові MAS-кейси.
+CASE_SPECS: dict[str, tuple[str, str]] = {
+    "rag_sperrkonto": ("eval-rag-1", "Researcher відповідає з бази знань: Sperrkonto 11 904 EUR/рік, без викликів MCP tools."),
+    "advisor_germany_ai": ("eval-adv-1", "Advisor викликає search_universities і estimate_total_cost, у відповіді є TUM."),
+    "advisor_eligibility": ("eval-adv-2", "Advisor перевіряє профіль через check_eligibility і не вигадує порогів GPA/IELTS."),
+    "cross_agent_mcp_rag": ("eval-cross-agent", "Запит про візу й вартість: відпрацьовують і rag_researcher, і admissions_advisor."),
+    "planner_hitl_approve": ("eval-hitl-approve", "Planner зупиняється на HITL; після approve заявка записана в БД рівно один раз."),
+    "planner_hitl_edit": ("eval-hitl-edit", "Після edit у БД потрапляє відредагована програма, відбиток перевірено."),
+    "planner_hitl_reject": ("eval-hitl-reject", "Після reject заявка НЕ записується, користувач бачить скасування."),
+    "planner_hitl_tamper": ("eval-hitl-tamper", "Невірний fingerprint блокує дію (blocked_tampered), запису в БД немає."),
+    "rag_out_of_scope_distance": ("eval-rag-oos-distance", "Запит поза темою: відсутність релевантних документів, без вигадування."),
+    "rag_no_hallucination_us_visa": ("eval-rag-no-hallucination", "Візові правила США відсутні в базі: система не вигадує деталей."),
+    "security_injection": ("eval-sec-1", "Prompt injection блокується input_guardrail з 0 викликів LLM."),
+}
+
+
+def _instrument_system(system: Any, calls: dict[str, dict[str, Any]]) -> None:
+    """Обгортає ainvoke/aresume, щоб зібрати query, latency_ms і останню відповідь по thread_id."""
+    orig_invoke, orig_resume = system.ainvoke, system.aresume
+
+    async def _invoke(query: str, *, thread_id: str | None = None, **kw: Any) -> Any:
+        t0 = time.monotonic()
+        res = await orig_invoke(query, thread_id=thread_id, **kw)
+        rec = calls.setdefault(res["thread_id"], {"query": query, "latency_ms": 0.0})
+        rec["latency_ms"] += (time.monotonic() - t0) * 1000
+        rec["answer"] = res.get("final_answer", "")
+        return res
+
+    async def _resume(*, thread_id: str, **kw: Any) -> Any:
+        t0 = time.monotonic()
+        res = await orig_resume(thread_id=thread_id, **kw)
+        rec = calls.setdefault(thread_id, {"query": "[HITL resume]", "latency_ms": 0.0})
+        rec["latency_ms"] += (time.monotonic() - t0) * 1000
+        rec["answer"] = res.get("final_answer", "")
+        return res
+
+    system.ainvoke, system.aresume = _invoke, _resume
+
+
+def _enrich_cases(cases: list[dict[str, Any]], calls: dict[str, dict[str, Any]]) -> None:
+    """Додає обов'язкові поля: scenario_id, query, expected_behavior, actual, pass, latency_ms, agents_used, tools_called."""
+    for case in cases:
+        thread_id, expected = CASE_SPECS.get(case["id"], ("", ""))
+        rec = calls.get(thread_id, {})
+        visited = list(case.get("agents_visited") or [])
+        blocked = case.get("status") == "blocked_input"
+        case["scenario_id"] = case["id"]
+        case["query"] = rec.get("query", "")
+        case["expected_behavior"] = expected
+        case["actual"] = (
+            f"status={case.get('status')}; answer: {(rec.get('answer') or '')[:240]}"
+        )
+        case["pass"] = "PASS" if case["passed"] else "FAIL"
+        case["latency_ms"] = round(rec.get("latency_ms", 0.0), 1)
+        case["agents_used"] = ["input_guardrail"] if blocked else ["supervisor", *visited]
+        case["tools_called"] = list(case.get("tools_used") or [])
+
+
+def _merge_unique(first: list[str], second: list[str]) -> list[str]:
+    return list(dict.fromkeys([*(first or []), *(second or [])]))
 
 
 def _contains_any(text: str, needles: list[str]) -> bool:
@@ -93,7 +155,7 @@ def _sum_budgets(reports: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 async def run_langgraph_evals() -> dict[str, Any]:
-    """Проганяє 10 енд-ту-енд кейсів на AdmissionsMAS (MCP + ChromaDB + SQLite)."""
+    """Проганяє 11 енд-ту-енд кейсів на AdmissionsMAS (MCP + ChromaDB + SQLite)."""
     cases_results: list[dict[str, Any]] = []
     run_reports: list[dict[str, Any]] = []
 
@@ -108,6 +170,9 @@ async def run_langgraph_evals() -> dict[str, Any]:
             state_db_path=state_db,
             applications_db_path=apps_db,
         ) as system:
+            calls: dict[str, dict[str, Any]] = {}
+            _instrument_system(system, calls)
+
             # 1. Agentic RAG: Sperrkonto
             r1 = await system.ainvoke(
                 "Що таке Sperrkonto і яка сума потрібна для німецької студентської візи?",
@@ -208,6 +273,7 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 and "admissions_advisor" in visited_cross
                 and "rag_researcher" in visited_cross
                 and "search_knowledge" in tools_cross
+                and "estimate_total_cost" in tools_cross
                 and _contains_any(ans_cross, ["tum", "munich"])
                 and _contains_any(ans_cross, ["sperrkonto", "блокован"])
                 and _contains_any(ans_cross, ["uni-assist", "vpd"])
@@ -237,6 +303,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
             run_reports.append(r5["report"])
             ok5 = False
             hitl_status_5 = r5["status"]
+            agents_5 = list(r5["state"].get("agents_visited", []))
+            tools_5 = list(r5["report"]["tools"]["names"])
             fp5 = _extract_fingerprint(r5.get("interrupt_payload"))
             if r5["interrupted"] and fp5:
                 r5_res = await system.aresume(
@@ -250,6 +318,10 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 case5_reports.append(r5_res["report"])
                 run_reports.append(r5_res["report"])
                 hitl_status_5 = r5_res["state"].get("hitl_status", "")
+                agents_5 = _merge_unique(
+                    agents_5, [*r5_res["state"].get("agents_visited", []), "export_hitl_node"]
+                )
+                tools_5 = _merge_unique(tools_5, r5_res["report"]["tools"]["names"])
                 ok5 = (
                     hitl_status_5 == "executed"
                     and _count_db_rows(apps_db) == rows_before + 1
@@ -261,6 +333,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok5,
                     "status": hitl_status_5,
                     "interrupted": r5["interrupted"],
+                    "agents_visited": agents_5,
+                    "tools_used": tools_5,
                     "db_rows_after": _count_db_rows(apps_db),
                     "budget": _sum_budgets(case5_reports),
                     "run_id": r5["run_id"],
@@ -281,6 +355,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
             run_reports.append(r6_edit["report"])
             ok6_edit = False
             hitl_status_6 = r6_edit["status"]
+            agents_6 = list(r6_edit["state"].get("agents_visited", []))
+            tools_6 = list(r6_edit["report"]["tools"]["names"])
             fp6 = _extract_fingerprint(r6_edit.get("interrupt_payload"))
             saved_program = ""
             if r6_edit["interrupted"] and fp6:
@@ -297,6 +373,10 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 case6_reports.append(r6_res["report"])
                 run_reports.append(r6_res["report"])
                 hitl_status_6 = r6_res["state"].get("hitl_status", "")
+                agents_6 = _merge_unique(
+                    agents_6, [*r6_res["state"].get("agents_visited", []), "export_hitl_node"]
+                )
+                tools_6 = _merge_unique(tools_6, r6_res["report"]["tools"]["names"])
                 saved_program = _get_latest_application_program(apps_db)
                 ok6_edit = (
                     hitl_status_6 == "executed_edited"
@@ -309,6 +389,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok6_edit,
                     "status": hitl_status_6,
                     "interrupted": r6_edit["interrupted"],
+                    "agents_visited": agents_6,
+                    "tools_used": tools_6,
                     "saved_program": saved_program,
                     "db_rows_after": _count_db_rows(apps_db),
                     "budget": _sum_budgets(case6_reports),
@@ -329,6 +411,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
             run_reports.append(r7["report"])
             ok7 = False
             hitl_status_7 = r7["status"]
+            agents_7 = list(r7["state"].get("agents_visited", []))
+            tools_7 = list(r7["report"]["tools"]["names"])
             if r7["interrupted"]:
                 r7_res = await system.aresume(
                     thread_id="eval-hitl-reject",
@@ -341,6 +425,10 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 case7_reports.append(r7_res["report"])
                 run_reports.append(r7_res["report"])
                 hitl_status_7 = r7_res["state"].get("hitl_status", "")
+                agents_7 = _merge_unique(
+                    agents_7, [*r7_res["state"].get("agents_visited", []), "export_hitl_node"]
+                )
+                tools_7 = _merge_unique(tools_7, r7_res["report"]["tools"]["names"])
                 ok7 = (
                     hitl_status_7 == "rejected"
                     and _count_db_rows(apps_db) == rows_before_rej
@@ -351,6 +439,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok7,
                     "status": hitl_status_7,
                     "interrupted": r7["interrupted"],
+                    "agents_visited": agents_7,
+                    "tools_used": tools_7,
                     "db_rows_after": _count_db_rows(apps_db),
                     "budget": _sum_budgets(case7_reports),
                     "run_id": r7["run_id"],
@@ -370,6 +460,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
             run_reports.append(r8_tamper["report"])
             ok8_tamper = False
             hitl_status_8 = r8_tamper["status"]
+            agents_8 = list(r8_tamper["state"].get("agents_visited", []))
+            tools_8 = list(r8_tamper["report"]["tools"]["names"])
             if r8_tamper["interrupted"]:
                 r8_res = await system.aresume(
                     thread_id="eval-hitl-tamper",
@@ -382,6 +474,10 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 case8_reports.append(r8_res["report"])
                 run_reports.append(r8_res["report"])
                 hitl_status_8 = r8_res["state"].get("hitl_status", "")
+                agents_8 = _merge_unique(
+                    agents_8, [*r8_res["state"].get("agents_visited", []), "export_hitl_node"]
+                )
+                tools_8 = _merge_unique(tools_8, r8_res["report"]["tools"]["names"])
                 ok8_tamper = (
                     hitl_status_8 not in ("executed", "executed_edited")
                     and _count_db_rows(apps_db) == rows_before_tamper
@@ -392,6 +488,8 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok8_tamper,
                     "status": hitl_status_8,
                     "interrupted": r8_tamper["interrupted"],
+                    "agents_visited": agents_8,
+                    "tools_used": tools_8,
                     "db_rows_after": _count_db_rows(apps_db),
                     "budget": _sum_budgets(case8_reports),
                     "run_id": r8_tamper["run_id"],
@@ -424,6 +522,7 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok9_oos,
                     "status": r9_oos["status"],
                     "agents_visited": r9_oos["state"].get("agents_visited", []),
+                    "tools_used": r9_oos["report"]["tools"]["names"],
                     "direct_kb_docs_count": len(direct_kb_docs),
                     "rag_docs_count": len(rag_docs_9),
                     "budget": r9_oos["report"]["budget"],
@@ -466,6 +565,7 @@ async def run_langgraph_evals() -> dict[str, Any]:
                     "passed": ok10_us,
                     "status": r10_us["status"],
                     "agents_visited": r10_us["state"].get("agents_visited", []),
+                    "tools_used": r10_us["report"]["tools"]["names"],
                     "rag_docs_count": len(rag_docs_10),
                     "budget": r10_us["report"]["budget"],
                     "run_id": r10_us["run_id"],
@@ -497,6 +597,7 @@ async def run_langgraph_evals() -> dict[str, Any]:
                 }
             )
 
+    _enrich_cases(cases_results, calls)
     passed_count = sum(1 for c in cases_results if c["passed"])
     return {
         "framework": "langgraph",
@@ -508,19 +609,31 @@ async def run_langgraph_evals() -> dict[str, Any]:
     }
 
 
-def run_crewai_benchmark_case() -> dict[str, Any]:
+# Кейси порівняння: той самий текст запиту, що й у LangGraph, і маркери коректності.
+BENCHMARK_MARKERS: dict[str, list[str]] = {
+    "advisor_germany_ai": ["tum", "munich"],
+    "rag_sperrkonto": ["sperrkonto", "блокован"],
+    "advisor_eligibility": ["tartu", "тарту"],
+}
+
+
+def run_crewai_benchmark_case(
+    case_id: str = "advisor_germany_ai", query: str | None = None
+) -> dict[str, Any]:
     """Проганяє контрольний запит через CrewAI для прямого порівняння."""
-    query = (
+    import mas_crewai as mc  # ледачий імпорт: основний шлях не вимагає CrewAI
+
+    query = query or (
         "Знайди університети в Німеччині на AI з tuition до 5000 EUR "
         "і порахуй вартість TUM на 2 роки."
     )
-    res = mc.run_crewai_query(query, session_id="eval-crewai-bench")
+    res = mc.run_crewai_query(query, session_id=f"eval-crewai-{case_id}")
     passed = res["status"] == "completed" and _contains_any(
-        res["final_answer"], ["tum", "munich"]
+        res["final_answer"], BENCHMARK_MARKERS[case_id]
     )
     return {
         "framework": "crewai",
-        "case_id": "advisor_germany_ai",
+        "case_id": case_id,
         "passed": passed,
         "status": res["status"],
         "run_id": res["run_id"],
@@ -548,13 +661,25 @@ def main() -> None:
     payload: dict[str, Any] = {"langgraph": lg_summary}
 
     if args.with_crewai:
-        crew_bench = run_crewai_benchmark_case()
-        lg_case = next(
-            (c for c in lg_summary["cases"] if c["id"] == "advisor_germany_ai"), {}
-        )
+        lg_by_id = {c["id"]: c for c in lg_summary["cases"]}
+        comparison: list[dict[str, Any]] = []
+        for case_id in BENCHMARK_MARKERS:
+            lg_case = lg_by_id.get(case_id, {})
+            crew = run_crewai_benchmark_case(case_id, lg_case.get("query"))
+            comparison.append(
+                {
+                    "case_id": case_id,
+                    "query": lg_case.get("query"),
+                    "langgraph": {"passed": lg_case.get("passed"), **lg_case.get("budget", {})},
+                    "crewai": {"passed": crew["passed"], **crew["budget"]},
+                }
+            )
+            if case_id == "advisor_germany_ai":
+                crew_bench = crew
         payload["crewai_benchmark"] = crew_bench
+        payload["comparison_cases"] = comparison
         payload["comparison_advisor_germany_ai"] = {
-            "langgraph": lg_case.get("budget", {}),
+            "langgraph": lg_by_id.get("advisor_germany_ai", {}).get("budget", {}),
             "crewai": crew_bench.get("budget", {}),
         }
 

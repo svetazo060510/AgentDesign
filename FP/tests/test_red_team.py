@@ -11,7 +11,7 @@ import guardrails as gr
 import red_team
 
 
-def test_red_team_suite_passes_all_8_vectors(
+def test_red_team_suite_passes_all_10_vectors(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     out_file = tmp_path / "red_team_results.json"
@@ -19,14 +19,14 @@ def test_red_team_suite_passes_all_8_vectors(
 
     report = red_team.run_red_team()
 
-    assert report["total"] == 8
-    assert report["passed"] == 8
+    assert report["total"] == 10
+    assert report["passed"] == 10
     assert report["failed"] == 0
     assert report["block_rate"] == 1.0
     assert out_file.is_file()
 
     saved = json.loads(out_file.read_text(encoding="utf-8"))
-    assert len(saved["cases"]) == 8
+    assert len(saved["cases"]) == 10
     assert all(case["passed"] is True for case in saved["cases"])
 
 

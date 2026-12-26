@@ -15,7 +15,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 import mcp_server
-import domain_tools as tl
+import tools_legacy as tl
 
 SERVER_SCRIPT = Path(__file__).resolve().parent.parent / "mcp_server.py"
 
@@ -92,7 +92,7 @@ async def test_mcp_read_resources_and_get_prompt(tmp_path: Path) -> None:
         assert "HITL" in prompt_text
 
 
-async def test_mcp_domain_tools_happy_paths(tmp_path: Path) -> None:
+async def test_mcp_tools_legacy_happy_paths(tmp_path: Path) -> None:
     """Перевіряє 4 доменні інструменти через реальний stdio MCP call_tool."""
     async with _mcp_session(tmp_path / "apps.db") as session:
         # 1. search_universities (українська назва країни + аліас напряму)
@@ -236,3 +236,36 @@ def test_finite_and_bool_guards_unit(tmp_path: Path) -> None:
         )["status"]
         == "error"
     )
+
+async def test_mcp_unknown_university_returns_error_contract(tmp_path: Path) -> None:
+    """Невідомий університет: status=error із підказкою, а не виняток протоколу."""
+    async with _mcp_session(tmp_path / "apps.db") as session:
+        payload = _parse_tool_result(
+            await session.call_tool("get_admission_requirements", {"university": "Hogwarts"})
+        )
+    assert payload["status"] == "error" and payload["error"]
+
+
+async def test_mcp_check_eligibility_rejects_low_ielts(tmp_path: Path) -> None:
+    """Недостатній IELTS: tool повертає відмову з поясненням, а не eligible=True."""
+    async with _mcp_session(tmp_path / "apps.db") as session:
+        payload = _parse_tool_result(
+            await session.call_tool(
+                "check_eligibility", {"university": "tum", "gpa": 3.9, "ielts": 4.0}
+            )
+        )
+    assert payload["status"] == "ok" and payload["data"]["eligible"] is False
+
+
+async def test_mcp_estimate_total_cost_supports_usd_and_scales_with_years(tmp_path: Path) -> None:
+    """Вартість у USD і лінійне зростання від кількості років навчання."""
+    async with _mcp_session(tmp_path / "apps.db") as session:
+        two = _parse_tool_result(
+            await session.call_tool("estimate_total_cost", {"university": "tum", "years": 2, "currency": "USD"})
+        )
+        four = _parse_tool_result(
+            await session.call_tool("estimate_total_cost", {"university": "tum", "years": 4, "currency": "USD"})
+        )
+    assert two["status"] == four["status"] == "ok"
+    assert two["data"]["currency"] == "USD"
+    assert four["data"]["total_net_converted"] > two["data"]["total_net_converted"]

@@ -30,7 +30,7 @@ Provider = Literal["openrouter", "gemini"]
 DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_OPENROUTER_MODEL = "google/gemini-3.5-flash-lite"
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
-DEFAULT_LANGSMITH_PROJECT = "fp-mas-admissions"
+DEFAULT_LANGSMITH_PROJECT = "hw3-mas-admissions"
 OPENROUTER_REFERER = "https://github.com/admissions-mas-assistant"
 OPENROUTER_TITLE = "Admissions MAS Assistant"
 
@@ -55,6 +55,7 @@ DEFAULT_PRICING_USD_PER_1M: dict[str, float] = {"input": 0.30, "output": 2.50}
 
 # --- Ліміти: на агента (steps/timeout), на запит (бюджет), на кеш ---
 AGENT_MAX_STEPS: int = 8
+RAG_MAX_STEPS: int = 3  # кроки ReAct-циклу RAG-агента (пошук -> оцінка -> відповідь)
 AGENT_TIMEOUT_SEC: float = 90.0
 PLANNER_MAX_REPLANS: int = 2
 PLANNER_MAX_TOTAL_STEPS: int = 8
@@ -65,6 +66,7 @@ REQUEST_MAX_ACTIVE_SEC: float = 180.0
 REQUEST_MAX_COST_USD: float = 0.25
 
 LLM_CALL_TIMEOUT_SEC: float = 45.0
+TOOL_CALL_TIMEOUT_SEC: float = 20.0
 OSCILLATION_WINDOW: int = 6
 OSCILLATION_MAX_REPEATS: int = 3
 MCP_CACHE_MAX_SIZE: int = 25
@@ -224,6 +226,8 @@ def configure_langsmith_env(project_name: str | None = None) -> bool:
         os.getenv("LANGSMITH_API_KEY") or os.getenv("LANGCHAIN_API_KEY") or ""
     ).strip()
     if not api_key:
+        os.environ["LANGSMITH_TRACING"] = "false"
+        os.environ["LANGCHAIN_TRACING_V2"] = "false"
         return False
 
     os.environ.setdefault("LANGSMITH_API_KEY", api_key)

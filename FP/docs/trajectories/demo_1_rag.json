@@ -1,28 +1,28 @@
 {
-  "run_id": "b6d0c309-5270-4830-bc39-294efc93cddf",
+  "run_id": "26436752-2205-40d0-9c5a-34a35f035073",
   "thread_id": "demo-1-rag",
   "user_query": "Як працює uni-assist, скільки коштує і скільки часу роблять VPD?",
-  "started_at": "2026-12-23T22:55:04+00:00",
-  "finished_at": "2026-12-23T22:55:16+00:00",
+  "started_at": "2026-12-26T15:30:52+00:00",
+  "finished_at": "2026-12-26T15:31:02+00:00",
   "status": "completed",
-  "duration_s": 11.5961,
+  "duration_s": 10.866,
   "budget": {
-    "prompt_tokens": 538,
-    "completion_tokens": 215,
-    "tokens_used": 753,
+    "prompt_tokens": 938,
+    "completion_tokens": 218,
+    "tokens_used": 1156,
     "llm_calls": 2,
     "usage_missing_count": 0,
-    "elapsed_active_s": 4.0833,
-    "cost_usd": 0.000699,
+    "elapsed_active_s": 3.4059,
+    "cost_usd": 0.000827,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "b6d0c309-5270-4830-bc39-294efc93cddf",
+    "run_id": "26436752-2205-40d0-9c5a-34a35f035073",
     "thread_id": "demo-1-rag",
     "status": "completed",
-    "total_steps": 6,
-    "duration_s": 11.5961,
+    "total_steps": 7,
+    "duration_s": 10.866,
     "agents_invoked": [
       "input_guardrail",
       "supervisor",
@@ -32,22 +32,23 @@
     "steps_by_agent": {
       "input_guardrail": 1,
       "supervisor": 2,
-      "rag_researcher": 2,
+      "rag_researcher": 3,
       "output_guardrail": 1
     },
     "steps_by_event": {
       "guardrail": 2,
       "route": 2,
       "tool_call": 1,
+      "tool_result": 1,
       "agent_answer": 1
     }
   },
-  "final_answer": "**Як працює uni-assist та що таке VPD:**\nБагато німецьких університетів вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа VPD (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd].\n\n**Скільки коштує:**\nСервісний збір uni-assist становить 75 EUR за перший університет і 30 EUR за кожен наступний [doc_02_germany_uni_assist_vpd].\n\n**Скільки часу роблять VPD:**\nОбробка VPD триває 4–6 тижнів, тому подавати документи варто заздалегідь до основного дедлайну вишу [doc_02_germany_uni_assist_vpd].",
+  "final_answer": "На основі доступних даних:\n\n* **Як працює uni-assist / VPD:** Багато німецьких університетів (зокрема TUM) вимагають попередньої перевірки іноземних дипломів через портал uni-assist для отримання документа **VPD** (Vorprüfungsdokumentation) [doc_02_germany_uni_assist_vpd].\n* **Скільки коштує:** Сервісний збір uni-assist становить **75 EUR** за перший університет і **30 EUR** за кожен наступний [doc_02_germany_uni_assist_vpd].\n* **Скільки часу роблять VPD:** Обробка документів зазвичай триває **4–6 тижнів**, тому подавати їх рекомендується завчасно до основного дедлайну вишу [doc_02_germany_uni_assist_vpd].",
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-23T22:55:04+00:00",
-      "elapsed_s": 0.0573,
+      "timestamp": "2026-12-26T15:30:52+00:00",
+      "elapsed_s": 0.05,
       "agent_name": "input_guardrail",
       "event_type": "guardrail",
       "details": {
@@ -59,8 +60,8 @@
     },
     {
       "step": 2,
-      "timestamp": "2026-12-23T22:55:04+00:00",
-      "elapsed_s": 0.0597,
+      "timestamp": "2026-12-26T15:30:52+00:00",
+      "elapsed_s": 0.0541,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
@@ -71,46 +72,60 @@
     },
     {
       "step": 3,
-      "timestamp": "2026-12-23T22:55:12+00:00",
-      "elapsed_s": 7.5049,
+      "timestamp": "2026-12-26T15:30:54+00:00",
+      "elapsed_s": 2.1636,
       "agent_name": "rag_researcher",
       "event_type": "tool_call",
       "details": {
         "tool": "search_knowledge",
         "args": {
-          "query": "Як працює uni-assist, скільки коштує і скільки часу роблять VPD?"
+          "query": "uni-assist VPD cost duration"
         },
         "attempt": 1
       }
     },
     {
       "step": 4,
-      "timestamp": "2026-12-23T22:55:15+00:00",
-      "elapsed_s": 10.6016,
+      "timestamp": "2026-12-26T15:31:01+00:00",
+      "elapsed_s": 9.5448,
       "agent_name": "rag_researcher",
-      "event_type": "agent_answer",
+      "event_type": "tool_result",
       "details": {
-        "docs_used": [
+        "tool": "search_knowledge",
+        "doc_ids": [
           "doc_02_germany_uni_assist_vpd"
         ]
       }
     },
     {
       "step": 5,
-      "timestamp": "2026-12-23T22:55:16+00:00",
-      "elapsed_s": 11.5908,
-      "agent_name": "supervisor",
-      "event_type": "route",
+      "timestamp": "2026-12-26T15:31:02+00:00",
+      "elapsed_s": 10.8451,
+      "agent_name": "rag_researcher",
+      "event_type": "agent_answer",
       "details": {
-        "target": "finish",
-        "reason": "Всю необхідну інформацію щодо uni-assist та VPD вже надано агентом rag_researcher.",
-        "mode": "llm"
+        "docs_used": [
+          "doc_02_germany_uni_assist_vpd"
+        ],
+        "searches": 1
       }
     },
     {
       "step": 6,
-      "timestamp": "2026-12-23T22:55:16+00:00",
-      "elapsed_s": 11.5928,
+      "timestamp": "2026-12-26T15:31:02+00:00",
+      "elapsed_s": 10.8501,
+      "agent_name": "supervisor",
+      "event_type": "route",
+      "details": {
+        "target": "finish",
+        "reason": "Довідковий запит повністю закрито базою знань",
+        "mode": "deterministic"
+      }
+    },
+    {
+      "step": 7,
+      "timestamp": "2026-12-26T15:31:02+00:00",
+      "elapsed_s": 10.8561,
       "agent_name": "output_guardrail",
       "event_type": "guardrail",
       "details": {

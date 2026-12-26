@@ -19,6 +19,7 @@ from pydantic import BaseModel, Field
 
 import config
 import guardrails as gr
+import tools_legacy as tl
 import mas_langgraph as mas_lg
 import observability as obs
 
@@ -98,11 +99,6 @@ def build_crewai_llm(
     return LLM(model=gem_model, api_key=api_key, temperature=temperature)
 
 
-class _SearchKnowledgeArgs(BaseModel):
-    query: str = Field(description="Пошуковий запит українською або англійською.")
-    top_k: int = Field(default=3, ge=1, le=5, description="Кількість документів.")
-
-
 class KnowledgeSearchTool(BaseTool):
     """Локальний RAG-інструмент CrewAI поверх спільної бази знань ChromaDB."""
 
@@ -112,11 +108,19 @@ class KnowledgeSearchTool(BaseTool):
         "uni-assist/VPD, стипендії DAAD/NAWA/Chevening, Studielink, "
         "DreamApply, НМТ/ЄВІ, апостиль та SOP/CV."
     )
-    args_schema: type[BaseModel] = _SearchKnowledgeArgs
+    args_schema: type[BaseModel] = tl.SearchKnowledgeInput
     kb: Any = Field(exclude=True)
 
     def _run(self, query: str, top_k: int = 3) -> str:
         res = self.kb.search(query, top_k=top_k)
+        data = res.get("data") or {}
+        if data.get("documents"):
+            # Той самий захист від indirect injection, що й у LangGraph.
+            data["documents"] = [
+                d for d in data["documents"]
+                if gr.scan_untrusted_text(d.get("content", ""), source="crewai_rag").allowed
+            ]
+            data["count"] = len(data["documents"])
         return json.dumps(res, ensure_ascii=False)
 
 
@@ -226,6 +230,7 @@ def build_admissions_crew(
             "Стратег із підготовки пакета документів. Готує чернетку "
             "параметрів і явно попереджає про необхідність HITL."
         ),
+        mcps=[advisor_mcp],
         llm=worker_llm,
         allow_delegation=False,
         max_iter=3,

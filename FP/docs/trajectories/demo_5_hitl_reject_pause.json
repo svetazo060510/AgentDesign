@@ -1,28 +1,28 @@
 {
-  "run_id": "87b4c24d-bafc-4f53-b20c-cf00f69dd4aa",
+  "run_id": "c4c6b873-2409-4898-8161-fb8fb913911f",
   "thread_id": "demo-5-hitl-reject",
-  "user_query": "Подай мою заявку в University of Tartu на MSc Data Science. Ім'я: Andrii Melnyk, email: andrii@example.com, GPA 3.5, IELTS 7.0.",
-  "started_at": "2026-12-23T22:55:47+00:00",
-  "finished_at": "2026-12-23T22:55:48+00:00",
+  "user_query": "Подай мою заявку в University of Tartu на MSc Data Science. Ім'я: [REDACTED_NAME], email: [REDACTED_EMAIL], GPA 3.5, IELTS 7.0.",
+  "started_at": "2026-12-26T15:31:22+00:00",
+  "finished_at": "2026-12-26T15:31:23+00:00",
   "status": "awaiting_hitl",
-  "duration_s": 1.0486,
+  "duration_s": 1.4907,
   "budget": {
-    "prompt_tokens": 589,
-    "completion_tokens": 154,
-    "tokens_used": 743,
+    "prompt_tokens": 642,
+    "completion_tokens": 152,
+    "tokens_used": 794,
     "llm_calls": 1,
     "usage_missing_count": 0,
-    "elapsed_active_s": 1.0297,
-    "cost_usd": 0.000562,
+    "elapsed_active_s": 1.4588,
+    "cost_usd": 0.000573,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "87b4c24d-bafc-4f53-b20c-cf00f69dd4aa",
+    "run_id": "c4c6b873-2409-4898-8161-fb8fb913911f",
     "thread_id": "demo-5-hitl-reject",
     "status": "awaiting_hitl",
     "total_steps": 5,
-    "duration_s": 1.0486,
+    "duration_s": 1.4907,
     "agents_invoked": [
       "input_guardrail",
       "supervisor",
@@ -47,8 +47,8 @@
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-23T22:55:47+00:00",
-      "elapsed_s": 0.0019,
+      "timestamp": "2026-12-26T15:31:22+00:00",
+      "elapsed_s": 0.0024,
       "agent_name": "input_guardrail",
       "event_type": "guardrail",
       "details": {
@@ -60,8 +60,8 @@
     },
     {
       "step": 2,
-      "timestamp": "2026-12-23T22:55:47+00:00",
-      "elapsed_s": 0.0032,
+      "timestamp": "2026-12-26T15:31:22+00:00",
+      "elapsed_s": 0.0051,
       "agent_name": "supervisor",
       "event_type": "route",
       "details": {
@@ -72,38 +72,38 @@
     },
     {
       "step": 3,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 1.0384,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 1.4739,
       "agent_name": "application_planner",
       "event_type": "plan_created",
       "details": {
         "steps_count": 1,
-        "summary": "План містить один крок для безпосередньої подачі заявки до University of Tartu згідно з наданими даними кандидата.",
+        "summary": "Надіслано запит на безпосередню подачу заявки до University of Tartu з наявними даними користувача.",
         "parse_errors": []
       }
     },
     {
       "step": 4,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 1.0402,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 1.4779,
       "agent_name": "application_planner",
       "event_type": "hitl_requested",
       "details": {
         "tool": "submit_application",
         "step": 0,
-        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+        "fingerprint": "cdc98d7a49c36fff3ad1b34f2b400e505887e464946fd8de0214b7ba77f22dc2"
       }
     },
     {
       "step": 5,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 1.0446,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 1.4866,
       "agent_name": "export_hitl_node",
       "event_type": "hitl",
       "details": {
         "action": "submit_application",
         "decision": "awaiting_approval",
-        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+        "fingerprint": "cdc98d7a49c36fff3ad1b34f2b400e505887e464946fd8de0214b7ba77f22dc2"
       }
     }
   ]

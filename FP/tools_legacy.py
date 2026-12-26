@@ -14,6 +14,8 @@ import math
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
+import re
+
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -235,11 +237,8 @@ def _normalize_field(field_query: str | None) -> str | None:
     return FIELD_ALIASES.get(key, key)
 
 
-def find_university(identifier: str) -> UniversityRecord | None:
-    """Шукає університет за id, точною назвою або частковим збігом аліасу."""
-    if not isinstance(identifier, str):
-        return None
-    query = identifier.strip().lower()
+def _match_university(query: str) -> UniversityRecord | None:
+    query = re.sub(r"^(?:tu|tum)\s+m(?:ü|ue|u)n(?:chen|ich)$", "tum", query)
     if not query:
         return None
     for uni in UNIVERSITIES_DB:
@@ -254,6 +253,19 @@ def find_university(identifier: str) -> UniversityRecord | None:
             return copy.deepcopy(uni)
     return None
 
+
+def find_university(identifier: str) -> UniversityRecord | None:
+    """Шукає університет за id, точною назвою або частковим збігом аліасу."""
+    if not isinstance(identifier, str):
+        return None
+    query = identifier.strip().lower()
+    found = _match_university(query)
+    if found is not None:
+        return found
+    cleaned = re.sub(r"\s*\([^)]*\)", "", query).strip()
+    if cleaned and cleaned != query:
+        return _match_university(cleaned)
+    return None
 
 def get_university_catalog() -> list[UniversityRecord]:
     """Повертає глибоку копію каталогу університетів для MCP resources і тестів."""
@@ -307,6 +319,24 @@ class SearchUniversitiesInput(BaseModel):
     @classmethod
     def _val_max_results(cls, v: Any) -> int:
         return _require_finite_int(v, "max_results", min_value=1, max_value=10)
+
+
+class SearchKnowledgeInput(BaseModel):
+    """Аргументи пошуку в базі знань (RAG)."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    query: str = Field(
+        min_length=3,
+        max_length=500,
+        description="Пошуковий запит українською або англійською з ключовими термінами.",
+    )
+    top_k: int = Field(default=3, description="Кількість фрагментів (1..5).")
+
+    @field_validator("top_k", mode="before")
+    @classmethod
+    def _val_top_k(cls, v: Any) -> int:
+        return _require_finite_int(v, "top_k", min_value=1, max_value=5)
 
 
 class GetAdmissionRequirementsInput(BaseModel):

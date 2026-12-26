@@ -11,10 +11,11 @@ from contextlib import closing
 from dataclasses import dataclass
 import logging
 from pathlib import Path
+import json
 import sqlite3
-import tempfile
 from typing import Any
 
+import config
 import hitl
 import mas_langgraph as mas
 import observability as obs
@@ -28,6 +29,67 @@ MERMAID_PATH = DOCS_DIR / "mas_graph.mmd"
 DEMO_RESULTS_PATH = DOCS_DIR / "demo_results.json"
 
 PREVIEW_LIMIT = 350
+TRAJECTORY_JSON_PATH = PROJECT_ROOT / "trajectory.json"
+
+CRASH_RESUME_QUERY = (
+    "Подай мою заявку в TUM на MSc Artificial Intelligence. "
+    "Ім'я: Ivan Shevchenko, email: ivan@example.com, GPA 3.8, IELTS 7.5."
+)
+
+
+def _reset_sqlite_files(path: Path) -> None:
+    """Видаляє стару БД разом із WAL/SHM, щоб демо давало відтворюваний результат."""
+    for suffix in ("", "-wal", "-shm", "-journal"):
+        Path(f"{path}{suffix}").unlink(missing_ok=True)
+
+
+def aggregate_trajectories(trajectories_dir: Path, target: Path = TRAJECTORY_JSON_PATH) -> Path:
+    """Збирає траєкторії всіх демо в один trajectory.json (кожен запис має agent_name)."""
+    runs = []
+    for file in sorted(trajectories_dir.glob("*.json")):
+        runs.append({"source": file.name, "trajectory": json.loads(file.read_text(encoding="utf-8"))})
+    target.write_text(json.dumps(runs, ensure_ascii=False, indent=2), encoding="utf-8")
+    return target
+
+
+async def _run_crash_resume_demo(
+    state_db: Path, apps_db: Path, trajectories_dir: Path
+) -> dict[str, Any]:
+    """Persistence: запуск -> «крах» (закриття всього MAS) -> відновлення з того ж thread_id."""
+    logger.info("=== Демо 7: Persistence (запуск -> крах -> відновлення) ===")
+    thread_id = "demo-7-crash-resume"
+    kwargs: dict[str, Any] = dict(
+        use_mcp=True,
+        use_sqlite_checkpointer=True,
+        state_db_path=state_db,
+        applications_db_path=apps_db,
+    )
+    rows_before = _count_applications(apps_db)
+    async with mas.AdmissionsMAS(**kwargs) as before_crash:
+        paused = await before_crash.ainvoke(
+            CRASH_RESUME_QUERY, thread_id=thread_id, run_name="demo_7_before_crash"
+        )
+        fingerprint = (paused.get("interrupt_payload") or {}).get("fingerprint")
+        _save_trajectory(paused.get("trajectory"), trajectories_dir / "demo_7_crash_before.json")
+    if not paused.get("interrupted") or not fingerprint:
+        raise RuntimeError("Демо 7: очікувалась HITL-пауза з fingerprint.")
+    # «Крах»: екземпляр MAS закрито (AsyncSqliteSaver і процес MCP-сервера зупинено).
+    async with mas.AdmissionsMAS(**kwargs) as after_crash:
+        resumed = await after_crash.aresume(
+            thread_id=thread_id,
+            decision=hitl.build_resume_command("approve", action_fingerprint=fingerprint),
+            run_name="demo_7_after_crash",
+        )
+        _save_trajectory(resumed.get("trajectory"), trajectories_dir / "demo_7_crash_after.json")
+    rows_after = _count_applications(apps_db)
+    logger.info("Відновлено після «краху»: %s", (resumed.get("state") or {}).get("hitl_status"))
+    return {
+        "demo": "7_persistence_crash_resume",
+        "sqlite_rows_before": rows_before,
+        "sqlite_rows_after": rows_after,
+        "status_after_resume": (resumed.get("state") or {}).get("hitl_status"),
+        "answer": str(resumed.get("final_answer") or ""),
+    }
 
 
 @dataclass(frozen=True)
@@ -237,7 +299,7 @@ async def _run_hitl_demo(
 
 
 async def run_all_demos(docs_dir: Path = DOCS_DIR) -> dict[str, Any]:
-    """Запускає 6 демонстраційних сценаріїв, експортує Mermaid-діаграму й JSON-звіт."""
+    """Запускає демонстраційні сценарії, експортує Mermaid-діаграму й JSON-звіт."""
     trajectories_dir = docs_dir / "trajectories"
     mermaid_path = docs_dir / "mas_graph.mmd"
     demo_results_path = docs_dir / "demo_results.json"
@@ -247,53 +309,57 @@ async def run_all_demos(docs_dir: Path = DOCS_DIR) -> dict[str, Any]:
 
     demos_output: list[dict[str, Any]] = []
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_dir = Path(tmp)
-        state_db = tmp_dir / "demo_state.db"
-        apps_db = tmp_dir / "demo_apps.db"
+    # Постійні БД проєкту (agent_state.db, applications.db) входять до артефактів здачі.
+    state_db = config.get_state_db_path()
+    apps_db = config.get_applications_db_path()
+    _reset_sqlite_files(state_db)
+    _reset_sqlite_files(apps_db)
 
-        async with mas.AdmissionsMAS(
-            use_mcp=True,
-            use_sqlite_checkpointer=True,
-            state_db_path=state_db,
-            applications_db_path=apps_db,
-        ) as system:
-            mermaid_src = system.get_mermaid_diagram()
-            mermaid_path.write_text(mermaid_src, encoding="utf-8")
-            logger.info("[Mermaid] Збережено схему графа: %s", _to_portable_path(mermaid_path))
+    async with mas.AdmissionsMAS(
+        use_mcp=True,
+        use_sqlite_checkpointer=True,
+        state_db_path=state_db,
+        applications_db_path=apps_db,
+    ) as system:
+        mermaid_src = system.get_mermaid_diagram()
+        mermaid_path.write_text(mermaid_src, encoding="utf-8")
+        logger.info("[Mermaid] Збережено схему графа: %s", _to_portable_path(mermaid_path))
 
-            for spec in STANDARD_DEMOS:
-                demos_output.append(await _run_standard_demo(system, spec, trajectories_dir))
+        for spec in STANDARD_DEMOS:
+            demos_output.append(await _run_standard_demo(system, spec, trajectories_dir))
 
-            demos_output.append(
-                await _run_hitl_demo(
-                    system,
-                    trajectories_dir,
-                    apps_db,
-                    demo_id="4_planner_hitl_approve",
-                    title="Демо 4: Plan-and-Execute + HITL (Approve)",
-                    query=HITL_QUERY,
-                    thread_id="demo-4-hitl-approve",
-                    action="approve",
-                    pause_filename="demo_4_hitl_approve_pause.json",
-                    resume_filename="demo_4_hitl_approve_resume.json",
-                )
+        demos_output.append(
+            await _run_hitl_demo(
+                system,
+                trajectories_dir,
+                apps_db,
+                demo_id="4_planner_hitl_approve",
+                title="Демо 4: Plan-and-Execute + HITL (Approve)",
+                query=HITL_QUERY,
+                thread_id="demo-4-hitl-approve",
+                action="approve",
+                pause_filename="demo_4_hitl_approve_pause.json",
+                resume_filename="demo_4_hitl_approve_resume.json",
             )
-            demos_output.append(
-                await _run_hitl_demo(
-                    system,
-                    trajectories_dir,
-                    apps_db,
-                    demo_id="5_hitl_reject",
-                    title="Демо 5: HITL (Reject без запису в SQLite)",
-                    query=HITL_REJECT_QUERY,
-                    thread_id="demo-5-hitl-reject",
-                    action="reject",
-                    pause_filename="demo_5_hitl_reject_pause.json",
-                    resume_filename="demo_5_hitl_reject_resume.json",
-                )
+        )
+        demos_output.append(
+            await _run_hitl_demo(
+                system,
+                trajectories_dir,
+                apps_db,
+                demo_id="5_hitl_reject",
+                title="Демо 5: HITL (Reject без запису в SQLite)",
+                query=HITL_REJECT_QUERY,
+                thread_id="demo-5-hitl-reject",
+                action="reject",
+                pause_filename="demo_5_hitl_reject_pause.json",
+                resume_filename="demo_5_hitl_reject_resume.json",
             )
-            demos_output.append(await _run_standard_demo(system, SECURITY_DEMO, trajectories_dir))
+        )
+        demos_output.append(await _run_standard_demo(system, SECURITY_DEMO, trajectories_dir))
+
+    demos_output.append(await _run_crash_resume_demo(state_db, apps_db, trajectories_dir))
+    aggregate_trajectories(trajectories_dir)
 
     summary = {"mermaid_file": _to_portable_path(mermaid_path), "demos": demos_output}
     saved = obs.save_json_report(summary, demo_results_path)

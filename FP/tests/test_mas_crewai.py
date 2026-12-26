@@ -7,8 +7,10 @@ from typing import Any
 
 import pytest
 
-import guardrails as gr
-import mas_crewai
+pytest.importorskip("crewai")
+
+import guardrails as gr  # noqa: E402
+import mas_crewai  # noqa: E402
 
 
 def test_crewai_blocks_prompt_injection_before_building_crew(

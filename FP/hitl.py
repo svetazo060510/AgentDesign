@@ -58,14 +58,6 @@ class HITLDecision:
     parse_error: str | None = None
 
 
-def _mask_email(email: str) -> str:
-    local, sep, domain = email.partition("@")
-    if not sep:
-        return "***"
-    masked = ("*" * len(local)) if len(local) <= 2 else f"{local[0]}***{local[-1]}"
-    return f"{masked}@{domain}"
-
-
 def _fingerprint_payload(pending_action: Mapping[str, Any]) -> tuple[dict[str, Any], str]:
     """Формує канонічну пару (payload, context_text) для SHA-256 відбитка."""
     payload = {
@@ -385,13 +377,14 @@ def _apply_edits(
     return True, merged, "ok"
 
 
-def _mask_preview_args(args: Mapping[str, Any]) -> dict[str, Any]:
-    """Готує прев'ю-словник аргументів для екрана підтвердження з маскуванням email."""
-    preview = dict(args)
-    email = preview.get("applicant_email")
-    if isinstance(email, str) and "@" in email:
-        preview["applicant_email_preview"] = _mask_email(email)
-    return preview
+def _preview_args(args: Mapping[str, Any]) -> dict[str, Any]:
+    """Аргументи для екрана підтвердження: повні, без маскування.
+
+    Людина схвалює власні дані, тому має бачити саме те, що буде записано
+    (інакше помилку в email неможливо помітити). Маскування діє там, де дані
+    зберігаються або передаються далі: траєкторії, LangSmith, відповіді.
+    """
+    return dict(args)
 
 
 def make_hitl_gate_node(
@@ -474,7 +467,7 @@ def make_hitl_gate_node(
             "type": "hitl_approval_required",
             "agent_name": agent_name,
             "tool_name": tool_name,
-            "args_preview": _mask_preview_args(args),
+            "args_preview": _preview_args(args),
             "editable_fields": sorted(
                 EDITABLE_FIELDS_BY_TOOL.get(tool_name, frozenset())
             ),
@@ -604,3 +597,69 @@ def make_hitl_gate_node(
 
     return hitl_gate_node
 
+
+
+async def _demo_three_scenarios() -> None:
+    """Демо approve / reject / edit на MCP-tool submit_application (без LLM і ключів)."""
+    import sqlite3
+    import tempfile
+    from contextlib import AsyncExitStack
+    from pathlib import Path
+
+    from langgraph.checkpoint.memory import MemorySaver
+    from langgraph.graph import END, START, StateGraph
+
+    import mas_langgraph as mas
+
+    args = {
+        "university": "tum", "program": "MSc Artificial Intelligence",
+        "applicant_name": "Olena Koval", "applicant_email": "olena@example.com",
+        "gpa": 3.7, "ielts": 7.5,
+    }
+    scenarios: list[tuple[str, dict[str, Any]]] = [
+        ("approve", {}),
+        ("reject", {"comment": "Ще не готовий мотиваційний лист"}),
+        ("edit", {"edited_args": {"program": "MSc Data Science"}}),
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        apps_db = Path(tmp) / "apps.db"
+        async with AsyncExitStack() as stack:
+            tools, _ = await mas.load_mcp_tools(apps_db, stack)
+            registry = RiskyToolRegistry()
+            registry.register_langchain_tool(tools["submit_application"])
+            graph = StateGraph(mas.MASState)
+            graph.add_node("approval_gate", make_hitl_gate_node(registry))
+            graph.add_edge(START, "approval_gate")
+            graph.add_edge("approval_gate", END)
+            app = graph.compile(checkpointer=MemorySaver())
+
+            for action, extra in scenarios:
+                cfg = {"configurable": {"thread_id": f"hitl-{action}"}}
+                pending, fp = build_pending_action(
+                    agent_name="application_planner", tool_name="submit_application",
+                    args=args, thread_id=f"hitl-{action}",
+                )
+                paused = await app.ainvoke(
+                    {"pending_action": pending, "pending_action_fingerprint": fp}, cfg
+                )
+                print(f"\n=== {action.upper()} ===")
+                print("interrupt():", paused["__interrupt__"][0].value["args_preview"])
+                result = await app.ainvoke(
+                    build_resume_command(action, action_fingerprint=fp, **extra), cfg
+                )
+                print("Command(resume) -> hitl_status:", result["hitl_status"])
+                print(result["final_answer"])
+
+        conn = sqlite3.connect(str(apps_db))
+        try:
+            rows = conn.execute("SELECT program FROM applications").fetchall()
+        finally:
+            conn.close()
+        print("\nЗаписані заявки (reject не пише в БД):", [r[0] for r in rows])
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    logging.disable(logging.CRITICAL)
+    asyncio.run(_demo_three_scenarios())

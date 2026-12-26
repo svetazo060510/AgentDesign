@@ -1,28 +1,28 @@
 {
-  "run_id": "0fb22cf7-306d-428f-ba86-e5923c6db2ed",
+  "run_id": "83cbd04f-3099-49bc-8689-45f6c05d4c4c",
   "thread_id": "demo-5-hitl-reject",
   "user_query": "[HITL resume]",
-  "started_at": "2026-12-23T22:55:48+00:00",
-  "finished_at": "2026-12-23T22:55:48+00:00",
+  "started_at": "2026-12-26T15:31:23+00:00",
+  "finished_at": "2026-12-26T15:31:23+00:00",
   "status": "completed",
-  "duration_s": 0.0057,
+  "duration_s": 0.0078,
   "budget": {
-    "prompt_tokens": 589,
-    "completion_tokens": 154,
-    "tokens_used": 743,
+    "prompt_tokens": 642,
+    "completion_tokens": 152,
+    "tokens_used": 794,
     "llm_calls": 1,
     "usage_missing_count": 0,
-    "elapsed_active_s": 1.0297,
-    "cost_usd": 0.000562,
+    "elapsed_active_s": 1.4588,
+    "cost_usd": 0.000573,
     "cost_is_estimate": true,
     "pricing_as_of": "2026-12"
   },
   "summary": {
-    "run_id": "0fb22cf7-306d-428f-ba86-e5923c6db2ed",
+    "run_id": "83cbd04f-3099-49bc-8689-45f6c05d4c4c",
     "thread_id": "demo-5-hitl-reject",
     "status": "completed",
     "total_steps": 3,
-    "duration_s": 0.0057,
+    "duration_s": 0.0078,
     "agents_invoked": [
       "export_hitl_node",
       "output_guardrail"
@@ -40,32 +40,32 @@
   "events": [
     {
       "step": 1,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 0.0019,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 0.0026,
       "agent_name": "export_hitl_node",
       "event_type": "hitl",
       "details": {
         "action": "submit_application",
         "decision": "awaiting_approval",
-        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+        "fingerprint": "cdc98d7a49c36fff3ad1b34f2b400e505887e464946fd8de0214b7ba77f22dc2"
       }
     },
     {
       "step": 2,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 0.0019,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 0.0027,
       "agent_name": "export_hitl_node",
       "event_type": "hitl",
       "details": {
         "action": "submit_application",
         "decision": "rejected",
-        "fingerprint": "da70b2e5587694fac8b6d5b2c423243138b54da7fc64ca017789d445a752f37b"
+        "fingerprint": "cdc98d7a49c36fff3ad1b34f2b400e505887e464946fd8de0214b7ba77f22dc2"
       }
     },
     {
       "step": 3,
-      "timestamp": "2026-12-23T22:55:48+00:00",
-      "elapsed_s": 0.003,
+      "timestamp": "2026-12-26T15:31:23+00:00",
+      "elapsed_s": 0.0042,
       "agent_name": "output_guardrail",
       "event_type": "guardrail",
       "details": {

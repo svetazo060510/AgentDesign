@@ -331,7 +331,7 @@ def test_tool_permission_allows_clean_args() -> None:
     ("raw_text", "leaked_fragment"),
     [
         ("LANGCHAIN_API_KEY=secret_value_123", "secret_value_123"),
-        ("Конфіг у /Users/svitlana/project/.env.local", ".env.local"),
+        ("Конфіг у /Users/user/project/.env.local", ".env.local"),
         ("Стан у /var/app/custom_state.sqlite3-wal", "custom_state.sqlite3-wal"),
         ("Локальна БД /home/runner/cache.db", "cache.db"),
     ],
@@ -344,3 +344,22 @@ def test_output_guardrails_redacts_internal_secrets_and_db_paths(
     assert "[REDACTED_INTERNAL]" in res.sanitized_text
     assert "internal_field" in res.redactions
 
+
+
+@pytest.mark.parametrize(
+    ("text", "secret"),
+    [
+        ("Паспорт серії АА 123456", "123456"),
+        ("паспорт: АА123456", "АА123456"),
+        ("Passport number FG1234567", "1234567"),
+        ("ID-картка 123456789", "123456789"),
+    ],
+)
+def test_output_guardrails_mask_passport_formats(text: str, secret: str) -> None:
+    assert secret not in gr.check_output_guardrails(text).sanitized_text
+
+
+def test_guardrails_module_self_tests_all_pass() -> None:
+    outcome = gr.run_self_tests()
+    failed = [name for name, ok in outcome if not ok]
+    assert not failed, failed

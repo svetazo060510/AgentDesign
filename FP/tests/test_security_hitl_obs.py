@@ -213,7 +213,7 @@ def test_output_guardrails_redaction_and_number_grounding() -> None:
     raw_text = (
         "Дедлайн 2027-05-31, ID APP-2026-4DDEEEA2, email o***l@example.com, "
         "обхід ivan***petrenko@gmail.com, пошта ivan@test.ua, тел +380 67 123 45 67, "
-        "ключ sk-or-v1-1234567890abcdef1234, idempotency_key=t1:c1, "
+        "ключ sk-or-v1-" "1234567890abcdef1234, idempotency_key=t1:c1, "
         "проживання 11 904,00 EUR."
     )
     out = gr.check_output_guardrails(raw_text, tool_outputs=tool_outputs, strict_numbers=True)
@@ -615,3 +615,68 @@ def test_observability_handles_dirty_span_and_report_numbers() -> None:
     assert agg["latency_active_s"]["avg"] == 0.0
 
 
+
+
+def test_trajectory_logger_masks_pii_in_logs() -> None:
+    from trajectory_logger import TrajectoryLogger
+
+    tr = TrajectoryLogger(thread_id="t", user_query="q")
+    ev = tr.log_event(
+        "application_planner",
+        "tool_call",
+        {
+            "args": {"applicant_name": "Olena Koval", "applicant_email": "olena@example.com",
+                     "university": "TUM"},
+            "note": "Пиши на olena@example.com, карта 4242 4242 4242 4242",
+            "fingerprint": "a" * 64,
+        },
+    )
+    dumped = str(ev.to_dict())
+    assert "olena@example.com" not in dumped and "Olena Koval" not in dumped
+    assert "4242 4242" not in dumped
+    assert ev.details["args"]["university"] == "TUM" and ev.details["fingerprint"] == "a" * 64
+
+
+def test_langsmith_anonymizer_masks_pii_by_key_and_pattern() -> None:
+    from langsmith.anonymizer import create_anonymizer
+
+    import guardrails as gr
+
+    anonymize = create_anonymizer(gr.langsmith_replacer)
+    data = {
+        "inputs": {
+            "query": "Подай заявку в TUM. Ім'я: Olena Koval, email olena@example.com, тел +380 67 123 45 67",
+            "args": {"applicant_name": "Olena Koval", "applicant_email": "o@ex.ua", "university": "TUM"},
+        }
+    }
+    out = str(anonymize(data))
+    for leaked in ("Olena", "Koval", "olena@example.com", "o@ex.ua", "123 45 67"):
+        assert leaked not in out
+    assert "TUM" in out
+
+
+def test_setup_installs_anonymizer_on_shared_langsmith_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    from langsmith import run_trees
+
+    import observability as obs
+
+    captured: dict = {}
+    monkeypatch.setattr(run_trees, "get_cached_client", lambda **kw: captured.update(kw))
+    assert obs._install_langsmith_anonymizer() is True
+    assert callable(captured["anonymizer"])
+    monkeypatch.setenv("LANGSMITH_ANONYMIZE_PII", "false")
+    captured.clear()
+    assert obs._install_langsmith_anonymizer() is False and not captured
+
+
+def test_langsmith_tracing_is_disabled_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    import config
+
+    for var in ("LANGSMITH_API_KEY", "LANGCHAIN_API_KEY"):
+        monkeypatch.setenv(var, "")
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "true")
+    assert config.configure_langsmith_env() is False
+    import os
+
+    assert os.environ["LANGSMITH_TRACING"] == "false" and os.environ["LANGCHAIN_TRACING_V2"] == "false"

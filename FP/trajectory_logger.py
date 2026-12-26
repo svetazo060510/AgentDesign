@@ -12,6 +12,8 @@ import time
 from typing import Any
 import uuid
 
+import guardrails as gr
+
 MAX_STR_LEN = 600
 MAX_LIST_ITEMS = 20
 MAX_DEPTH = 4
@@ -20,6 +22,21 @@ MAX_DEPTH = 4
 def _utc_now_iso() -> str:
     """Повертає поточний UTC-час у форматі ISO-8601."""
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+# Ключі, значення яких — персональні дані заявника: у логах завжди маскуються.
+PII_KEYS: frozenset[str] = gr.PII_KEY_NAMES
+
+
+def _mask_pii(text: str) -> str:
+    """Маскує PII та секрети у рядках траєкторії (єдина реалізація з guardrails)."""
+    return gr.mask_pii_for_logs(text)
+
+
+def _is_pii_key(key: Any) -> bool:
+    """Повертає True, якщо ключ належить до PII_KEYS або має префікс applicant_."""
+    low = str(key).lower()
+    return low in PII_KEYS or low.startswith("applicant_")
 
 
 def _sanitize(
@@ -32,6 +49,7 @@ def _sanitize(
     if value is None or isinstance(value, (bool, int, float)):
         return value
     if isinstance(value, str):
+        value = _mask_pii(value)
         limit = max(1, int(max_str_len))
         if len(value) <= limit:
             return value
@@ -50,8 +68,12 @@ def _sanitize(
         active_seen.add(obj_id)
         try:
             return {
-                str(k): _sanitize(
-                    v, max_str_len=max_str_len, depth=depth + 1, seen=active_seen
+                str(k): (
+                    "[REDACTED]"
+                    if _is_pii_key(k) and v not in (None, "")
+                    else _sanitize(
+                        v, max_str_len=max_str_len, depth=depth + 1, seen=active_seen
+                    )
                 )
                 for k, v in value.items()
             }

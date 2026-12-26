@@ -1,7 +1,7 @@
 """MCP-сервер асистента зі вступу до університетів (FastMCP поверх stdio).
 
 Експортує:
-- 5 MCP-інструментів (4 доменні з domain_tools.py + ідемпотентний submit_application у SQLite)
+- 5 MCP-інструментів (4 доменні з tools_legacy.py + ідемпотентний submit_application у SQLite)
 - 2 MCP-ресурси (mcp://admissions/catalog, mcp://admissions/scholarships)
 - 1 MCP-промпт (admission_consultation_reply)
 """
@@ -25,7 +25,7 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 import config
-import domain_tools as tl
+import tools_legacy as tl
 
 logger = logging.getLogger("mcp_server")
 
@@ -244,34 +244,41 @@ def submit_application_record(
     )
     created_at = _utc_now_iso()
 
-    with closing(_connect_applications_db(db_path=db_path)) as conn:
-        with conn:
-            cur = conn.execute(
-                """
-                INSERT OR IGNORE INTO applications (
-                    application_id, idempotency_key, university_id, university_name,
-                    program, applicant_name, applicant_email, gpa, ielts, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    new_app_id,
-                    idem_key,
-                    uni["id"],
-                    uni["name"],
-                    params.program,
-                    params.applicant_name,
-                    params.applicant_email,
-                    params.gpa,
-                    params.ielts,
-                    "submitted",
-                    created_at,
-                ),
-            )
-            is_replay = cur.rowcount == 0
-            row = conn.execute(
-                "SELECT * FROM applications WHERE idempotency_key = ?",
-                (idem_key,),
-            ).fetchone()
+    try:
+        with closing(_connect_applications_db(db_path=db_path)) as conn:
+            with conn:
+                cur = conn.execute(
+                    """
+                    INSERT OR IGNORE INTO applications (
+                        application_id, idempotency_key, university_id, university_name,
+                        program, applicant_name, applicant_email, gpa, ielts, status, created_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        new_app_id,
+                        idem_key,
+                        uni["id"],
+                        uni["name"],
+                        params.program,
+                        params.applicant_name,
+                        params.applicant_email,
+                        params.gpa,
+                        params.ielts,
+                        "submitted",
+                        created_at,
+                    ),
+                )
+                is_replay = cur.rowcount == 0
+                row = conn.execute(
+                    "SELECT * FROM applications WHERE idempotency_key = ?",
+                    (idem_key,),
+                ).fetchone()
+    except sqlite3.Error as exc:
+        logger.warning("Помилка SQLite під час збереження заявки: %s", exc)
+        return _err(
+            f"Помилка бази даних під час збереження заявки: {exc}",
+            hint="Повтори спробу пізніше або перевір доступність applications.db.",
+        )
 
     if row is None:
         return _err("Не вдалося зберегти або прочитати заявку в базі даних.")

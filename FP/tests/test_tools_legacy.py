@@ -1,4 +1,4 @@
-"""Юніт-тести для доменного шару domain_tools.py (контракти, граничні значення, валідація)."""
+"""Юніт-тести для доменного шару tools_legacy.py (контракти, граничні значення, валідація)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-import domain_tools as tl
+import tools_legacy as tl
 
 
 def test_catalog_contains_expected_universities() -> None:

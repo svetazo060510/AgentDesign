@@ -21,7 +21,7 @@ from trajectory_logger import TrajectoryLogger
 logger = logging.getLogger(__name__)
 
 SpanRunType = Literal["chain", "llm", "tool", "retriever", "prompt"]
-DEFAULT_PROJECT_NAME = "fp-mas-admissions"
+DEFAULT_PROJECT_NAME = "hw3-mas-admissions"
 
 
 def _utc_now_iso() -> str:
@@ -84,10 +84,37 @@ def is_langsmith_enabled() -> bool:
     return tracing_flag not in ("false", "0", "no", "off")
 
 
+def _install_langsmith_anonymizer() -> bool:
+    """Підключає анонімізацію PII до глобального клієнта LangSmith (до першого трасування).
+
+    `get_cached_client(anonymizer=...)` створює спільний клієнт, який далі бере
+    langchain-core; усі inputs/outputs traces проходять через `langsmith_replacer`.
+    Вимкнути: LANGSMITH_ANONYMIZE_PII=false (не рекомендується).
+    """
+    if (
+        os.getenv("LANGSMITH_ANONYMIZE_PII", "true").strip().lower()
+        in ("false", "0", "no", "off")
+    ):
+        return False
+    try:
+        from langsmith import run_trees
+        from langsmith.anonymizer import create_anonymizer
+
+        import guardrails as gr
+
+        run_trees.get_cached_client(anonymizer=create_anonymizer(gr.langsmith_replacer))
+        return True
+    except Exception as exc:  # трасування не має ламати роботу застосунку
+        logger.warning("Anonymizer LangSmith не підключено: %s", exc)
+        return False
+
+
 def setup_observability(project_name: str | None = None) -> dict[str, Any]:
     """Ініціалізує змінні середовища LangSmith і повертає поточний статус конфігурації."""
     enabled = config.configure_langsmith_env(project_name=project_name)
+    anonymizer_on = enabled and _install_langsmith_anonymizer()
     return {
+        "langsmith_pii_anonymizer": anonymizer_on,
         "langsmith_enabled": enabled and is_langsmith_enabled(),
         "project": _project_name(project_name),
         "provider": config.get_llm_provider(),
@@ -99,7 +126,7 @@ def build_run_config(
     *,
     thread_id: str,
     run_id: str | uuid.UUID | None = None,
-    run_name: str = "hw3_mas_run",
+    run_name: str = "fp_mas_run",
     tags: Sequence[str] | None = None,
     metadata: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], str]:
@@ -108,7 +135,7 @@ def build_run_config(
     run_id_str = str(uid)
     clean_thread = (thread_id or "default").strip() or "default"
 
-    merged_tags = list(dict.fromkeys(["hw3-mas", *(tags or [])]))
+    merged_tags = list(dict.fromkeys(["fp-mas", *(tags or [])]))
     merged_meta: dict[str, Any] = {
         "thread_id": clean_thread,
         "run_id": run_id_str,

@@ -9,7 +9,6 @@ from typing import Any
 import pytest
 
 import evals
-import mas_crewai as mc
 
 
 def test_extract_fingerprint_handles_valid_and_invalid_payloads() -> None:
@@ -67,6 +66,7 @@ def test_count_db_rows_handles_missing_and_populated_sqlite(tmp_path: Path) -> N
 
 
 def test_run_crewai_benchmark_case_offline(monkeypatch: pytest.MonkeyPatch) -> None:
+    mc = pytest.importorskip("mas_crewai")
     def _fake_crewai(query: str, *, session_id: str) -> dict[str, Any]:
         return {
             "status": "completed",
@@ -83,3 +83,21 @@ def test_run_crewai_benchmark_case_offline(monkeypatch: pytest.MonkeyPatch) -> N
     assert res["passed"] is True
     assert res["run_id"] == "bench-run-1"
 
+
+
+def test_enrich_cases_adds_required_fields() -> None:
+    cases = [
+        {"id": "rag_sperrkonto", "passed": True, "status": "completed",
+         "agents_visited": ["rag_researcher"], "tools_used": ["search_knowledge"]},
+        {"id": "security_injection", "passed": True, "status": "blocked_input",
+         "agents_visited": []},
+    ]
+    calls = {"eval-rag-1": {"query": "Що таке Sperrkonto?", "latency_ms": 1234.56, "answer": "11 904 EUR"}}
+    evals._enrich_cases(cases, calls)
+    required = {"scenario_id", "query", "expected_behavior", "actual", "pass",
+                "latency_ms", "agents_used", "tools_called"}
+    for c in cases:
+        assert required <= set(c)
+    assert cases[0]["agents_used"] == ["supervisor", "rag_researcher"]
+    assert cases[0]["latency_ms"] == 1234.6 and cases[0]["pass"] == "PASS"
+    assert cases[1]["agents_used"] == ["input_guardrail"]

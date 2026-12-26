@@ -1,0 +1,25 @@
+{
+  "_comment": "Дані, яких не можна отримати з коду: заповнюються автором. generate_readme.py підставляє їх у таблицю порівняння, тому вони не губляться при перегенерації README.",
+  "dev_minutes": {
+    "langgraph": 840,
+    "crewai": 180
+  },
+  "ratings_1_to_5": {
+    "routing_control": {
+      "langgraph": 5,
+      "crewai": 3,
+      "note": "LangGraph: явний граф і детерміновані fast-path; CrewAI: делегування залежить від промпта менеджера"
+    },
+    "debugging": {
+      "langgraph": 4,
+      "crewai": 2,
+      "note": "LangGraph: траєкторія з agent_name і checkpoints; CrewAI: рішення менеджера важко відтворити"
+    }
+  },
+  "langsmith": {
+    "trace_urls": [
+      "https://smith.langchain.com/public/de9d0386-cdbb-4a62-af02-482529616f3f/r/78669483-6fc5-4ef0-9f87-fa464f47dc5a?start_time=2026-12-26T15%3A31%3A09.631799Z"
+    ],
+    "screenshot": "docs/langsmith_trace.jpg"
+  }
+}

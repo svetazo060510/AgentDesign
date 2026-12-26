@@ -21,6 +21,8 @@ chroma_db/
 
 # Скрипти генерації README та ноутбука (локальні утиліти)
 scripts/build_notebook.py
+scripts/pack.py
+scripts/test_pack.py
 scripts/generate_readme.py
 scripts/readme_template.md
 
