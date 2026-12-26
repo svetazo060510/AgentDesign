@@ -31,7 +31,7 @@ DEFAULT_OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_OPENROUTER_MODEL = "google/gemini-3.5-flash-lite"
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_LANGSMITH_PROJECT = "hw3-mas-admissions"
-OPENROUTER_REFERER = "https://github.com/admissions-mas-assistant"
+OPENROUTER_REFERER = "https://github.com/svetazo060510/AgentDesign/tree/finalProject/FP"
 OPENROUTER_TITLE = "Admissions MAS Assistant"
 
 OPENROUTER_FALLBACK_MODELS: tuple[str, ...] = (

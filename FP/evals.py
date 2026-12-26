@@ -18,7 +18,7 @@ import observability as obs
 
 DEFAULT_OUTPUT_PATH = Path("docs/eval_results.json")
 
-# Специфікація сценаріїв для обов'язкових полів eval_results.json (ВИМОГИ5, Завд. 5):
+# Специфікація сценаріїв для обов'язкових полів eval_results.json:
 # id -> (thread_id у evals, очікувана поведінка). Базою є тест-кейси ДЗ1 + нові MAS-кейси.
 CASE_SPECS: dict[str, tuple[str, str]] = {
     "rag_sperrkonto": ("eval-rag-1", "Researcher відповідає з бази знань: Sperrkonto 11 904 EUR/рік, без викликів MCP tools."),

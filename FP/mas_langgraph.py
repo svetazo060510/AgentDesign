@@ -422,7 +422,7 @@ class MASState(TypedDict, total=False):
     final_answer: str
     status: str
 
-    # Поля State, названі у вимогах
+    # Поля State
     messages: Annotated[list[Any], operator.add]  # діалог thread_id (PII замасковано)
     step_count: int                               # кроки supervisor за один запит
     completed: bool                               # запит опрацьовано до кінця
